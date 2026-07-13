@@ -1,0 +1,69 @@
+name: LugatApp
+options:
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+
+packages:
+  GRDB:
+    url: https://github.com/groue/GRDB.swift
+    from: "7.0.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+
+targets:
+  LugatApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: LugatApp
+        excludes:
+          - "Info.plist"
+          - "Resources/**"
+      - path: LugatApp/Resources
+        buildPhase: resources
+    dependencies:
+      - package: GRDB
+        product: GRDB
+    info:
+      path: LugatApp/Info.plist
+      properties:
+        CFBundleDisplayName: Lügat
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.my.lugat
+        TARGETED_DEVICE_FAMILY: "1"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "2.0.0"
+
+  LugatAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: LugatAppTests
+    dependencies:
+      - target: LugatApp
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  LugatApp:
+    build:
+      targets:
+        LugatApp: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - LugatAppTests
+    archive:
+      config: Release

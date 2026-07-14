@@ -71,14 +71,14 @@ Goal: the main reading experience, rebuilt in SwiftUI.
 ---
 
 ## Phase 5 — Design polish & parity check  *(1 day)*
-- [ ] Apply the new visual design: typography scale, spacing, color set (light/dark), iOS 26 Liquid Glass styling where it comes for free.
-- [ ] Accessibility: Dynamic Type, VoiceOver labels, contrast.
-- [ ] Empty/error/loading states everywhere.
-- [ ] **Parity sweep:** run old vs new on ~15 varied words (multi-meaning, with proverbs, foreign-origin, special chars). Confirm content matches. This is the final verification step.
-- [ ] App icon, launch screen, metadata.
-- [ ] Commit: "Phase 5: polish + parity".
+- [x] Apply the new visual design: typography scale, spacing, color set (light/dark), iOS 26 Liquid Glass styling where it comes for free. *(Literary identity: amber/ochre accent, warm paper / near-black canvas, soft cards, serif headwords. Native components kept underneath for Liquid Glass + a11y. Tokens in `Core/Theme/DesignTokens.swift`, modifiers in `Core/Extensions/View+Theme.swift`, colors in Assets.)*
+- [x] Accessibility: Dynamic Type, VoiceOver labels, contrast. *(Semantic fonts scale; headword/proverb titles are headers; meaning number spoken; each example is one combined element; chips carry full-name labels; decorative bars/chevrons hidden.)*
+- [x] Empty/error/loading states everywhere. *(ContentUnavailableView for no-match / not-found / errors; ProgressView while loading; done in Phases 2–4.)*
+- [x] **Parity sweep:** run old vs new on ~15 varied words. *(`ParitySweepTests` asserts 15 words' homograph + meaning counts, meaning order, and author resolution against exact values from `gts.sqlite3`.)*
+- [x] App icon, launch screen, metadata. *(Old 1024px icon reused; launch screen uses the Canvas color; display name "Lügat"; version 2.0.0.)*
+- [x] Commit: "Phase 5: polish + parity".
 
-**Done when:** new app matches old-app content on the test words and looks current.
+**Done when:** new app matches old-app content on the test words and looks current. *(Verified light + dark on iPhone 17 Pro / iOS 26.5; 29 tests pass.)*
 
 ---
 

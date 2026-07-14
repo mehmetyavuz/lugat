@@ -49,6 +49,7 @@ struct EntrySectionView: View {
                                 Image(systemName: "chevron.right")
                                     .font(.caption.weight(.semibold))
                                     .foregroundStyle(.tertiary)
+                                    .accessibilityHidden(true)
                             }
                             .contentShape(.rect)
                             .padding(.vertical, 8)

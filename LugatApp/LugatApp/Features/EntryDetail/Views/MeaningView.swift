@@ -11,9 +11,9 @@ struct MeaningView: View {
             Text("\(number)")
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(.tint)
-                .frame(width: 24, height: 24)
+                .frame(minWidth: 24, minHeight: 24)
                 .background(.tint.opacity(0.12), in: Circle())
-                .accessibilityHidden(true)
+                .accessibilityLabel("\(number).")
 
             VStack(alignment: .leading, spacing: 6) {
                 if !meaning.properties.isEmpty {
@@ -55,8 +55,10 @@ struct MeaningView: View {
                 Rectangle()
                     .fill(.tint.opacity(0.35))
                     .frame(width: 2)
+                    .accessibilityHidden(true)
             }
             .padding(.top, 2)
+            .accessibilityElement(children: .combine)
         }
     }
 }

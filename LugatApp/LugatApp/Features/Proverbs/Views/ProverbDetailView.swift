@@ -25,39 +25,51 @@ struct ProverbDetailView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .loaded(let entry):
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Atasözü ve deyim".uppercased())
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                        Text(proverb.text)
-                            .font(.title.bold())
-                    }
+                VStack(alignment: .leading, spacing: DesignTokens.Spacing.xl) {
+                    VStack(alignment: .leading, spacing: DesignTokens.Spacing.lg) {
+                        VStack(alignment: .leading, spacing: DesignTokens.Spacing.xs) {
+                            Text("Atasözü ve deyim".uppercased())
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.tint)
+                            Text(proverb.text)
+                                .font(.headword(.title))
+                                .accessibilityAddTraits(.isHeader)
+                        }
 
-                    if entry.meanings.isEmpty {
-                        Text("Bu atasözü için anlam bulunmuyor.")
-                            .font(.callout)
-                            .foregroundStyle(.secondary)
-                    } else {
-                        VStack(alignment: .leading, spacing: 16) {
-                            ForEach(Array(entry.meanings.enumerated()), id: \.element.meaning.id) { index, meaning in
-                                MeaningView(number: index + 1, meaning: meaning)
+                        if entry.meanings.isEmpty {
+                            Text("Bu atasözü için anlam bulunmuyor.")
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
+                        } else {
+                            VStack(alignment: .leading, spacing: DesignTokens.Spacing.lg) {
+                                ForEach(Array(entry.meanings.enumerated()), id: \.element.meaning.id) { index, meaning in
+                                    MeaningView(number: index + 1, meaning: meaning)
+                                }
                             }
                         }
                     }
+                    .cardSurface()
 
                     ShareLink(item: model.shareText(for: proverb)) {
                         Label("Paylaş", systemImage: "square.and.arrow.up")
                             .font(.headline)
                             .frame(maxWidth: .infinity, minHeight: 50)
-                            .background(.tint, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .background(
+                                LinearGradient(
+                                    colors: [.accentColor, .accentColor.opacity(0.82)],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                in: RoundedRectangle(cornerRadius: DesignTokens.Radius.button, style: .continuous)
+                            )
                             .foregroundStyle(.white)
                     }
-                    .padding(.top, 8)
                 }
-                .padding()
+                .padding(DesignTokens.Spacing.lg)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .screenCanvas()
+            .scrollContentBackground(.hidden)
         case .notFound:
             ContentUnavailableView(
                 "Kayıt bulunamadı",

@@ -34,17 +34,20 @@ struct EntryDetailView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .loaded(let entries):
             ScrollView {
-                VStack(alignment: .leading, spacing: 32) {
+                VStack(alignment: .leading, spacing: DesignTokens.Spacing.lg) {
                     ForEach(Array(entries.enumerated()), id: \.element.entry.id) { index, entry in
                         EntrySectionView(
                             entry: entry,
                             homographNumber: entries.count > 1 ? index + 1 : nil
                         )
+                        .cardSurface()
                     }
                 }
-                .padding()
+                .padding(DesignTokens.Spacing.lg)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .screenCanvas()
+            .scrollContentBackground(.hidden)
         case .notFound:
             ContentUnavailableView(
                 "Kayıt bulunamadı",

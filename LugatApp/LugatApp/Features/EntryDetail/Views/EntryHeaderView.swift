@@ -12,13 +12,15 @@ struct EntryHeaderView: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(entry.word)
-                    .font(.largeTitle.bold())
+                    .font(.headword())
                 if let homographNumber, let numeral = Self.romanNumeral(homographNumber) {
                     Text(numeral)
                         .font(.title3.weight(.semibold))
                         .foregroundStyle(.secondary)
                 }
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
 
             if let pronunciation = entry.pronunciation, !pronunciation.isEmpty {
                 Text(pronunciation)

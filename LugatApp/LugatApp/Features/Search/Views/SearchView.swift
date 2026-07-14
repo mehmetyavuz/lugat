@@ -14,9 +14,13 @@ struct SearchView: View {
         List(viewModel.suggestions, id: \.self) { word in
             NavigationLink(value: word) {
                 Text(word)
+                    .font(.body)
             }
+            .listRowBackground(Color.cardBackground)
         }
         .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .screenCanvas()
         .overlay {
             if viewModel.hasNoMatches {
                 ContentUnavailableView.search(text: viewModel.query)

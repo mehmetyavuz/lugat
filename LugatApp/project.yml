@@ -32,7 +32,8 @@ targets:
       path: LugatApp/Info.plist
       properties:
         CFBundleDisplayName: Lügat
-        UILaunchScreen: {}
+        UILaunchScreen:
+          UIColorName: Canvas
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         ITSAppUsesNonExemptEncryption: false
@@ -42,6 +43,7 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         CURRENT_PROJECT_VERSION: "1"
         MARKETING_VERSION: "2.0.0"
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
 
   LugatAppTests:
     type: bundle.unit-test

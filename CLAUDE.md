@@ -2,6 +2,13 @@
 
 > Read this first, every session. Keep it short and current. Details live in `REBUILD_PLAN.md`.
 
+## Status
+**The rebuild is complete — all of `REBUILD_PLAN.md` (Phases 0–5) is shipped.** The app is the
+single `LugatApp/` project (XcodeGen-generated from `LugatApp/project.yml` — run `xcodegen generate`
+after adding/removing files; never hand-edit the `.xcodeproj`). The old UIKit `Lugat/` project has
+been removed; it survives in git history (commit `395899b` and earlier) if you need the behavior
+reference. What's left is only the optional/later list in the plan (history, favorites, haptics, etc.).
+
 ## What this app is
 Lugat is an **offline Turkish dictionary** (TDK / Güncel Türkçe Sözlük data). A user types a word,
 gets prefix-autocomplete suggestions, taps one, and reads its full entry: meanings, examples with
@@ -9,8 +16,8 @@ their authors, grammatical properties, and related proverbs. Everything ships in
 no accounts, no backend.**
 
 ## The rebuild in one line
-Rebuild the UI and data layer from scratch in modern Swift, **reusing the existing data files
-unchanged**. The old Swift code is a spec, not a foundation.
+Rebuilt the UI and data layer from scratch in modern Swift, **reusing the existing data files
+unchanged**. The old Swift code was a spec, not a foundation (now gone; see git history).
 
 ## Target stack (decisions — do not re-litigate without reason)
 - **Swift 6**, strict concurrency on.
@@ -21,10 +28,11 @@ unchanged**. The old Swift code is a spec, not a foundation.
 - **Deployment target iOS 18** (build with Xcode 26). Adopt iOS 26 Liquid Glass styling where it's free.
 - Architecture: `Repository (GRDB) → @Observable ViewModel → SwiftUI View`. Keep it thin — this is a small app.
 
-## Assets to carry over UNCHANGED (the valuable part)
-- `gts.sqlite3` — 24 MB, **read-only**, bundled. Copy from the old `Lugat/assets/`. Do not regenerate.
-- `autocomplete.json` (~92k words) and `autocompleteSapka.json` — bundled, used for prefix search.
-- App icons / colors in `Assets.xcassets` — reuse or refresh, your call.
+## Assets (UNCHANGED — the valuable part)
+All bundled in `LugatApp/LugatApp/Resources/`:
+- `gts.sqlite3` — 24 MB, **read-only**, opened with `immutable=1`. Do not regenerate.
+- `autocomplete.json` (~92k words) — the prefix-search word list. `autocompleteSapka.json` also ships
+  but is **unused**: `TurkishText.fold` folds circumflex vowels, which subsumes that plain→circumflex map.
 
 ## Database schema (read-only; carries over intact)
 Counts: madde 92,406 · anlam 122,601 · ornek 34,614 · atasozu 15,312 · yazar 244 · ozellik 65.
@@ -50,12 +58,12 @@ Entry → many Proverbs.**
 3. **String-interpolated SQL** (`madde LIKE '\(x)'`). Always use GRDB parameter binding.
 4. **Main-thread DB access.** All lookups must be `async` off the main actor.
 
-## Feature checklist (parity target)
-- [ ] Search field with live prefix autocomplete (max ~10 results, de-duplicated).
-- [ ] Entry detail: meanings in order, examples in italics under each meaning, author name after example, properties, proverbs.
-- [ ] Proverb detail view (its own meaning + examples + author).
-- [ ] Share (word / proverb text) via the system share sheet.
-- [ ] Dismiss-keyboard-on-tap, focus search on launch.
+## Feature checklist (parity target — all shipped)
+- [x] Search field with live prefix autocomplete (max 10 results, de-duplicated).
+- [x] Entry detail: meanings in order, examples in italics under each meaning, author name after example, properties, proverbs.
+- [x] Proverb detail view (its own meaning + examples + author).
+- [x] Share (word / proverb text) via the system share sheet.
+- [x] Dismiss-keyboard-on-tap, focus search on launch.
 
 ## Conventions
 - English identifiers in code; keep Turkish only for user-facing dictionary text and DB column names.
@@ -65,5 +73,7 @@ Entry → many Proverbs.**
 
 ## Working agreement
 - Build in **vertical slices** (see REBUILD_PLAN.md), not layer-by-layer.
-- Keep the OLD project buildable as a behavior reference while rebuilding.
+- After adding/removing source files, run `xcodegen generate` in `LugatApp/` before building.
+- Tests: `xcodebuild test -project LugatApp/LugatApp.xcodeproj -scheme LugatApp` on an iOS 26 sim.
+  Read pass/fail from the log text, not the pipeline exit code (`| tail` masks it).
 - Update this file when a decision changes. Update the plan's checkboxes as slices land.

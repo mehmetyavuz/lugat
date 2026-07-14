@@ -39,12 +39,12 @@ Goal: given a word, return a fully-populated entry — correct and fast — with
 ## Phase 2 — Search + autocomplete  *(0.5 day)*
 Goal: type a word, see prefix suggestions.
 
-- [ ] Load `autocomplete.json` once into memory (background). Handle the şapka/circumflex variant.
-- [ ] `SearchViewModel` (`@Observable`, `@MainActor`): debounced query → prefix filter → de-dup → cap ~10 results. Turkish-locale-aware lowercasing.
-- [ ] `SearchView`: search field (focused on launch), results list, tap → navigation to detail. Tap-anywhere dismisses keyboard.
-- [ ] Commit: "Phase 2: search + autocomplete".
+- [x] Load `autocomplete.json` once into memory (background). Handle the şapka/circumflex variant. *(`AutocompleteIndex.loadBundled()` built off-main in `RootView`. The şapka variant is handled by folding â/î/û→a/i/u in `TurkishText.fold` — this subsumes `autocompleteSapka.json`, which is just a plain→circumflex map, so that file is unused.)*
+- [x] `SearchViewModel` (`@Observable`, `@MainActor`): debounced query → prefix filter → de-dup → cap ~10 results. Turkish-locale-aware lowercasing. *(200 ms debounce via task cancellation; scan runs off-main via `Task.detached`; Turkish-locale fold fixes İ/I, unlike old app's locale-independent lowercase; old off-by-one `[...10]` → 11 fixed to a hard cap of 10.)*
+- [x] `SearchView`: search field (focused on launch via `.searchFocused`), results list, tap → navigation to detail. Tap-anywhere dismisses keyboard (`.scrollDismissesKeyboard(.immediately)`).
+- [x] Commit: "Phase 2: search + autocomplete".
 
-**Done when:** typing filters live and selecting a word navigates to a (stub) detail screen.
+**Done when:** typing filters live and selecting a word navigates to a (stub) detail screen. *(Verified: `AutocompleteIndexTests`/`TurkishTextTests` cover folding, prefix, dedup, cap, şapka; `SearchFlowUITests` drives the real app type→filter→tap→detail on the simulator. Stub `EntryDetailView` does a real repository lookup — Phase 3 replaces its rendering.)*
 
 ---
 

@@ -10,18 +10,33 @@
 		00A23391BB763617DE7CF550 /* BundledAssetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2F6F72247E37E16DB4F7BB5 /* BundledAssetTests.swift */; };
 		077EFDE868457554BC5449DE /* autocompleteSapka.json in Resources */ = {isa = PBXBuildFile; fileRef = 23F002D6CEBC7038C277272E /* autocompleteSapka.json */; };
 		106D0DD131558C7E881C8769 /* gts.sqlite3 in Resources */ = {isa = PBXBuildFile; fileRef = 135F22259E4A47F64B3EA7C3 /* gts.sqlite3 */; };
+		15CF7B6627CA4B037671DD55 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0D75747EADE6EBB11793E5 /* RootView.swift */; };
 		1AC31EB425EE04D8075E2C53 /* autocomplete.json in Resources */ = {isa = PBXBuildFile; fileRef = 571542607C59A7B1F7C9613F /* autocomplete.json */; };
+		1EEEC6B01AC5084323CC63A1 /* AutocompleteIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF46EA895397D9F34943AE2 /* AutocompleteIndex.swift */; };
 		2B940F3D0DF719A91622A7EB /* LugatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A7BBA3C12B04A9FDAC5490 /* LugatApp.swift */; };
+		3B387B8BACD58B0968F9AB49 /* EntryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D5B1C86E040F8BDC7DC7E7 /* EntryDetailView.swift */; };
 		425142702701A6C79E666493 /* DictionaryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9087A7A0E8E8233F4BCFC6D8 /* DictionaryModels.swift */; };
-		7772D924EAAEF0ED12C5A2B5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCD181053B93761A9E5CAE5F /* ContentView.swift */; };
+		5C46D16E70CECACEEB232B60 /* TurkishText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85EE611AD8963C80E35B92C5 /* TurkishText.swift */; };
+		678677F0BA5A71983778EED6 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 218244368F043D1A57EDDCB8 /* AppEnvironment.swift */; };
+		7078711ED520E8075A3C9E33 /* AutocompleteIndexTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5637398815DEF38C610305C /* AutocompleteIndexTests.swift */; };
 		92FBB17F6D3A6A52CBA0A17C /* DictionaryRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = C745AB51FF7D9419773E3F41 /* DictionaryRepository.swift */; };
 		A79B2721BBF0CAA81CBBF8B1 /* DictionaryDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC6106569767619CF1DE517 /* DictionaryDatabase.swift */; };
 		ABFD75D7F147D3C97B82E061 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 151ADD66F9AFB374FBF5D3B4 /* Assets.xcassets */; };
 		C1C837F5E56738679FEE4377 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 876D1922364050DBB4C31F82 /* GRDB */; };
+		C62ABA82F3F9E0C39E2B2BFD /* SearchFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01BB7C699BADED1D9A12AE3E /* SearchFlowUITests.swift */; };
 		ECBE2A16931B0D52723F84B2 /* DictionaryRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0FFC961F9E94C448DF7C1E /* DictionaryRepositoryTests.swift */; };
+		F1E1E91ACB3E3816CE770C3D /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99E35D2B39195D53D994DA57 /* SearchViewModel.swift */; };
+		F2513636FA1E7A3DD1C7B37B /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF4C2B64C6B48EBC5841EAE9 /* SearchView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		8FBC3C823FDF2C361711B9EA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D70E7FA72B8B780FFC231478 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 613114345EF6B72560E565E2;
+			remoteInfo = LugatApp;
+		};
 		DB3A475D7ED5C4F3FE103F3C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = D70E7FA72B8B780FFC231478 /* Project object */;
@@ -32,19 +47,28 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		01BB7C699BADED1D9A12AE3E /* SearchFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchFlowUITests.swift; sourceTree = "<group>"; };
 		135F22259E4A47F64B3EA7C3 /* gts.sqlite3 */ = {isa = PBXFileReference; path = gts.sqlite3; sourceTree = "<group>"; };
 		151ADD66F9AFB374FBF5D3B4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		218244368F043D1A57EDDCB8 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		23F002D6CEBC7038C277272E /* autocompleteSapka.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = autocompleteSapka.json; sourceTree = "<group>"; };
 		2C310F4DA0441AC279F808E5 /* LugatApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LugatApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4491D7A747A2D79A6B51B782 /* LugatAppUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LugatAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		55A7BBA3C12B04A9FDAC5490 /* LugatApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LugatApp.swift; sourceTree = "<group>"; };
 		571542607C59A7B1F7C9613F /* autocomplete.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = autocomplete.json; sourceTree = "<group>"; };
 		67A1A559A3F87A33872E1117 /* LugatAppTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LugatAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		85EE611AD8963C80E35B92C5 /* TurkishText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurkishText.swift; sourceTree = "<group>"; };
 		9087A7A0E8E8233F4BCFC6D8 /* DictionaryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryModels.swift; sourceTree = "<group>"; };
+		99E35D2B39195D53D994DA57 /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
+		BD0D75747EADE6EBB11793E5 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		C745AB51FF7D9419773E3F41 /* DictionaryRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryRepository.swift; sourceTree = "<group>"; };
 		CCC6106569767619CF1DE517 /* DictionaryDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryDatabase.swift; sourceTree = "<group>"; };
 		CE0FFC961F9E94C448DF7C1E /* DictionaryRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryRepositoryTests.swift; sourceTree = "<group>"; };
-		DCD181053B93761A9E5CAE5F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		DF4C2B64C6B48EBC5841EAE9 /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
 		E2F6F72247E37E16DB4F7BB5 /* BundledAssetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundledAssetTests.swift; sourceTree = "<group>"; };
+		EFF46EA895397D9F34943AE2 /* AutocompleteIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutocompleteIndex.swift; sourceTree = "<group>"; };
+		F1D5B1C86E040F8BDC7DC7E7 /* EntryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryDetailView.swift; sourceTree = "<group>"; };
+		F5637398815DEF38C610305C /* AutocompleteIndexTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutocompleteIndexTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -59,6 +83,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		079E9C1BCE44876DA333A37A /* LugatAppUITests */ = {
+			isa = PBXGroup;
+			children = (
+				01BB7C699BADED1D9A12AE3E /* SearchFlowUITests.swift */,
+			);
+			path = LugatAppUITests;
+			sourceTree = "<group>";
+		};
 		18B0A82D32FA4F82B764E946 /* Features */ = {
 			isa = PBXGroup;
 			children = (
@@ -74,15 +106,25 @@
 		1F253AD6397AF59936D16181 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				DCD181053B93761A9E5CAE5F /* ContentView.swift */,
+				218244368F043D1A57EDDCB8 /* AppEnvironment.swift */,
 				55A7BBA3C12B04A9FDAC5490 /* LugatApp.swift */,
+				BD0D75747EADE6EBB11793E5 /* RootView.swift */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		3030C8B6957FC4CF9D723CE0 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				99E35D2B39195D53D994DA57 /* SearchViewModel.swift */,
+			);
+			path = ViewModels;
 			sourceTree = "<group>";
 		};
 		373B39CB2F25309CB202CF5A /* EntryDetail */ = {
 			isa = PBXGroup;
 			children = (
+				BF73951A06327096438B5DD1 /* Views */,
 			);
 			path = EntryDetail;
 			sourceTree = "<group>";
@@ -92,6 +134,7 @@
 			children = (
 				4A814A325504633FB24F173E /* LugatApp */,
 				A76B4FE3F548CD1D63BD6A3C /* LugatAppTests */,
+				079E9C1BCE44876DA333A37A /* LugatAppUITests */,
 				E90ECBDA44986D6F695019D0 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -126,9 +169,26 @@
 			path = Favorites;
 			sourceTree = "<group>";
 		};
+		93AEEDEEBF7E1A813280FA01 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				DF4C2B64C6B48EBC5841EAE9 /* SearchView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A14491AE399D1DA819C267E8 /* Autocomplete */ = {
+			isa = PBXGroup;
+			children = (
+				EFF46EA895397D9F34943AE2 /* AutocompleteIndex.swift */,
+			);
+			path = Autocomplete;
+			sourceTree = "<group>";
+		};
 		A1C18ACC157CB7EE17018378 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				85EE611AD8963C80E35B92C5 /* TurkishText.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -136,6 +196,7 @@
 		A76B4FE3F548CD1D63BD6A3C /* LugatAppTests */ = {
 			isa = PBXGroup;
 			children = (
+				F5637398815DEF38C610305C /* AutocompleteIndexTests.swift */,
 				E2F6F72247E37E16DB4F7BB5 /* BundledAssetTests.swift */,
 				CE0FFC961F9E94C448DF7C1E /* DictionaryRepositoryTests.swift */,
 			);
@@ -145,13 +206,24 @@
 		BA67208E5186FCBBA565AB53 /* Search */ = {
 			isa = PBXGroup;
 			children = (
+				3030C8B6957FC4CF9D723CE0 /* ViewModels */,
+				93AEEDEEBF7E1A813280FA01 /* Views */,
 			);
 			path = Search;
+			sourceTree = "<group>";
+		};
+		BF73951A06327096438B5DD1 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F1D5B1C86E040F8BDC7DC7E7 /* EntryDetailView.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 		CED6D2A7885F8474F4CA9EE1 /* Data */ = {
 			isa = PBXGroup;
 			children = (
+				A14491AE399D1DA819C267E8 /* Autocomplete */,
 				4F320CBC1DEB6D9234CF20BC /* Dictionary */,
 			);
 			path = Data;
@@ -172,6 +244,7 @@
 			children = (
 				2C310F4DA0441AC279F808E5 /* LugatApp.app */,
 				67A1A559A3F87A33872E1117 /* LugatAppTests.xctest */,
+				4491D7A747A2D79A6B51B782 /* LugatAppUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -231,6 +304,24 @@
 			productReference = 2C310F4DA0441AC279F808E5 /* LugatApp.app */;
 			productType = "com.apple.product-type.application";
 		};
+		AC716A39342E21C99D58007A /* LugatAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E09A7483DBDD11652980AC46 /* Build configuration list for PBXNativeTarget "LugatAppUITests" */;
+			buildPhases = (
+				1AE3F7144524CD9603505CB3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				22E587FFBD7C2992E2BE071F /* PBXTargetDependency */,
+			);
+			name = LugatAppUITests;
+			packageProductDependencies = (
+			);
+			productName = LugatAppUITests;
+			productReference = 4491D7A747A2D79A6B51B782 /* LugatAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -240,6 +331,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					AC716A39342E21C99D58007A = {
+						TestTargetID = 613114345EF6B72560E565E2;
+					};
 				};
 			};
 			buildConfigurationList = 119B447B7135463F801EDD2F /* Build configuration list for PBXProject "LugatApp" */;
@@ -261,6 +355,7 @@
 			targets = (
 				613114345EF6B72560E565E2 /* LugatApp */,
 				074DE15251DC9E7A509022E4 /* LugatAppTests */,
+				AC716A39342E21C99D58007A /* LugatAppUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -280,10 +375,19 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1AE3F7144524CD9603505CB3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C62ABA82F3F9E0C39E2B2BFD /* SearchFlowUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		3FC6A835E6BF4E3AA0E05A26 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7078711ED520E8075A3C9E33 /* AutocompleteIndexTests.swift in Sources */,
 				00A23391BB763617DE7CF550 /* BundledAssetTests.swift in Sources */,
 				ECBE2A16931B0D52723F84B2 /* DictionaryRepositoryTests.swift in Sources */,
 			);
@@ -293,17 +397,28 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7772D924EAAEF0ED12C5A2B5 /* ContentView.swift in Sources */,
+				678677F0BA5A71983778EED6 /* AppEnvironment.swift in Sources */,
+				1EEEC6B01AC5084323CC63A1 /* AutocompleteIndex.swift in Sources */,
 				A79B2721BBF0CAA81CBBF8B1 /* DictionaryDatabase.swift in Sources */,
 				425142702701A6C79E666493 /* DictionaryModels.swift in Sources */,
 				92FBB17F6D3A6A52CBA0A17C /* DictionaryRepository.swift in Sources */,
+				3B387B8BACD58B0968F9AB49 /* EntryDetailView.swift in Sources */,
 				2B940F3D0DF719A91622A7EB /* LugatApp.swift in Sources */,
+				15CF7B6627CA4B037671DD55 /* RootView.swift in Sources */,
+				F2513636FA1E7A3DD1C7B37B /* SearchView.swift in Sources */,
+				F1E1E91ACB3E3816CE770C3D /* SearchViewModel.swift in Sources */,
+				5C46D16E70CECACEEB232B60 /* TurkishText.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		22E587FFBD7C2992E2BE071F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 613114345EF6B72560E565E2 /* LugatApp */;
+			targetProxy = 8FBC3C823FDF2C361711B9EA /* PBXContainerItemProxy */;
+		};
 		ED02CF9AD088509586AD6995 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 613114345EF6B72560E565E2 /* LugatApp */;
@@ -327,6 +442,38 @@
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LugatApp.app/LugatApp";
 			};
 			name = Release;
+		};
+		2A7677A16EDA13576DED5E86 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LugatApp;
+			};
+			name = Release;
+		};
+		3B687976D3D429349174824D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LugatApp;
+			};
+			name = Debug;
 		};
 		84196072D663EE456750D881 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -527,6 +674,15 @@
 			buildConfigurations = (
 				EFEEF89CFAC10F2E0CC76830 /* Debug */,
 				84196072D663EE456750D881 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E09A7483DBDD11652980AC46 /* Build configuration list for PBXNativeTarget "LugatAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3B687976D3D429349174824D /* Debug */,
+				2A7677A16EDA13576DED5E86 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

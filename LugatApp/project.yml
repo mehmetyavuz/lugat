@@ -54,6 +54,17 @@ targets:
       base:
         GENERATE_INFOPLIST_FILE: YES
 
+  LugatAppUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: LugatAppUITests
+    dependencies:
+      - target: LugatApp
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+
 schemes:
   LugatApp:
     build:
@@ -65,5 +76,6 @@ schemes:
       config: Debug
       targets:
         - LugatAppTests
+        - LugatAppUITests
     archive:
       config: Release

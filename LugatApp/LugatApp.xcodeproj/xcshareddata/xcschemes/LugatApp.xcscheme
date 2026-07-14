@@ -50,6 +50,17 @@
                ReferencedContainer = "container:LugatApp.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "AC716A39342E21C99D58007A"
+               BuildableName = "LugatAppUITests.xctest"
+               BlueprintName = "LugatAppUITests"
+               ReferencedContainer = "container:LugatApp.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

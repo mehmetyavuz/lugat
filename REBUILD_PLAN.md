@@ -22,15 +22,15 @@ Goal: an empty app builds and runs on iOS 18.
 ## Phase 1 — Data layer  *(1 day, the core of the rebuild)*
 Goal: given a word, return a fully-populated entry — correct and fast — with zero UI.
 
-- [ ] Define models as GRDB records (`FetchableRecord`, `Codable`): `Entry`, `Meaning`, `Example`, `Author`, `Property`, `Proverb`. Map columns per the schema table in CLAUDE.md.
-- [ ] Open the bundled DB **read-only** via a GRDB `DatabaseQueue` (or `DatabasePool`).
-- [ ] Implement `DictionaryRepository` with `async` methods:
-  - `entry(for word: String) async throws -> Entry?` — headword + nested meanings → examples → author, properties, proverbs.
-  - `proverb(for text: String) async throws -> ...` — proverb's meaning/examples.
-  - **Kill the N+1 pattern:** use GRDB associations, or batch child rows with `WHERE parent_id IN (…)` and group in memory. No per-row queries in loops.
-- [ ] All methods run off the main actor; use parameter binding (never string interpolation).
-- [ ] **Verification (do not skip):** write unit tests that fetch a few known words (e.g. one with proverbs, one with multiple meanings/examples) and assert the object graph matches what the OLD app produces. Run old + new side by side on the same words.
-- [ ] Commit: "Phase 1: GRDB data layer + tests".
+- [x] Define models as GRDB records (`FetchableRecord`, `Codable`): `Entry`, `Meaning`, `Example`, `Author`, `Property`, `Proverb`. Map columns per the schema table in CLAUDE.md. *(In `Data/Dictionary/DictionaryModels.swift`, plus `EntryDetail`/`MeaningDetail`/`ExampleDetail` aggregates for decoding the nested graph.)*
+- [x] Open the bundled DB **read-only** via a GRDB `DatabaseQueue` (or `DatabasePool`). *(`DictionaryDatabase.openBundled()` — `Configuration.readonly = true`, DatabaseQueue.)*
+- [x] Implement `DictionaryRepository` with `async` methods:
+  - [x] `entries(matching: String)` / `entry(id:)` — headword + nested meanings → examples → author, properties, proverbs. *(Returns `[EntryDetail]` since 690 headwords are homographs.)*
+  - [x] `proverbEntry(id:)` / `proverbEntry(matching:)` — proverbs are themselves `madde` rows, so this reuses the entry lookup.
+  - [x] **Kill the N+1 pattern:** GRDB `including(all:)` prefetches with batched `WHERE IN` — the full graph is exactly 5 SELECTs (verified via `db.trace`).
+- [x] All methods run off the main actor (async `DatabaseQueue.read`); parameter binding only (`filter(Column("madde") == word)`, `filter(key:)`).
+- [x] **Verification (do not skip):** `DictionaryRepositoryTests.swift` — 14 tests asserting byte-exact object graphs pulled straight from `gts.sqlite3` (kitap full graph, Avar homographs, başlamak sira-ordering, proverb detail + zero-meaning proverb, multi-example/-property, NULL author, telaffuz/circumflex words). Ordering corrected to old-app parity: **proverbs by `atasozu.madde_id` asc**, not pivot order.
+- [x] Commit: "Phase 1: GRDB data layer + tests".
 
 **Done when:** tests pass and a lookup returns the full graph in one fast async call.
 

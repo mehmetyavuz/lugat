@@ -12,9 +12,13 @@
 		106D0DD131558C7E881C8769 /* gts.sqlite3 in Resources */ = {isa = PBXBuildFile; fileRef = 135F22259E4A47F64B3EA7C3 /* gts.sqlite3 */; };
 		1AC31EB425EE04D8075E2C53 /* autocomplete.json in Resources */ = {isa = PBXBuildFile; fileRef = 571542607C59A7B1F7C9613F /* autocomplete.json */; };
 		2B940F3D0DF719A91622A7EB /* LugatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A7BBA3C12B04A9FDAC5490 /* LugatApp.swift */; };
+		425142702701A6C79E666493 /* DictionaryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9087A7A0E8E8233F4BCFC6D8 /* DictionaryModels.swift */; };
 		7772D924EAAEF0ED12C5A2B5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCD181053B93761A9E5CAE5F /* ContentView.swift */; };
+		92FBB17F6D3A6A52CBA0A17C /* DictionaryRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = C745AB51FF7D9419773E3F41 /* DictionaryRepository.swift */; };
+		A79B2721BBF0CAA81CBBF8B1 /* DictionaryDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC6106569767619CF1DE517 /* DictionaryDatabase.swift */; };
 		ABFD75D7F147D3C97B82E061 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 151ADD66F9AFB374FBF5D3B4 /* Assets.xcassets */; };
 		C1C837F5E56738679FEE4377 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 876D1922364050DBB4C31F82 /* GRDB */; };
+		ECBE2A16931B0D52723F84B2 /* DictionaryRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0FFC961F9E94C448DF7C1E /* DictionaryRepositoryTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -35,6 +39,10 @@
 		55A7BBA3C12B04A9FDAC5490 /* LugatApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LugatApp.swift; sourceTree = "<group>"; };
 		571542607C59A7B1F7C9613F /* autocomplete.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = autocomplete.json; sourceTree = "<group>"; };
 		67A1A559A3F87A33872E1117 /* LugatAppTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LugatAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9087A7A0E8E8233F4BCFC6D8 /* DictionaryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryModels.swift; sourceTree = "<group>"; };
+		C745AB51FF7D9419773E3F41 /* DictionaryRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryRepository.swift; sourceTree = "<group>"; };
+		CCC6106569767619CF1DE517 /* DictionaryDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryDatabase.swift; sourceTree = "<group>"; };
+		CE0FFC961F9E94C448DF7C1E /* DictionaryRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryRepositoryTests.swift; sourceTree = "<group>"; };
 		DCD181053B93761A9E5CAE5F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		E2F6F72247E37E16DB4F7BB5 /* BundledAssetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundledAssetTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -101,6 +109,16 @@
 			path = LugatApp;
 			sourceTree = "<group>";
 		};
+		4F320CBC1DEB6D9234CF20BC /* Dictionary */ = {
+			isa = PBXGroup;
+			children = (
+				CCC6106569767619CF1DE517 /* DictionaryDatabase.swift */,
+				9087A7A0E8E8233F4BCFC6D8 /* DictionaryModels.swift */,
+				C745AB51FF7D9419773E3F41 /* DictionaryRepository.swift */,
+			);
+			path = Dictionary;
+			sourceTree = "<group>";
+		};
 		7E136264FBDDEB8287D0BD9C /* Favorites */ = {
 			isa = PBXGroup;
 			children = (
@@ -119,6 +137,7 @@
 			isa = PBXGroup;
 			children = (
 				E2F6F72247E37E16DB4F7BB5 /* BundledAssetTests.swift */,
+				CE0FFC961F9E94C448DF7C1E /* DictionaryRepositoryTests.swift */,
 			);
 			path = LugatAppTests;
 			sourceTree = "<group>";
@@ -133,6 +152,7 @@
 		CED6D2A7885F8474F4CA9EE1 /* Data */ = {
 			isa = PBXGroup;
 			children = (
+				4F320CBC1DEB6D9234CF20BC /* Dictionary */,
 			);
 			path = Data;
 			sourceTree = "<group>";
@@ -265,6 +285,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				00A23391BB763617DE7CF550 /* BundledAssetTests.swift in Sources */,
+				ECBE2A16931B0D52723F84B2 /* DictionaryRepositoryTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -273,6 +294,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				7772D924EAAEF0ED12C5A2B5 /* ContentView.swift in Sources */,
+				A79B2721BBF0CAA81CBBF8B1 /* DictionaryDatabase.swift in Sources */,
+				425142702701A6C79E666493 /* DictionaryModels.swift in Sources */,
+				92FBB17F6D3A6A52CBA0A17C /* DictionaryRepository.swift in Sources */,
 				2B940F3D0DF719A91622A7EB /* LugatApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

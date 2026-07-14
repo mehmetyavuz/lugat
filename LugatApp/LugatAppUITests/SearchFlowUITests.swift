@@ -36,6 +36,24 @@ final class SearchFlowUITests: XCTestCase {
     }
 
     @MainActor
+    func testWordOfTheDayCardNavigatesToDetail() throws {
+        let app = XCUIApplication()
+        app.launch()
+
+        let card = app.buttons
+            .containing(NSPredicate(format: "label CONTAINS %@", "GÜNÜN KELİMESİ"))
+            .firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 10), "word of the day card should show on launch")
+        card.tap()
+
+        // Navigated off the search screen into an entry detail.
+        XCTAssertTrue(
+            app.navigationBars.buttons["Lügat"].waitForExistence(timeout: 5),
+            "tapping the word of the day should open its entry detail"
+        )
+    }
+
+    @MainActor
     func testTappingProverbOpensProverbDetail() throws {
         let app = XCUIApplication()
         app.launch()

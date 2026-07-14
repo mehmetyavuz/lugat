@@ -59,6 +59,35 @@ struct DictionaryRepository: Sendable {
         }
     }
 
+    /// A "word of the day" chosen deterministically from `date`: a real word
+    /// (not a proverb, proper noun, or plural) with at least one meaning. The
+    /// same day always yields the same word; it rotates once per local day.
+    func wordOfTheDay(for date: Date = Date()) async throws -> DailyWord? {
+        try await database.read { db in
+            let eligible = "cesit = 0 AND ozel_mi = 0 AND cogul_mu = 0 AND anlam_say > 0"
+            let count = try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM madde WHERE \(eligible)") ?? 0
+            guard count > 0 else { return nil }
+
+            let offset = Self.dayIndex(for: date) % count
+            return try DailyWord.fetchOne(db, sql: """
+                SELECT m.madde_id AS id, m.madde AS word,
+                    (SELECT a.anlam FROM anlam a
+                     WHERE a.madde_id = m.madde_id ORDER BY a.anlam_sira LIMIT 1) AS meaning
+                FROM madde m
+                WHERE \(eligible)
+                ORDER BY m.madde_id
+                LIMIT 1 OFFSET ?
+                """, arguments: [offset])
+        }
+    }
+
+    /// Non-negative day count for `date` in the current calendar — stable
+    /// within a local day, advancing by one each day.
+    static func dayIndex(for date: Date, calendar: Calendar = .current) -> Int {
+        let days = Int(calendar.startOfDay(for: date).timeIntervalSinceReferenceDate / 86_400)
+        return max(0, days)
+    }
+
     /// The full-graph request: meanings in `anlam_sira` order (the old app
     /// relied on rowid order, which is wrong for 8 entries), examples in
     /// `ornek_sira` order with their optional author, properties in

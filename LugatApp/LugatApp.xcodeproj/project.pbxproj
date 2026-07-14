@@ -15,6 +15,7 @@
 		1AC31EB425EE04D8075E2C53 /* autocomplete.json in Resources */ = {isa = PBXBuildFile; fileRef = 571542607C59A7B1F7C9613F /* autocomplete.json */; };
 		1EEEC6B01AC5084323CC63A1 /* AutocompleteIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF46EA895397D9F34943AE2 /* AutocompleteIndex.swift */; };
 		22E377DD9B49F3953A33BFD4 /* TagChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90F8A25CD28D8A3C52913FCA /* TagChip.swift */; };
+		27D43377F9C8E88F48DFBC6C /* WordOfTheDayCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2D683076891898671EC678C /* WordOfTheDayCard.swift */; };
 		2B940F3D0DF719A91622A7EB /* LugatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A7BBA3C12B04A9FDAC5490 /* LugatApp.swift */; };
 		3B387B8BACD58B0968F9AB49 /* EntryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D5B1C86E040F8BDC7DC7E7 /* EntryDetailView.swift */; };
 		422ECEC51717160F7F07D81E /* ProverbDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 325C63619A2858BB882E12E9 /* ProverbDetailView.swift */; };
@@ -22,6 +23,7 @@
 		557005DA4B91931C0AA83BA4 /* ParitySweepTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 934354DD85BE2EAAD1E2BD74 /* ParitySweepTests.swift */; };
 		5C46D16E70CECACEEB232B60 /* TurkishText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85EE611AD8963C80E35B92C5 /* TurkishText.swift */; };
 		678677F0BA5A71983778EED6 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 218244368F043D1A57EDDCB8 /* AppEnvironment.swift */; };
+		704FC5521A321C6D6190F559 /* WordOfTheDayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA069C719BBC22D5CBA5ACC7 /* WordOfTheDayTests.swift */; };
 		7078711ED520E8075A3C9E33 /* AutocompleteIndexTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5637398815DEF38C610305C /* AutocompleteIndexTests.swift */; };
 		7261100C937BA6DBAD78F6FA /* EntryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11789FD706FBC29825F0F2B /* EntryViewModel.swift */; };
 		8DE5EE91855B6A3C383297EB /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E62951ADB5157BA78C4AE7 /* DesignTokens.swift */; };
@@ -78,6 +80,7 @@
 		934354DD85BE2EAAD1E2BD74 /* ParitySweepTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParitySweepTests.swift; sourceTree = "<group>"; };
 		99E35D2B39195D53D994DA57 /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
 		B11789FD706FBC29825F0F2B /* EntryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryViewModel.swift; sourceTree = "<group>"; };
+		B2D683076891898671EC678C /* WordOfTheDayCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordOfTheDayCard.swift; sourceTree = "<group>"; };
 		BD0D75747EADE6EBB11793E5 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		C1F8C4C03E9DB992F1908DE9 /* EntrySectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntrySectionView.swift; sourceTree = "<group>"; };
 		C745AB51FF7D9419773E3F41 /* DictionaryRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryRepository.swift; sourceTree = "<group>"; };
@@ -89,6 +92,7 @@
 		EFF46EA895397D9F34943AE2 /* AutocompleteIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutocompleteIndex.swift; sourceTree = "<group>"; };
 		F1D5B1C86E040F8BDC7DC7E7 /* EntryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryDetailView.swift; sourceTree = "<group>"; };
 		F5637398815DEF38C610305C /* AutocompleteIndexTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutocompleteIndexTests.swift; sourceTree = "<group>"; };
+		FA069C719BBC22D5CBA5ACC7 /* WordOfTheDayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordOfTheDayTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -234,6 +238,7 @@
 			isa = PBXGroup;
 			children = (
 				DF4C2B64C6B48EBC5841EAE9 /* SearchView.swift */,
+				B2D683076891898671EC678C /* WordOfTheDayCard.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -264,6 +269,7 @@
 				E2F6F72247E37E16DB4F7BB5 /* BundledAssetTests.swift */,
 				CE0FFC961F9E94C448DF7C1E /* DictionaryRepositoryTests.swift */,
 				934354DD85BE2EAAD1E2BD74 /* ParitySweepTests.swift */,
+				FA069C719BBC22D5CBA5ACC7 /* WordOfTheDayTests.swift */,
 			);
 			path = LugatAppTests;
 			sourceTree = "<group>";
@@ -469,6 +475,7 @@
 				00A23391BB763617DE7CF550 /* BundledAssetTests.swift in Sources */,
 				ECBE2A16931B0D52723F84B2 /* DictionaryRepositoryTests.swift in Sources */,
 				557005DA4B91931C0AA83BA4 /* ParitySweepTests.swift in Sources */,
+				704FC5521A321C6D6190F559 /* WordOfTheDayTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -496,6 +503,7 @@
 				22E377DD9B49F3953A33BFD4 /* TagChip.swift in Sources */,
 				5C46D16E70CECACEEB232B60 /* TurkishText.swift in Sources */,
 				1216A3AE4BF0C958A8825294 /* View+Theme.swift in Sources */,
+				27D43377F9C8E88F48DFBC6C /* WordOfTheDayCard.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

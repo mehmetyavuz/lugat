@@ -14,6 +14,7 @@ final class SearchViewModel {
     }
 
     private(set) var suggestions: [String] = []
+    private(set) var wordOfTheDay: DailyWord?
 
     private let index: AutocompleteIndex
     private let debounce: Duration
@@ -27,6 +28,12 @@ final class SearchViewModel {
     /// True once the user has typed something but no words match.
     var hasNoMatches: Bool {
         !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && suggestions.isEmpty
+    }
+
+    /// Loads the word of the day once (kept for the session).
+    func loadWordOfTheDay(using repository: DictionaryRepository?) async {
+        guard wordOfTheDay == nil, let repository else { return }
+        wordOfTheDay = try? await repository.wordOfTheDay()
     }
 
     private func queryChanged() {

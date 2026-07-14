@@ -202,3 +202,13 @@ struct EntryDetail: Decodable, Hashable, Sendable, FetchableRecord {
     var meanings: [MeaningDetail]
     var proverbs: [Proverb]
 }
+
+/// The word-of-the-day: a headword plus its first meaning as a teaser.
+struct DailyWord: Decodable, Hashable, Sendable, FetchableRecord {
+    var id: Int64
+    var word: String
+    var meaning: String?
+
+    /// Blank stand-in for a redacted loading placeholder.
+    static let placeholder = DailyWord(id: 0, word: "kelime", meaning: "Bir anlamı olan söz.")
+}

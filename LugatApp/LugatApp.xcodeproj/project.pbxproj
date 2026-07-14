@@ -20,17 +20,20 @@
 		3B387B8BACD58B0968F9AB49 /* EntryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D5B1C86E040F8BDC7DC7E7 /* EntryDetailView.swift */; };
 		422ECEC51717160F7F07D81E /* ProverbDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 325C63619A2858BB882E12E9 /* ProverbDetailView.swift */; };
 		425142702701A6C79E666493 /* DictionaryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9087A7A0E8E8233F4BCFC6D8 /* DictionaryModels.swift */; };
+		4BD6E77CF3B4F6DCFB7DA596 /* FavoritesStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8695D9CC0317690B4739C62 /* FavoritesStoreTests.swift */; };
 		557005DA4B91931C0AA83BA4 /* ParitySweepTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 934354DD85BE2EAAD1E2BD74 /* ParitySweepTests.swift */; };
 		5C46D16E70CECACEEB232B60 /* TurkishText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85EE611AD8963C80E35B92C5 /* TurkishText.swift */; };
 		678677F0BA5A71983778EED6 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 218244368F043D1A57EDDCB8 /* AppEnvironment.swift */; };
 		704FC5521A321C6D6190F559 /* WordOfTheDayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA069C719BBC22D5CBA5ACC7 /* WordOfTheDayTests.swift */; };
 		7078711ED520E8075A3C9E33 /* AutocompleteIndexTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5637398815DEF38C610305C /* AutocompleteIndexTests.swift */; };
 		7261100C937BA6DBAD78F6FA /* EntryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11789FD706FBC29825F0F2B /* EntryViewModel.swift */; };
+		743BD3F6B23B9CE7D27D3B9E /* FavoritesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 155DB68F5FBAB6B1830E7C9B /* FavoritesStore.swift */; };
 		8DE5EE91855B6A3C383297EB /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E62951ADB5157BA78C4AE7 /* DesignTokens.swift */; };
 		92FBB17F6D3A6A52CBA0A17C /* DictionaryRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = C745AB51FF7D9419773E3F41 /* DictionaryRepository.swift */; };
 		A33E14116EB135FE4066A96D /* MeaningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 828EEC50EC2AA96E0C78FE1C /* MeaningView.swift */; };
 		A79B2721BBF0CAA81CBBF8B1 /* DictionaryDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC6106569767619CF1DE517 /* DictionaryDatabase.swift */; };
 		ABFD75D7F147D3C97B82E061 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 151ADD66F9AFB374FBF5D3B4 /* Assets.xcassets */; };
+		BEF2D0C7E19F1CE6B28D6D2A /* FavoriteWord.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6B1985B373FBED6F5675B0D /* FavoriteWord.swift */; };
 		C1C837F5E56738679FEE4377 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 876D1922364050DBB4C31F82 /* GRDB */; };
 		C62ABA82F3F9E0C39E2B2BFD /* SearchFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01BB7C699BADED1D9A12AE3E /* SearchFlowUITests.swift */; };
 		CCEF1483E89E92373D83046E /* EntrySectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1F8C4C03E9DB992F1908DE9 /* EntrySectionView.swift */; };
@@ -63,6 +66,7 @@
 		09F6FBE9579FB677E893E1D0 /* EntryHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryHeaderView.swift; sourceTree = "<group>"; };
 		135F22259E4A47F64B3EA7C3 /* gts.sqlite3 */ = {isa = PBXFileReference; path = gts.sqlite3; sourceTree = "<group>"; };
 		151ADD66F9AFB374FBF5D3B4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		155DB68F5FBAB6B1830E7C9B /* FavoritesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesStore.swift; sourceTree = "<group>"; };
 		218244368F043D1A57EDDCB8 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		23F002D6CEBC7038C277272E /* autocompleteSapka.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = autocompleteSapka.json; sourceTree = "<group>"; };
 		2C310F4DA0441AC279F808E5 /* LugatApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LugatApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -86,6 +90,8 @@
 		C745AB51FF7D9419773E3F41 /* DictionaryRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryRepository.swift; sourceTree = "<group>"; };
 		CCC6106569767619CF1DE517 /* DictionaryDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryDatabase.swift; sourceTree = "<group>"; };
 		CE0FFC961F9E94C448DF7C1E /* DictionaryRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryRepositoryTests.swift; sourceTree = "<group>"; };
+		D6B1985B373FBED6F5675B0D /* FavoriteWord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteWord.swift; sourceTree = "<group>"; };
+		D8695D9CC0317690B4739C62 /* FavoritesStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesStoreTests.swift; sourceTree = "<group>"; };
 		DF4C2B64C6B48EBC5841EAE9 /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
 		E2F6F72247E37E16DB4F7BB5 /* BundledAssetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundledAssetTests.swift; sourceTree = "<group>"; };
 		EFDEF5E58E574FDE0822C5AB /* View+Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Theme.swift"; sourceTree = "<group>"; };
@@ -268,6 +274,7 @@
 				F5637398815DEF38C610305C /* AutocompleteIndexTests.swift */,
 				E2F6F72247E37E16DB4F7BB5 /* BundledAssetTests.swift */,
 				CE0FFC961F9E94C448DF7C1E /* DictionaryRepositoryTests.swift */,
+				D8695D9CC0317690B4739C62 /* FavoritesStoreTests.swift */,
 				934354DD85BE2EAAD1E2BD74 /* ParitySweepTests.swift */,
 				FA069C719BBC22D5CBA5ACC7 /* WordOfTheDayTests.swift */,
 			);
@@ -302,11 +309,21 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		C9F504D863B4F48081986DF8 /* UserData */ = {
+			isa = PBXGroup;
+			children = (
+				155DB68F5FBAB6B1830E7C9B /* FavoritesStore.swift */,
+				D6B1985B373FBED6F5675B0D /* FavoriteWord.swift */,
+			);
+			path = UserData;
+			sourceTree = "<group>";
+		};
 		CED6D2A7885F8474F4CA9EE1 /* Data */ = {
 			isa = PBXGroup;
 			children = (
 				A14491AE399D1DA819C267E8 /* Autocomplete */,
 				4F320CBC1DEB6D9234CF20BC /* Dictionary */,
+				C9F504D863B4F48081986DF8 /* UserData */,
 			);
 			path = Data;
 			sourceTree = "<group>";
@@ -474,6 +491,7 @@
 				7078711ED520E8075A3C9E33 /* AutocompleteIndexTests.swift in Sources */,
 				00A23391BB763617DE7CF550 /* BundledAssetTests.swift in Sources */,
 				ECBE2A16931B0D52723F84B2 /* DictionaryRepositoryTests.swift in Sources */,
+				4BD6E77CF3B4F6DCFB7DA596 /* FavoritesStoreTests.swift in Sources */,
 				557005DA4B91931C0AA83BA4 /* ParitySweepTests.swift in Sources */,
 				704FC5521A321C6D6190F559 /* WordOfTheDayTests.swift in Sources */,
 			);
@@ -493,6 +511,8 @@
 				D1D6896A6BD147129F97EEA2 /* EntryHeaderView.swift in Sources */,
 				CCEF1483E89E92373D83046E /* EntrySectionView.swift in Sources */,
 				7261100C937BA6DBAD78F6FA /* EntryViewModel.swift in Sources */,
+				BEF2D0C7E19F1CE6B28D6D2A /* FavoriteWord.swift in Sources */,
+				743BD3F6B23B9CE7D27D3B9E /* FavoritesStore.swift in Sources */,
 				2B940F3D0DF719A91622A7EB /* LugatApp.swift in Sources */,
 				A33E14116EB135FE4066A96D /* MeaningView.swift in Sources */,
 				422ECEC51717160F7F07D81E /* ProverbDetailView.swift in Sources */,

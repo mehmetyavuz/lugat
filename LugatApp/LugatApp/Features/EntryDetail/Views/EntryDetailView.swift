@@ -6,6 +6,7 @@ struct EntryDetailView: View {
     let headword: String
 
     @Environment(\.dictionaryRepository) private var repository
+    @Environment(FavoritesStore.self) private var favorites
     @State private var model = EntryViewModel()
 
     var body: some View {
@@ -13,6 +14,16 @@ struct EntryDetailView: View {
             .navigationTitle(headword)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        favorites.toggle(headword)
+                    } label: {
+                        Image(systemName: favorites.isFavorite(headword) ? "star.fill" : "star")
+                    }
+                    .tint(.accentColor)
+                    .accessibilityLabel(favorites.isFavorite(headword) ? "Favorilerden çıkar" : "Favorilere ekle")
+                    .sensoryFeedback(.impact, trigger: favorites.isFavorite(headword))
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     if case .loaded = model.phase {
                         ShareLink(item: model.shareText(for: headword)) {

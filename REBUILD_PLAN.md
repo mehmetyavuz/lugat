@@ -83,9 +83,13 @@ Goal: the main reading experience, rebuilt in SwiftUI.
 ---
 
 ## Optional / later
-- Search history & favorites (SwiftData) — *new capability the old app lacked.*
-- Haptics, word-of-the-day, sharing as an image card (revives the old `CardView` idea).
-- iPad layout, widgets.
+- [x] **Favorites (SwiftData)** — star toggle in entry detail; `Favoriler` section on the search
+  screen (swipe to remove). `FavoriteWord` @Model + `@MainActor @Observable FavoritesStore` (keyed by
+  headword), injected at the app root; `-uitesting` launch arg uses an in-memory store.
+- [x] **Word of the day** — deterministic per-day `GÜNÜN KELİMESİ` card under the search bar.
+- [ ] Search history (SwiftData).
+- [ ] Haptics (partly: favorite toggle has `.sensoryFeedback`), sharing as an image card (old `CardView`).
+- [ ] iPad layout, widgets.
 
 ## Rough total
 ~4.5–5.5 focused days for full parity + fresh design. Phase 1 is where correctness is won or lost —

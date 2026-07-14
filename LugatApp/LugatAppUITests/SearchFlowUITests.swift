@@ -54,6 +54,46 @@ final class SearchFlowUITests: XCTestCase {
     }
 
     @MainActor
+    func testFavoritingFromDetailShowsInFavoritesSection() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitesting"]
+        app.launch()
+
+        let searchField = app.searchFields.firstMatch
+        XCTAssertTrue(searchField.waitForExistence(timeout: 10))
+        searchField.tap()
+        searchField.typeText("kitap")
+        let kitapCell = app.staticTexts["kitap"]
+        XCTAssertTrue(kitapCell.waitForExistence(timeout: 5))
+        kitapCell.tap()
+
+        // Favorite it from the detail toolbar.
+        let addButton = app.buttons["Favorilere ekle"]
+        XCTAssertTrue(addButton.waitForExistence(timeout: 5))
+        addButton.tap()
+        XCTAssertTrue(
+            app.buttons["Favorilerden çıkar"].waitForExistence(timeout: 3),
+            "star should flip to the 'remove' state after favoriting"
+        )
+
+        // Back to search, clear the query to reveal the idle favorites section.
+        app.navigationBars.buttons["Lügat"].tap()
+        searchField.buttons.firstMatch.tap() // the field's clear (x) button
+
+        XCTAssertTrue(app.staticTexts["Favoriler"].waitForExistence(timeout: 5),
+                      "favorites section should appear")
+        XCTAssertTrue(app.staticTexts["kitap"].waitForExistence(timeout: 3),
+                      "favorited word should be listed")
+
+        // Swipe-delete removes it.
+        app.staticTexts["kitap"].swipeLeft()
+        let delete = app.buttons["Delete"]
+        if delete.waitForExistence(timeout: 3) { delete.tap() }
+        XCTAssertTrue(app.staticTexts["Favoriler"].waitForNonExistence(timeout: 5),
+                      "favorites section should disappear once empty")
+    }
+
+    @MainActor
     func testTappingProverbOpensProverbDetail() throws {
         let app = XCUIApplication()
         app.launch()

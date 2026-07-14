@@ -6,6 +6,7 @@ struct SearchView: View {
     @State private var viewModel: SearchViewModel
     @FocusState private var searchFocused: Bool
     @Environment(\.dictionaryRepository) private var repository
+    @Environment(FavoritesStore.self) private var favorites
 
     init(index: AutocompleteIndex) {
         _viewModel = State(initialValue: SearchViewModel(index: index))
@@ -59,20 +60,52 @@ struct SearchView: View {
     }
 
     private var idleContent: some View {
-        ScrollView {
-            VStack(spacing: DesignTokens.Spacing.lg) {
-                if let wordOfTheDay = viewModel.wordOfTheDay {
-                    NavigationLink(value: wordOfTheDay.word) {
-                        WordOfTheDayCard(word: wordOfTheDay)
+        List {
+            Section {
+                Group {
+                    if let wordOfTheDay = viewModel.wordOfTheDay {
+                        NavigationLink(value: wordOfTheDay.word) {
+                            WordOfTheDayCard(word: wordOfTheDay)
+                        }
+                        .buttonStyle(.plain)
+                    } else {
+                        WordOfTheDayCard(word: .placeholder)
+                            .redacted(reason: .placeholder)
                     }
-                    .buttonStyle(.plain)
-                } else {
-                    WordOfTheDayCard(word: .placeholder)
-                        .redacted(reason: .placeholder)
+                }
+                .listRowInsets(EdgeInsets(top: DesignTokens.Spacing.sm, leading: DesignTokens.Spacing.lg,
+                                          bottom: DesignTokens.Spacing.sm, trailing: DesignTokens.Spacing.lg))
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+            }
+
+            if !favorites.favorites.isEmpty {
+                Section("Favoriler") {
+                    ForEach(favorites.favorites, id: \.headword) { favorite in
+                        NavigationLink(value: favorite.headword) {
+                            Label(favorite.headword, systemImage: "star.fill")
+                                .labelStyle(FavoriteLabelStyle())
+                        }
+                        .listRowBackground(Color.cardBackground)
+                    }
+                    .onDelete { favorites.remove(at: $0) }
                 }
             }
-            .padding(DesignTokens.Spacing.lg)
         }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
         .screenCanvas()
+    }
+}
+
+/// A star-prefixed label with the star tinted in the accent color.
+private struct FavoriteLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: DesignTokens.Spacing.sm) {
+            configuration.icon
+                .font(.caption)
+                .foregroundStyle(.tint)
+            configuration.title
+        }
     }
 }

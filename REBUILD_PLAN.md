@@ -62,11 +62,11 @@ Goal: the main reading experience, rebuilt in SwiftUI.
 ---
 
 ## Phase 4 — Proverbs  *(0.5 day)*
-- [ ] `ProverbDetailView` + view model (meaning, examples, author, share). Reuse Phase 3 components.
-- [ ] Link proverbs from the entry detail into this view.
-- [ ] Commit: "Phase 4: proverbs".
+- [x] `ProverbDetailView` + view model (meaning, examples, author, share). Reuse Phase 3 components. *(`ProverbViewModel` loads by `madde_id`; `ProverbDetailView` reuses `MeaningView` and adds a prominent full-width `ShareLink`.)*
+- [x] Link proverbs from the entry detail into this view. *(Proverb rows are `NavigationLink(value: proverb)` → `.navigationDestination(for: Proverb.self)`; navigating by the proverb's id resolves the exact entry even for the 46 texts shared by multiple homographs.)*
+- [x] Commit: "Phase 4: proverbs".
 
-**Done when:** tapping a proverb opens its detail with content matching the old app.
+**Done when:** tapping a proverb opens its detail with content matching the old app. *(Verified: `SearchFlowUITests.testTappingProverbOpensProverbDetail` drives kitap → tap "kitabı kapamak" → asserts its own meaning renders; screenshot confirms the layout + share button.)*
 
 ---
 

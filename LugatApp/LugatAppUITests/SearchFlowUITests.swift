@@ -34,4 +34,35 @@ final class SearchFlowUITests: XCTestCase {
         ).firstMatch
         XCTAssertTrue(firstMeaning.waitForExistence(timeout: 5), "detail should render meanings")
     }
+
+    @MainActor
+    func testTappingProverbOpensProverbDetail() throws {
+        let app = XCUIApplication()
+        app.launch()
+
+        let searchField = app.searchFields.firstMatch
+        XCTAssertTrue(searchField.waitForExistence(timeout: 10))
+        searchField.tap()
+        searchField.typeText("kitap")
+
+        let kitapCell = app.staticTexts["kitap"]
+        XCTAssertTrue(kitapCell.waitForExistence(timeout: 5))
+        kitapCell.tap()
+
+        // Scroll the proverbs section into view, then tap a proverb.
+        let proverbRow = app.staticTexts["kitabı kapamak"]
+        var attempts = 0
+        while !proverbRow.isHittable && attempts < 10 {
+            app.swipeUp()
+            attempts += 1
+        }
+        XCTAssertTrue(proverbRow.waitForExistence(timeout: 3), "proverbs section should list the proverb")
+        proverbRow.tap()
+
+        // The dedicated proverb detail shows the proverb's own meaning.
+        XCTAssertTrue(
+            app.staticTexts["herhangi bir konu ile ilgiyi kesmek"].waitForExistence(timeout: 5),
+            "proverb detail should show the proverb's meaning"
+        )
+    }
 }

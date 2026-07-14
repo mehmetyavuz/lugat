@@ -16,6 +16,7 @@
 		22E377DD9B49F3953A33BFD4 /* TagChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90F8A25CD28D8A3C52913FCA /* TagChip.swift */; };
 		2B940F3D0DF719A91622A7EB /* LugatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A7BBA3C12B04A9FDAC5490 /* LugatApp.swift */; };
 		3B387B8BACD58B0968F9AB49 /* EntryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D5B1C86E040F8BDC7DC7E7 /* EntryDetailView.swift */; };
+		422ECEC51717160F7F07D81E /* ProverbDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 325C63619A2858BB882E12E9 /* ProverbDetailView.swift */; };
 		425142702701A6C79E666493 /* DictionaryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9087A7A0E8E8233F4BCFC6D8 /* DictionaryModels.swift */; };
 		5C46D16E70CECACEEB232B60 /* TurkishText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85EE611AD8963C80E35B92C5 /* TurkishText.swift */; };
 		678677F0BA5A71983778EED6 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 218244368F043D1A57EDDCB8 /* AppEnvironment.swift */; };
@@ -32,6 +33,7 @@
 		ECBE2A16931B0D52723F84B2 /* DictionaryRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0FFC961F9E94C448DF7C1E /* DictionaryRepositoryTests.swift */; };
 		F1E1E91ACB3E3816CE770C3D /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99E35D2B39195D53D994DA57 /* SearchViewModel.swift */; };
 		F2513636FA1E7A3DD1C7B37B /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF4C2B64C6B48EBC5841EAE9 /* SearchView.swift */; };
+		FC4ACD6A4F7BD971D3AF87CD /* ProverbViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F189A3D149754C4F54EABA5 /* ProverbViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -59,9 +61,11 @@
 		218244368F043D1A57EDDCB8 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		23F002D6CEBC7038C277272E /* autocompleteSapka.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = autocompleteSapka.json; sourceTree = "<group>"; };
 		2C310F4DA0441AC279F808E5 /* LugatApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LugatApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		325C63619A2858BB882E12E9 /* ProverbDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProverbDetailView.swift; sourceTree = "<group>"; };
 		4491D7A747A2D79A6B51B782 /* LugatAppUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LugatAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		55A7BBA3C12B04A9FDAC5490 /* LugatApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LugatApp.swift; sourceTree = "<group>"; };
 		571542607C59A7B1F7C9613F /* autocomplete.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = autocomplete.json; sourceTree = "<group>"; };
+		5F189A3D149754C4F54EABA5 /* ProverbViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProverbViewModel.swift; sourceTree = "<group>"; };
 		67A1A559A3F87A33872E1117 /* LugatAppTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LugatAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		828EEC50EC2AA96E0C78FE1C /* MeaningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeaningView.swift; sourceTree = "<group>"; };
 		85EE611AD8963C80E35B92C5 /* TurkishText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurkishText.swift; sourceTree = "<group>"; };
@@ -121,6 +125,14 @@
 				BD0D75747EADE6EBB11793E5 /* RootView.swift */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		23E1EA8C2183E7483D9C11B6 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				5F189A3D149754C4F54EABA5 /* ProverbViewModel.swift */,
+			);
+			path = ViewModels;
 			sourceTree = "<group>";
 		};
 		3030C8B6957FC4CF9D723CE0 /* ViewModels */ = {
@@ -251,6 +263,14 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		BFCA1C61660C0F77EAB73A97 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				325C63619A2858BB882E12E9 /* ProverbDetailView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 		CED6D2A7885F8474F4CA9EE1 /* Data */ = {
 			isa = PBXGroup;
 			children = (
@@ -290,6 +310,8 @@
 		F8E0D1165ACFEF95D71A4F45 /* Proverbs */ = {
 			isa = PBXGroup;
 			children = (
+				23E1EA8C2183E7483D9C11B6 /* ViewModels */,
+				BFCA1C61660C0F77EAB73A97 /* Views */,
 			);
 			path = Proverbs;
 			sourceTree = "<group>";
@@ -439,6 +461,8 @@
 				7261100C937BA6DBAD78F6FA /* EntryViewModel.swift in Sources */,
 				2B940F3D0DF719A91622A7EB /* LugatApp.swift in Sources */,
 				A33E14116EB135FE4066A96D /* MeaningView.swift in Sources */,
+				422ECEC51717160F7F07D81E /* ProverbDetailView.swift in Sources */,
+				FC4ACD6A4F7BD971D3AF87CD /* ProverbViewModel.swift in Sources */,
 				15CF7B6627CA4B037671DD55 /* RootView.swift in Sources */,
 				F2513636FA1E7A3DD1C7B37B /* SearchView.swift in Sources */,
 				F1E1E91ACB3E3816CE770C3D /* SearchViewModel.swift in Sources */,

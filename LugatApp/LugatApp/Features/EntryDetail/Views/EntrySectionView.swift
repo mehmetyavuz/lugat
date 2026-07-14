@@ -40,7 +40,7 @@ struct EntrySectionView: View {
                 sectionDivider("Atasözleri ve Deyimler")
                 VStack(spacing: 0) {
                     ForEach(entry.proverbs) { proverb in
-                        NavigationLink(value: proverb.text) {
+                        NavigationLink(value: proverb) {
                             HStack {
                                 Text(proverb.text)
                                     .font(.callout)

@@ -33,6 +33,9 @@ struct SearchView: View {
         .navigationDestination(for: String.self) { word in
             EntryDetailView(headword: word)
         }
+        .navigationDestination(for: Proverb.self) { proverb in
+            ProverbDetailView(proverb: proverb)
+        }
         .searchable(
             text: $viewModel.query,
             placement: .navigationBarDrawer(displayMode: .always),

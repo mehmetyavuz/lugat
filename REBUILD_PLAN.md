@@ -51,13 +51,13 @@ Goal: type a word, see prefix suggestions.
 ## Phase 3 — Entry detail  *(1 day)*
 Goal: the main reading experience, rebuilt in SwiftUI.
 
-- [ ] `EntryViewModel` calls the repository async; loading + empty states.
-- [ ] `EntryDetailView`: headword + pronunciation/language header; meanings in `anlam_sira` order; under each meaning, examples in italics with author name; properties as small labels/chips; proverbs section.
-- [ ] Replace the old hand-built `NSMutableAttributedString` with native SwiftUI `Text` composition / `AttributedString`.
-- [ ] System share sheet (`ShareLink`) for the word.
-- [ ] Commit: "Phase 3: entry detail".
+- [x] `EntryViewModel` calls the repository async; loading + empty states. *(`.loading/.loaded/.notFound/.failed`; loads all homographs via `entries(matching:)`.)*
+- [x] `EntryDetailView`: headword + pronunciation/language header; meanings in `anlam_sira` order; under each meaning, examples in italics with author name; properties as small labels/chips; proverbs section. *(`EntryHeaderView` + `MeaningView` + `EntrySectionView`; homographs get Roman numerals (yüz I / yüz II); property chips use `kisa_adi`; examples show accent bar + "— author full name"; compounds section added as tappable chips; proverbs are tappable rows that reuse this same view.)*
+- [x] Replace the old hand-built `NSMutableAttributedString` with native SwiftUI `Text` composition / `AttributedString`. *(Pure SwiftUI `Text`; no attributed-string building.)*
+- [x] System share sheet (`ShareLink`) for the word. *(Toolbar `ShareLink` sharing headword + numbered meanings.)*
+- [x] Commit: "Phase 3: entry detail".
 
-**Done when:** a real word renders all sections correctly, matching old-app content.
+**Done when:** a real word renders all sections correctly, matching old-app content. *(Verified on simulator via screenshots: göz — 9 meanings, chips, italic examples with authors; yüz — two homograph sections with numerals + compounds chips. `SearchFlowUITests` drives search→detail and asserts the rendered meaning.)*
 
 ---
 

@@ -28,9 +28,9 @@ final class SearchFlowUITests: XCTestCase {
             app.navigationBars["kitap"].waitForExistence(timeout: 5),
             "tapping a result should navigate to the entry detail"
         )
-        // The stub detail loads the real graph — its first meaning is present.
+        // The detail loads the real graph — kitap's first meaning is present.
         let firstMeaning = app.staticTexts.containing(
-            NSPredicate(format: "label BEGINSWITH %@", "1. ")
+            NSPredicate(format: "label BEGINSWITH %@", "Ciltli veya ciltsiz")
         ).firstMatch
         XCTAssertTrue(firstMeaning.waitForExistence(timeout: 5), "detail should render meanings")
     }

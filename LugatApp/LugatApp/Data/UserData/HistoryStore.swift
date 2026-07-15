@@ -16,7 +16,12 @@ final class HistoryStore {
     private let container: ModelContainer
 
     init(inMemory: Bool = false) {
-        let configuration = ModelConfiguration(isStoredInMemoryOnly: inMemory)
+        // A distinct store file per model: two containers sharing the default
+        // `default.store` would each define only their own table, so the other's
+        // saves fail with "no such table".
+        let configuration = inMemory
+            ? ModelConfiguration(isStoredInMemoryOnly: true)
+            : ModelConfiguration(url: URL.applicationSupportDirectory.appending(path: "history.store"))
         if let container = try? ModelContainer(for: HistoryEntry.self, configurations: configuration) {
             self.container = container
         } else {

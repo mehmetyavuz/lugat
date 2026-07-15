@@ -7,6 +7,7 @@ struct EntryDetailView: View {
 
     @Environment(\.dictionaryRepository) private var repository
     @Environment(FavoritesStore.self) private var favorites
+    @Environment(HistoryStore.self) private var history
     @State private var model = EntryViewModel()
 
     var body: some View {
@@ -34,6 +35,9 @@ struct EntryDetailView: View {
             }
             .task(id: headword) {
                 await model.load(headword: headword, repository: repository)
+                if case .loaded = model.phase {
+                    history.record(headword)
+                }
             }
     }
 

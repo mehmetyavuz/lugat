@@ -7,6 +7,8 @@ struct SearchView: View {
     @FocusState private var searchFocused: Bool
     @Environment(\.dictionaryRepository) private var repository
     @Environment(FavoritesStore.self) private var favorites
+    @Environment(HistoryStore.self) private var history
+    @State private var showClearHistoryConfirmation = false
 
     init(index: AutocompleteIndex) {
         _viewModel = State(initialValue: SearchViewModel(index: index))
@@ -91,10 +93,39 @@ struct SearchView: View {
                     .onDelete { favorites.remove(at: $0) }
                 }
             }
+
+            if !history.entries.isEmpty {
+                Section {
+                    ForEach(history.entries, id: \.headword) { entry in
+                        NavigationLink(value: entry.headword) {
+                            Label(entry.headword, systemImage: "clock.arrow.circlepath")
+                                .labelStyle(HistoryLabelStyle())
+                        }
+                        .listRowBackground(Color.cardBackground)
+                    }
+                    .onDelete { history.remove(at: $0) }
+                } header: {
+                    HStack {
+                        Text("Geçmiş")
+                        Spacer()
+                        Button("Temizle") { showClearHistoryConfirmation = true }
+                            .font(.caption.weight(.semibold))
+                            .textCase(nil)
+                    }
+                }
+            }
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
         .screenCanvas()
+        .confirmationDialog(
+            "Geçmiş temizlensin mi?",
+            isPresented: $showClearHistoryConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Geçmişi temizle", role: .destructive) { history.clear() }
+            Button("Vazgeç", role: .cancel) {}
+        }
     }
 }
 
@@ -105,6 +136,18 @@ private struct FavoriteLabelStyle: LabelStyle {
             configuration.icon
                 .font(.caption)
                 .foregroundStyle(.tint)
+            configuration.title
+        }
+    }
+}
+
+/// A clock-prefixed label with the icon in a muted secondary tone.
+private struct HistoryLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: DesignTokens.Spacing.sm) {
+            configuration.icon
+                .font(.caption)
+                .foregroundStyle(.secondary)
             configuration.title
         }
     }

@@ -6,7 +6,7 @@ import Testing
 /// canonical `gts.sqlite3` with the sqlite3 CLI (the same data the old app
 /// renders), so a pass means the new data layer reproduces old-app content.
 @Suite struct DictionaryRepositoryTests {
-    static let repository = try! DictionaryRepository.bundled()
+    static let repository = TestSupport.repository
 
     @Test func entryCountMatchesKnownDatabase() async throws {
         let count = try await Self.repository.entryCount()

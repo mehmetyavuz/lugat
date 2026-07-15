@@ -85,12 +85,45 @@ final class SearchFlowUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["kitap"].waitForExistence(timeout: 3),
                       "favorited word should be listed")
 
-        // Swipe-delete removes it.
-        app.staticTexts["kitap"].swipeLeft()
+        // Swipe-delete the favorite (the word also appears under Geçmiş now, so
+        // target the first match — the Favoriler row renders above it).
+        app.staticTexts["kitap"].firstMatch.swipeLeft()
         let delete = app.buttons["Delete"]
         if delete.waitForExistence(timeout: 3) { delete.tap() }
         XCTAssertTrue(app.staticTexts["Favoriler"].waitForNonExistence(timeout: 5),
                       "favorites section should disappear once empty")
+    }
+
+    @MainActor
+    func testViewingAWordRecordsItInHistory() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitesting"]
+        app.launch()
+
+        // View an entry.
+        let searchField = app.searchFields.firstMatch
+        XCTAssertTrue(searchField.waitForExistence(timeout: 10))
+        searchField.tap()
+        searchField.typeText("kitap")
+        let kitapCell = app.staticTexts["kitap"]
+        XCTAssertTrue(kitapCell.waitForExistence(timeout: 5))
+        kitapCell.tap()
+        XCTAssertTrue(app.navigationBars["kitap"].waitForExistence(timeout: 5))
+
+        // Back to the idle screen: the word shows under "Geçmiş".
+        app.navigationBars.buttons["Lügat"].tap()
+        searchField.buttons.firstMatch.tap() // clear the query
+
+        XCTAssertTrue(app.staticTexts["Geçmiş"].waitForExistence(timeout: 5),
+                      "history section should appear after viewing a word")
+        XCTAssertTrue(app.staticTexts["kitap"].waitForExistence(timeout: 3),
+                      "viewed word should be listed in history")
+
+        // Clear all wipes it.
+        app.buttons["Temizle"].tap()
+        app.buttons["Geçmişi temizle"].tap()
+        XCTAssertTrue(app.staticTexts["Geçmiş"].waitForNonExistence(timeout: 5),
+                      "history section should disappear after clearing")
     }
 
     @MainActor

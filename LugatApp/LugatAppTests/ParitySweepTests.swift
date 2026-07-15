@@ -8,7 +8,7 @@ import Testing
 /// author when the row has one. Catches accidental joins/filters that unit
 /// fixtures on a couple of words would miss.
 @Suite struct ParitySweepTests {
-    static let repository = try! DictionaryRepository.bundled()
+    static let repository = TestSupport.repository
 
     struct Expectation: Sendable {
         let word: String

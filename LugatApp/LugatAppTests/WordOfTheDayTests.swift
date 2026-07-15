@@ -3,7 +3,7 @@ import Testing
 @testable import LugatApp
 
 @Suite struct WordOfTheDayTests {
-    static let repository = try! DictionaryRepository.bundled()
+    static let repository = TestSupport.repository
 
     @Test func dayIndexAdvancesByOnePerDay() {
         var utc = Calendar(identifier: .gregorian)

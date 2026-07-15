@@ -87,7 +87,9 @@ Goal: the main reading experience, rebuilt in SwiftUI.
   screen (swipe to remove). `FavoriteWord` @Model + `@MainActor @Observable FavoritesStore` (keyed by
   headword), injected at the app root; `-uitesting` launch arg uses an in-memory store.
 - [x] **Word of the day** — deterministic per-day `GÜNÜN KELİMESİ` card under the search bar.
-- [ ] Search history (SwiftData).
+- [x] **Search history (SwiftData)** — `HistoryEntry` @Model + `HistoryStore` (records a word when its
+  detail opens; dedupes revisits, caps at 50); `Geçmiş` section on the search screen with swipe-remove
+  and a `Temizle` clear-all confirmation.
 - [ ] Haptics (partly: favorite toggle has `.sensoryFeedback`), sharing as an image card (old `CardView`).
 - [ ] iPad layout, widgets.
 

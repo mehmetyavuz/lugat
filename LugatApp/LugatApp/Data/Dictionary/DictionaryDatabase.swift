@@ -8,7 +8,8 @@ enum DictionaryDatabase {
     /// read-only; never copy the database out of the bundle to "fix" a
     /// write error — the bundled file is the product.
     static func openBundled() throws -> DatabaseQueue {
-        guard let path = Bundle.main.path(forResource: "gts", ofType: "sqlite3") else {
+        // In the widget extension this resolves to the containing app's copy.
+        guard let path = AppResources.url(forResource: "gts", withExtension: "sqlite3")?.path else {
             throw DatabaseError(message: "gts.sqlite3 is missing from the app bundle")
         }
         var configuration = Configuration()

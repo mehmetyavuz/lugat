@@ -31,10 +31,16 @@ targets:
     dependencies:
       - package: GRDB
         product: GRDB
+      - target: LugatWidgets
     info:
       path: LugatApp/Info.plist
       properties:
         CFBundleDisplayName: Lügat
+        # Widgets open words with lugat://kelime/<word> (see DeepLink).
+        CFBundleURLTypes:
+          - CFBundleURLName: com.my.lugat
+            CFBundleURLSchemes:
+              - lugat
         # Bundled OFL fonts (Resources/Fonts), registered at launch.
         UIAppFonts:
           - PlayfairDisplay[wght].ttf
@@ -52,6 +58,45 @@ targets:
         CURRENT_PROJECT_VERSION: "1"
         MARKETING_VERSION: "2.0.0"
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+  # Home Screen, Lock Screen, StandBy and CarPlay widgets. Shares theme,
+  # dictionary code and colors with the app; reads the database and fonts
+  # from the containing app's bundle (see AppResources) instead of copying them.
+  LugatWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: LugatWidgets
+        excludes:
+          - "Info.plist"
+      - LugatApp/Core/Theme
+      - LugatApp/Core/TurkishText.swift
+      - LugatApp/Core/AppResources.swift
+      - LugatApp/Core/DeepLink.swift
+      - LugatApp/Core/Components/DoubleRule.swift
+      - LugatApp/Core/Components/HairlineRule.swift
+      - LugatApp/Core/Components/DottedRule.swift
+      - LugatApp/Core/Extensions/View+Theme.swift
+      - LugatApp/Data/Dictionary
+      - LugatApp/Theme.xcassets
+    dependencies:
+      - package: GRDB
+        product: GRDB
+    info:
+      path: LugatWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Lügat
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.my.lugat.widgets
+        TARGETED_DEVICE_FAMILY: "1"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "2.0.0"
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: Canvas
+        SKIP_INSTALL: YES
 
   LugatAppTests:
     type: bundle.unit-test

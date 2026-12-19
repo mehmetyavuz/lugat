@@ -46,11 +46,17 @@ struct SearchView: View {
                 guard !didFocusOnLaunch else { return }
                 didFocusOnLaunch = true
                 try? await Task.sleep(for: .milliseconds(350))
-                searchFocused = true
+                // Opened from a widget straight into a word: leave the keyboard down.
+                if path.isEmpty { searchFocused = true }
             }
             .task { await viewModel.loadIdleContent(using: repository) }
         }
         .tint(.ink)
+        .onOpenURL { url in
+            guard let word = DeepLink.headword(from: url) else { return }
+            searchFocused = false
+            path = NavigationPath([word])
+        }
     }
 
     private var searchLine: some View {

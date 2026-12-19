@@ -43,6 +43,15 @@ A printed dictionary page: paper, ink, hairline/double/dotted rules, one cherry 
 ExampleInk, AccentColor = cherry). Headwords/titles: Playfair Display; reading text: Source Serif 4.
 Uppercase labels must use `TurkishText.upper` (never `textCase`, which would drop the dot on İ).
 The app's development language is `tr`, so system controls read in Turkish ("Sil", not "Delete").
+Colors live in `LugatApp/Theme.xcassets`, shared with the widget extension; `Assets.xcassets` holds only the app icon.
+
+## Widgets (`LugatApp/LugatWidgets`, target `LugatWidgets`)
+"Günün Kelimesi" in small, medium, Lock Screen rectangular and inline sizes; iOS 26 also shows the
+small one in StandBy and on the CarPlay dashboard, where the paper background is removed and a
+system-font layout is used. The extension compiles the theme and `Data/Dictionary` sources itself
+(see `project.yml`) but does **not** copy `gts.sqlite3` or the fonts: `AppResources` finds them in
+the containing app bundle. Tapping a widget opens `lugat://kelime/<word>` (`DeepLink`), handled in
+`SearchView.onOpenURL`.
 
 ## Database schema (read-only; carries over intact)
 Counts: madde 92,406 · anlam 122,601 · ornek 34,614 · atasozu 15,312 · yazar 244 · ozellik 65.

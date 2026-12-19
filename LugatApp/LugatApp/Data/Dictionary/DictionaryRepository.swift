@@ -7,15 +7,15 @@ import GRDB
 /// batched queries (GRDB prefetches association rows with `WHERE … IN`),
 /// replacing the old app's per-row query cascades.
 struct DictionaryRepository: Sendable {
-    private let database: DatabaseQueue
+    private let database: DictionaryConnection
 
-    init(database: DatabaseQueue) {
+    init(database: DictionaryConnection) {
         self.database = database
     }
 
     /// A repository over the dictionary shipped in the app bundle.
     static func bundled() throws -> DictionaryRepository {
-        DictionaryRepository(database: try DictionaryDatabase.openBundled())
+        DictionaryRepository(database: try DictionaryConnection { try DictionaryDatabase.openBundled() })
     }
 
     /// All entries whose headword is exactly `word`, in homograph order.

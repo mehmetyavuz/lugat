@@ -22,6 +22,7 @@
 		106D0DD131558C7E881C8769 /* gts.sqlite3 in Resources */ = {isa = PBXBuildFile; fileRef = 135F22259E4A47F64B3EA7C3 /* gts.sqlite3 */; };
 		11168C3FFAFEE999A6797E6D /* DayStamp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9DE7E29B3C0BD29637E8DAB /* DayStamp.swift */; };
 		1216A3AE4BF0C958A8825294 /* View+Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFDEF5E58E574FDE0822C5AB /* View+Theme.swift */; };
+		1267FB12365C9CB75CDE3366 /* DictionaryConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68F644934135DB6663316EB4 /* DictionaryConnection.swift */; };
 		15CF7B6627CA4B037671DD55 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0D75747EADE6EBB11793E5 /* RootView.swift */; };
 		1834F3D88107AC4B6CCE1B14 /* WordOfTheDayProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76326168D230C501A427B56B /* WordOfTheDayProvider.swift */; };
 		1A79690BEA5298A78A3C9B4C /* DayStamp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9DE7E29B3C0BD29637E8DAB /* DayStamp.swift */; };
@@ -29,10 +30,12 @@
 		1E63359870089266E0777797 /* NoResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC018786B153F6672F05637F /* NoResultsView.swift */; };
 		1EEEC6B01AC5084323CC63A1 /* AutocompleteIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF46EA895397D9F34943AE2 /* AutocompleteIndex.swift */; };
 		1FC2964B5E738EB12A8516FE /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 807797C7852F27BD6A058A4C /* Typography.swift */; };
+		22CF39F45A4182F736B536D7 /* DictionaryConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68F644934135DB6663316EB4 /* DictionaryConnection.swift */; };
 		22E377DD9B49F3953A33BFD4 /* TagChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90F8A25CD28D8A3C52913FCA /* TagChip.swift */; };
 		23C041517AAE98297913D2AC /* DeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C3978FC7599A80663C548EB /* DeepLink.swift */; };
 		2558F7DEDA6463B160A541E5 /* DictionaryDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC6106569767619CF1DE517 /* DictionaryDatabase.swift */; };
 		2644297EC306FFDA57E1720A /* ExampleQuote.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDE108C41DF76388B35A212A /* ExampleQuote.swift */; };
+		27C516692D369903CA715FEC /* DictionaryConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68F644934135DB6663316EB4 /* DictionaryConnection.swift */; };
 		27D43377F9C8E88F48DFBC6C /* WordOfTheDayCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2D683076891898671EC678C /* WordOfTheDayCard.swift */; };
 		28584B9AA6C400A9F5BB3375 /* WordOfTheDayWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8F6A316238197C6BAE0B7B9 /* WordOfTheDayWidgetView.swift */; };
 		2B940F3D0DF719A91622A7EB /* LugatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A7BBA3C12B04A9FDAC5490 /* LugatApp.swift */; };
@@ -53,6 +56,7 @@
 		4481CD31CE0221B5821CC6F7 /* PrintButtonStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F4BC1EE860B49E599BF1F57 /* PrintButtonStyles.swift */; };
 		4666C179F7D4AD99489006FD /* DeepLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB1D0B5F04944CA22E6ED7D2 /* DeepLinkTests.swift */; };
 		49D8307EEBF298FC277549F1 /* DictionaryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9087A7A0E8E8233F4BCFC6D8 /* DictionaryModels.swift */; };
+		4AE82CA23B523B4AE69D341F /* DictionaryConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68F644934135DB6663316EB4 /* DictionaryConnection.swift */; };
 		4BD6E77CF3B4F6DCFB7DA596 /* FavoritesStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8695D9CC0317690B4739C62 /* FavoritesStoreTests.swift */; };
 		4ECEFDFB69D1C6F011B7BCF3 /* LugatWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 0745C19A837DFE619C241626 /* LugatWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		522A3895C592398B600A81ED /* DottedRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BC210094AA209EE863E524 /* DottedRule.swift */; };
@@ -142,6 +146,7 @@
 		CCC0F5688133C6C53C9CC6F5 /* WatchRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = C549DC0A562C25FD13544E60 /* WatchRoute.swift */; };
 		CCEF1483E89E92373D83046E /* EntrySectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1F8C4C03E9DB992F1908DE9 /* EntrySectionView.swift */; };
 		D1D6896A6BD147129F97EEA2 /* EntryHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09F6FBE9579FB677E893E1D0 /* EntryHeaderView.swift */; };
+		D3E9EDC6B7997907CD5EA1B1 /* DictionaryConnectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0C03FA55FED2E440F835C9 /* DictionaryConnectionTests.swift */; };
 		D7038723D474E6DE959D0E7F /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 2E8C5A4EA4AE12B5E8F1FBAB /* GRDB */; };
 		D9ED93781AE8162C6206C9DD /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 6BA593ED0A6CEA4686733FBA /* GRDB */; };
 		DB8DDE886461F39038610B0D /* OrnamentDivider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D15F7C5D06805846D1BD0E09 /* OrnamentDivider.swift */; };
@@ -251,6 +256,7 @@
 		155DB68F5FBAB6B1830E7C9B /* FavoritesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesStore.swift; sourceTree = "<group>"; };
 		161D045B5EA0A2CEE46A5828 /* WordOfTheDayWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordOfTheDayWidget.swift; sourceTree = "<group>"; };
 		178E9577C51B72F405A78422 /* SyncMerge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncMerge.swift; sourceTree = "<group>"; };
+		1A0C03FA55FED2E440F835C9 /* DictionaryConnectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryConnectionTests.swift; sourceTree = "<group>"; };
 		208199BFECC4FEB6D7B8FA39 /* WordOfTheDayRectangularView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordOfTheDayRectangularView.swift; sourceTree = "<group>"; };
 		218244368F043D1A57EDDCB8 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		23F002D6CEBC7038C277272E /* autocompleteSapka.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = autocompleteSapka.json; sourceTree = "<group>"; };
@@ -277,6 +283,7 @@
 		5F4BC1EE860B49E599BF1F57 /* PrintButtonStyles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintButtonStyles.swift; sourceTree = "<group>"; };
 		634254F0FD8FC22BDA76CC87 /* WidgetLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetLabel.swift; sourceTree = "<group>"; };
 		67A1A559A3F87A33872E1117 /* LugatAppTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LugatAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		68F644934135DB6663316EB4 /* DictionaryConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryConnection.swift; sourceTree = "<group>"; };
 		6B9BF70A7BDD1A24F717E3B8 /* PageMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageMessage.swift; sourceTree = "<group>"; };
 		73C50E6DAF546A62D852CEA3 /* LugatWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LugatWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		73D082D208422544ACA9AB36 /* WordOfTheDaySmallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordOfTheDaySmallView.swift; sourceTree = "<group>"; };
@@ -556,6 +563,7 @@
 		4F320CBC1DEB6D9234CF20BC /* Dictionary */ = {
 			isa = PBXGroup;
 			children = (
+				68F644934135DB6663316EB4 /* DictionaryConnection.swift */,
 				CCC6106569767619CF1DE517 /* DictionaryDatabase.swift */,
 				9087A7A0E8E8233F4BCFC6D8 /* DictionaryModels.swift */,
 				C745AB51FF7D9419773E3F41 /* DictionaryRepository.swift */,
@@ -634,6 +642,7 @@
 				E2F6F72247E37E16DB4F7BB5 /* BundledAssetTests.swift */,
 				8A736020C2E365C94651FDCD /* DayStampTests.swift */,
 				EB1D0B5F04944CA22E6ED7D2 /* DeepLinkTests.swift */,
+				1A0C03FA55FED2E440F835C9 /* DictionaryConnectionTests.swift */,
 				CE0FFC961F9E94C448DF7C1E /* DictionaryRepositoryTests.swift */,
 				D8695D9CC0317690B4739C62 /* FavoritesStoreTests.swift */,
 				9F3ABDE87C22057F93A360EF /* HistoryStoreTests.swift */,
@@ -963,6 +972,7 @@
 				77263569F9CAFA8070DC3B4C /* DayStamp.swift in Sources */,
 				B280C29A9285EB02ED704DBD /* DeepLink.swift in Sources */,
 				DCBD2CF0D020457371C9724F /* DesignTokens.swift in Sources */,
+				1267FB12365C9CB75CDE3366 /* DictionaryConnection.swift in Sources */,
 				F12CFE26CE334BDA8F74A6C0 /* DictionaryDatabase.swift in Sources */,
 				49D8307EEBF298FC277549F1 /* DictionaryModels.swift in Sources */,
 				925014C0969EF24A92CD35B9 /* DictionaryRepository.swift in Sources */,
@@ -1009,6 +1019,7 @@
 				00A23391BB763617DE7CF550 /* BundledAssetTests.swift in Sources */,
 				B1C13023D44A840DB69C4B4F /* DayStampTests.swift in Sources */,
 				4666C179F7D4AD99489006FD /* DeepLinkTests.swift in Sources */,
+				D3E9EDC6B7997907CD5EA1B1 /* DictionaryConnectionTests.swift in Sources */,
 				ECBE2A16931B0D52723F84B2 /* DictionaryRepositoryTests.swift in Sources */,
 				4BD6E77CF3B4F6DCFB7DA596 /* FavoritesStoreTests.swift in Sources */,
 				3352AD17EF1A866770F4533B /* HistoryStoreTests.swift in Sources */,
@@ -1030,6 +1041,7 @@
 				11168C3FFAFEE999A6797E6D /* DayStamp.swift in Sources */,
 				05E87851414D80372FDC47DF /* DeepLink.swift in Sources */,
 				8DE5EE91855B6A3C383297EB /* DesignTokens.swift in Sources */,
+				27C516692D369903CA715FEC /* DictionaryConnection.swift in Sources */,
 				A79B2721BBF0CAA81CBBF8B1 /* DictionaryDatabase.swift in Sources */,
 				425142702701A6C79E666493 /* DictionaryModels.swift in Sources */,
 				92FBB17F6D3A6A52CBA0A17C /* DictionaryRepository.swift in Sources */,
@@ -1081,6 +1093,7 @@
 				1A79690BEA5298A78A3C9B4C /* DayStamp.swift in Sources */,
 				746ABD4951A34F5EA7277D5E /* DeepLink.swift in Sources */,
 				C40D27AB47EE92FC1026E7D8 /* DesignTokens.swift in Sources */,
+				4AE82CA23B523B4AE69D341F /* DictionaryConnection.swift in Sources */,
 				2558F7DEDA6463B160A541E5 /* DictionaryDatabase.swift in Sources */,
 				F933FE64C9EF774F30062595 /* DictionaryModels.swift in Sources */,
 				52339FED3DABFF30F0677F9C /* DictionaryRepository.swift in Sources */,
@@ -1105,6 +1118,7 @@
 				8688C88F76B41676D07318AE /* AppResources.swift in Sources */,
 				23C041517AAE98297913D2AC /* DeepLink.swift in Sources */,
 				692DA4360CF6F1607F6FB03C /* DesignTokens.swift in Sources */,
+				22CF39F45A4182F736B536D7 /* DictionaryConnection.swift in Sources */,
 				65009428DD76CF64708C7430 /* DictionaryDatabase.swift in Sources */,
 				6FE1FE05DA8C2D5F059C7B37 /* DictionaryModels.swift in Sources */,
 				8F38E32C1E3C2CE05D488922 /* DictionaryRepository.swift in Sources */,

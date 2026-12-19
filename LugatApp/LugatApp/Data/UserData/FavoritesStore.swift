@@ -7,8 +7,12 @@ import SwiftData
 @MainActor
 @Observable
 final class FavoritesStore {
-    /// Favorites, most-recently-added first.
+    /// Favorites, most-recently-added first. Tombstones are not included.
     private(set) var favorites: [FavoriteWord] = []
+
+    /// Called after every local change (not after a merge), so the sync
+    /// service can send the new state to the other device.
+    @ObservationIgnored var onLocalChange: (() -> Void)?
 
     private let container: ModelContainer
     private var headwords: Set<String> = []
@@ -42,36 +46,85 @@ final class FavoritesStore {
     func toggle(_ headword: String) {
         if headwords.contains(headword) {
             remove(headword)
+        } else if let existing = stored(headword) {
+            // A tombstone: bring it back as a fresh add.
+            existing.addedAt = .now
+            existing.removedAt = nil
+            persistLocalChange()
         } else {
             context.insert(FavoriteWord(headword: headword))
-            persist()
+            persistLocalChange()
         }
     }
 
     func remove(_ headword: String) {
-        let descriptor = FetchDescriptor<FavoriteWord>(
-            predicate: #Predicate { $0.headword == headword }
-        )
-        if let existing = try? context.fetch(descriptor).first {
-            context.delete(existing)
-            persist()
-        }
+        guard let existing = stored(headword), existing.removedAt == nil else { return }
+        existing.removedAt = .now
+        persistLocalChange()
     }
 
     func remove(at offsets: IndexSet) {
+        let now = Date.now
         for index in offsets where favorites.indices.contains(index) {
-            context.delete(favorites[index])
+            favorites[index].removedAt = now
         }
-        persist()
+        persistLocalChange()
     }
 
-    private func persist() {
+    // MARK: Sync
+
+    /// Every stored record, tombstones included.
+    var syncRecords: [SyncRecord] {
+        allStored().map(\.syncRecord)
+    }
+
+    /// Merges the other device's records into this store and returns the
+    /// merged set. Does not call `onLocalChange`.
+    @discardableResult
+    func merge(remote: [SyncRecord], now: Date = .now) -> [SyncRecord] {
+        let stored = allStored()
+        let merged = SyncMerge.merge(stored.map(\.syncRecord), remote, now: now)
+        var byWord = Dictionary(stored.map { ($0.headword, $0) }, uniquingKeysWith: { first, _ in first })
+        for record in merged {
+            if let existing = byWord.removeValue(forKey: record.word) {
+                if existing.syncRecord != record { existing.apply(record) }
+            } else {
+                let favorite = FavoriteWord(headword: record.word)
+                favorite.apply(record)
+                context.insert(favorite)
+            }
+        }
+        // Whatever the merge dropped (expired tombstones).
+        for leftover in byWord.values {
+            context.delete(leftover)
+        }
         try? context.save()
         reload()
+        return merged
+    }
+
+    // MARK: Private
+
+    private func stored(_ headword: String) -> FavoriteWord? {
+        let descriptor = FetchDescriptor<FavoriteWord>(
+            predicate: #Predicate { $0.headword == headword }
+        )
+        return try? context.fetch(descriptor).first
+    }
+
+    private func allStored() -> [FavoriteWord] {
+        (try? context.fetch(FetchDescriptor<FavoriteWord>())) ?? []
+    }
+
+    private func persistLocalChange() {
+        try? context.save()
+        reload()
+        onLocalChange?()
     }
 
     private func reload() {
         let descriptor = FetchDescriptor<FavoriteWord>(
+            predicate: #Predicate { $0.removedAt == nil },
             sortBy: [SortDescriptor(\.addedAt, order: .reverse)]
         )
         favorites = (try? context.fetch(descriptor)) ?? []

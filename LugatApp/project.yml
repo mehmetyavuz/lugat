@@ -103,6 +103,8 @@ targets:
   # Apple Watch app. Runs on its own (no phone needed): it ships its own copy
   # of the dictionary, the word list and Source Serif (the only family used on
   # the watch). Reuses the phone's data layer and entry view model.
+  # `LugatApp/Data` includes `Data/Sync`: favorites and history sync with the
+  # phone over WatchConnectivity (UserDataSync), shared by both apps.
   LugatWatch:
     type: application
     platform: watchOS

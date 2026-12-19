@@ -59,8 +59,17 @@ watchOS 11+, runs without the phone, embedded in the iOS app's `Watch/` folder. 
 up at small sizes), and reuses `Data/` and `EntryViewModel`. Colors are fixed in `WatchPalette`
 (dark page, ivory, cherry `#E08A7E`). Screens: home (word of the day, Favoriler, Ara, Son bakılanlar),
 entry, search (system text input; voice search is marked "sonraki sürüm"), favorites. Complications:
-circular, corner, rectangular (also the Smart Stack), inline. Favorites and history are stored on
-the watch itself and are **not yet synced** with the phone. Build with the `LugatWatch` scheme.
+circular, corner, rectangular (also the Smart Stack), inline. Build with the `LugatWatch` scheme.
+
+## Phone ↔ Watch sync (`Data/Sync`)
+Each device keeps its own SwiftData stores; `UserDataSync` (WatchConnectivity, both apps) keeps
+favorites **and** history (cap 50) the same. Each side sends its whole state as the
+`updateApplicationContext` payload (latest-only, delivered when the other side is next reachable,
+so offline changes sync later); the receiver merges with `SyncMerge` — last writer wins per word,
+removals kept as tombstones (`removedAt`), a tie goes to the removal, tombstones expire after 90
+days — and sends back only if the merge differs from what it got. Stores hide tombstones; only
+local changes call `onLocalChange`. Chose this over CloudKit: no iCloud container/entitlements,
+works with no network. Sync is off under `-uitesting`.
 
 ## Database schema (read-only; carries over intact)
 Counts: madde 92,406 · anlam 122,601 · ornek 34,614 · atasozu 15,312 · yazar 244 · ozellik 65.

@@ -19,13 +19,17 @@ struct EntryDetailView: View {
             .toolbar {
                 // The headword is set large on the page; keep the bar quiet.
                 ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1) }
+                // Two separate circular glass buttons, NOT a shared capsule: the
+                // fixed spacer breaks iOS 26's automatic grouping. A shared
+                // capsule flashes a drop shadow when the share sheet dismisses.
                 ToolbarItem(placement: .topBarTrailing) { favoriteButton }
+                if #available(iOS 26.0, *) {
+                    ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     if case .loaded = model.phase {
-                        ShareLink(item: model.shareText(for: headword)) {
-                            Image(systemName: "square.and.arrow.up")
-                        }
-                        .accessibilityLabel("Paylaş")
+                        ShareButton(text: model.shareText(for: headword))
+                            .accessibilityLabel("Paylaş")
                     }
                 }
             }
@@ -67,7 +71,7 @@ struct EntryDetailView: View {
                             homographNumber: entries.count > 1 ? index + 1 : nil
                         )
                     }
-                    ShareLink(item: model.shareText(for: headword)) {
+                    ShareButton(text: model.shareText(for: headword)) {
                         Text("PAYLAŞ")
                     }
                     .buttonStyle(.ink)

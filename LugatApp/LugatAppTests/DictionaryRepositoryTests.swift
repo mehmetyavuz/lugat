@@ -93,7 +93,7 @@ import Testing
 
     @Test func proverbDetailLoadsOwnMeaning() async throws {
         let detail = try #require(
-            try await Self.repository.proverbEntry(matching: "damlaya damlaya göl olur"))
+            try await Self.repository.entries(matching: "damlaya damlaya göl olur").first)
         #expect(detail.entry.id == 16_311)
         #expect(detail.meanings.count == 1)
         let meaning = try #require(detail.meanings.first)

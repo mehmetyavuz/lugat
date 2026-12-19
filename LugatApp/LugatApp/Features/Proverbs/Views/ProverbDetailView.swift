@@ -60,7 +60,7 @@ struct ProverbDetailView: View {
 
                     OrnamentDivider()
 
-                    ShareLink(item: model.shareText(for: proverb)) {
+                    ShareButton(text: model.shareText(for: proverb)) {
                         Text("PAYLAŞ")
                     }
                     .buttonStyle(.ink)

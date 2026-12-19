@@ -31,8 +31,8 @@ unchanged**. The old Swift code was a spec, not a foundation (now gone; see git 
 ## Assets (UNCHANGED — the valuable part)
 All bundled in `LugatApp/LugatApp/Resources/`:
 - `gts.sqlite3` — 24 MB, **read-only**, opened with `immutable=1`. Do not regenerate.
-- `autocomplete.json` (~92k words) — the prefix-search word list. `autocompleteSapka.json` also ships
-  but is **unused**: `TurkishText.fold` folds circumflex vowels, which subsumes that plain→circumflex map.
+- `autocomplete.json` (~92k words) — the prefix-search word list. (The old `autocompleteSapka.json`
+  was deleted: `TurkishText.fold` folds circumflex vowels, which subsumes that plain→circumflex map.)
 - `Fonts/` — Playfair Display and Source Serif 4 (variable TTFs from google/fonts, SIL OFL; licenses
   ship beside them). Registered via `UIAppFonts` in `project.yml`; use `Font.lugat(_:_:relativeTo:)`.
 
@@ -44,6 +44,19 @@ ExampleInk, AccentColor = cherry). Headwords/titles: Playfair Display; reading t
 Uppercase labels must use `TurkishText.upper` (never `textCase`, which would drop the dot on İ).
 The app's development language is `tr`, so system controls read in Turkish ("Sil", not "Delete").
 Colors live in `LugatApp/Theme.xcassets`, shared with the widget extension; `Assets.xcassets` holds only the app icon.
+- **Share uses `ShareButton`, NOT `ShareLink`** (`Core/Components/`). `ShareLink` on iOS 26 morphs the
+  sheet out of the source button and flashes a square-cornered shadow behind it on dismiss.
+  `ShareButton` presents `UIActivityViewController` directly. The detail toolbar's star and share are
+  two `ToolbarItem`s split by `ToolbarSpacer(.fixed)` (iOS 26): a shared glass capsule also flashes a
+  shadow. Don't revert either.
+- **The search field has no inner clear (x) button**: "Vazgeç" beside it clears the query.
+
+## Word of the day
+One word per local day, the same in the app, widgets, watch and complications.
+`DictionaryRepository.scatteredOffset` maps the day index through a permutation (Feistel network,
+cycle-walking) of the ~74k eligible words, so neighboring days land on unrelated words and no word
+repeats for ~200 years. It is stateless on purpose: no per-process history, so every target agrees
+and widget timelines can compute future days.
 
 ## Widgets (`LugatApp/LugatWidgets`, target `LugatWidgets`)
 "Günün Kelimesi" in small, medium, Lock Screen rectangular and inline sizes; iOS 26 also shows the

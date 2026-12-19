@@ -78,7 +78,7 @@ final class SearchFlowUITests: XCTestCase {
 
         // Back to search, clear the query to reveal the idle favorites section.
         app.navigationBars.buttons["Lügat"].tap()
-        app.buttons["Aramayı temizle"].tap()
+        app.buttons["Vazgeç"].tap()
 
         XCTAssertTrue(app.staticTexts["FAVORİLER"].waitForExistence(timeout: 5),
                       "favorites section should appear")
@@ -117,7 +117,7 @@ final class SearchFlowUITests: XCTestCase {
 
         // Back to the idle screen: the word shows under "Geçmiş".
         app.navigationBars.buttons["Lügat"].tap()
-        app.buttons["Aramayı temizle"].tap()
+        app.buttons["Vazgeç"].tap()
 
         XCTAssertTrue(app.staticTexts["GEÇMİŞ"].waitForExistence(timeout: 5),
                       "history section should appear after viewing a word")

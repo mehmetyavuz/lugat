@@ -47,11 +47,6 @@ struct DictionaryRepository: Sendable {
         try await entry(id: id)
     }
 
-    /// Detail for a proverb identified by its exact text.
-    func proverbEntry(matching text: String) async throws -> EntryDetail? {
-        try await entries(matching: text).first
-    }
-
     /// Total number of headwords; cheap sanity/smoke check.
     func entryCount() async throws -> Int {
         try await database.read { db in
@@ -62,13 +57,19 @@ struct DictionaryRepository: Sendable {
     /// A "word of the day" chosen deterministically from `date`: a real word
     /// (not a proverb, proper noun, or plural) with at least one meaning. The
     /// same day always yields the same word; it rotates once per local day.
+    ///
+    /// The day index goes through `scatteredOffset`, a permutation of the
+    /// eligible words: consecutive days land on unrelated words, and no word
+    /// comes back until every eligible word has been shown. It needs no stored
+    /// history, so the app, its widgets, the watch and its complications all
+    /// show the same word, and widget timelines can compute future days.
     func wordOfTheDay(for date: Date = Date()) async throws -> DailyWord? {
         try await database.read { db in
             let eligible = "cesit = 0 AND ozel_mi = 0 AND cogul_mu = 0 AND anlam_say > 0"
             let count = try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM madde WHERE \(eligible)") ?? 0
             guard count > 0 else { return nil }
 
-            let offset = Self.dayIndex(for: date) % count
+            let offset = Self.scatteredOffset(day: Self.dayIndex(for: date), count: count)
             guard let head = try Row.fetchOne(db, sql: """
                 SELECT madde_id, madde FROM madde
                 WHERE \(eligible)
@@ -113,6 +114,36 @@ struct DictionaryRepository: Sendable {
     static func dayIndex(for date: Date, calendar: Calendar = .current) -> Int {
         let days = Int(calendar.startOfDay(for: date).timeIntervalSinceReferenceDate / 86_400)
         return max(0, days)
+    }
+
+    /// Maps `day` to an offset in `0..<count` with a bijection: a four-round
+    /// Feistel network over the smallest even-bit power of two that holds
+    /// `count`, cycle-walking any value that lands past the end. Any `count`
+    /// consecutive days get `count` different offsets, and neighboring days
+    /// land far apart.
+    static func scatteredOffset(day: Int, count: Int) -> Int {
+        precondition(count > 0)
+        let halfBits = max(1, (Int.bitWidth - (count - 1).leadingZeroBitCount + 1) / 2)
+        let mask = (1 << halfBits) - 1
+
+        func permute(_ value: Int) -> Int {
+            var left = value >> halfBits
+            var right = value & mask
+            for round in 0..<4 {
+                // SplitMix64 finalizer as the round function.
+                var x = UInt64(right) &+ UInt64(round + 1) &* 0x9E37_79B9_7F4A_7C15
+                x = (x ^ (x >> 30)) &* 0xBF58_476D_1CE4_E5B9
+                x = (x ^ (x >> 27)) &* 0x94D0_49BB_1331_11EB
+                x ^= x >> 31
+                (left, right) = (right, left ^ (Int(truncatingIfNeeded: x) & mask))
+            }
+            return (left << halfBits) | right
+        }
+
+        // The domain is at most 4 × count, so this walks a few steps at most.
+        var offset = permute(((day % count) + count) % count)
+        while offset >= count { offset = permute(offset) }
+        return offset
     }
 
     /// The full-graph request: meanings in `anlam_sira` order (the old app

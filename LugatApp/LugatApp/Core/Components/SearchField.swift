@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// The search line: a magnifier and a serif field over an ink underline that
-/// turns cherry while editing, with a clear button once there is text.
+/// turns cherry while editing. No inner clear (x) button: the "Vazgeç" button
+/// beside the field already clears the query.
 struct SearchField: View {
     @Binding var text: String
     var focus: FocusState<Bool>.Binding
@@ -30,19 +31,6 @@ struct SearchField: View {
             .autocorrectionDisabled()
             .textInputAutocapitalization(.never)
             .accessibilityIdentifier("searchField")
-
-            if !text.isEmpty {
-                Button {
-                    text = ""
-                } label: {
-                    Image(systemName: "xmark")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(Color.ink)
-                        .frame(width: 36, height: 36)
-                        .contentShape(.rect)
-                }
-                .accessibilityLabel("Aramayı temizle")
-            }
         }
         .padding(.horizontal, 2)
         .frame(minHeight: DesignTokens.minTapHeight)

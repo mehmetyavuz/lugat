@@ -11,8 +11,7 @@ struct BundledAssetTests {
         #expect(size > 20_000_000, "gts.sqlite3 should be the full 24 MB dictionary")
     }
 
-    @Test func autocompleteFilesShipInBundle() {
+    @Test func autocompleteFileShipsInBundle() {
         #expect(Bundle.main.url(forResource: "autocomplete", withExtension: "json") != nil)
-        #expect(Bundle.main.url(forResource: "autocompleteSapka", withExtension: "json") != nil)
     }
 }

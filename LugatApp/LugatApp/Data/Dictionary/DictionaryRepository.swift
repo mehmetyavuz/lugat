@@ -69,15 +69,40 @@ struct DictionaryRepository: Sendable {
             guard count > 0 else { return nil }
 
             let offset = Self.dayIndex(for: date) % count
-            return try DailyWord.fetchOne(db, sql: """
-                SELECT m.madde_id AS id, m.madde AS word,
-                    (SELECT a.anlam FROM anlam a
-                     WHERE a.madde_id = m.madde_id ORDER BY a.anlam_sira LIMIT 1) AS meaning
-                FROM madde m
+            guard let head = try Row.fetchOne(db, sql: """
+                SELECT madde_id, madde FROM madde
                 WHERE \(eligible)
-                ORDER BY m.madde_id
+                ORDER BY madde_id
                 LIMIT 1 OFFSET ?
-                """, arguments: [offset])
+                """, arguments: [offset]) else { return nil }
+
+            // Follow-up lookups run one at a time on purpose: the shipped
+            // database has no indexes, so a correlated subquery here would
+            // rescan `anlam` for every skipped row.
+            let id: Int64 = head["madde_id"]
+            var daily = DailyWord(id: id, word: head["madde"])
+            guard let meaning = try Row.fetchOne(db, sql: """
+                SELECT anlam_id, anlam FROM anlam
+                WHERE madde_id = ? ORDER BY anlam_sira LIMIT 1
+                """, arguments: [id]) else { return daily }
+
+            let meaningID: Int64 = meaning["anlam_id"]
+            daily.meaning = meaning["anlam"]
+            daily.property = try String.fetchOne(db, sql: """
+                SELECT o.tam_adi FROM anlam_ozellik ao
+                JOIN ozellik o ON o.ozellik_id = ao.ozellik_id
+                WHERE ao.anlam_id = ? ORDER BY o.ozellik_id LIMIT 1
+                """, arguments: [meaningID])
+            if let example = try Row.fetchOne(db, sql: """
+                SELECT e.ornek, y.tam_adi FROM ornek e
+                LEFT JOIN yazar y ON y.yazar_id = e.yazar_id
+                WHERE e.anlam_id = ? AND ifnull(e.ornek, '') <> ''
+                ORDER BY e.ornek_sira LIMIT 1
+                """, arguments: [meaningID]) {
+                daily.example = example["ornek"]
+                daily.exampleAuthor = example["tam_adi"]
+            }
+            return daily
         }
     }
 

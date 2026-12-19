@@ -22,6 +22,12 @@
 	<string>1</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>UIAppFonts</key>
+	<array>
+		<string>PlayfairDisplay[wght].ttf</string>
+		<string>SourceSerif4[opsz,wght].ttf</string>
+		<string>SourceSerif4-Italic[opsz,wght].ttf</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

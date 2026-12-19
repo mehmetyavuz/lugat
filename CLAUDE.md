@@ -33,6 +33,16 @@ All bundled in `LugatApp/LugatApp/Resources/`:
 - `gts.sqlite3` — 24 MB, **read-only**, opened with `immutable=1`. Do not regenerate.
 - `autocomplete.json` (~92k words) — the prefix-search word list. `autocompleteSapka.json` also ships
   but is **unused**: `TurkishText.fold` folds circumflex vowels, which subsumes that plain→circumflex map.
+- `Fonts/` — Playfair Display and Source Serif 4 (variable TTFs from google/fonts, SIL OFL; licenses
+  ship beside them). Registered via `UIAppFonts` in `project.yml`; use `Font.lugat(_:_:relativeTo:)`.
+
+## Visual design (direction A, "Kâğıt ve Mürekkep")
+Chosen 2026-12-19 from the design canvas https://claude.ai/artifact/5SsAmRrDyFTp229ahHUZc6.
+A printed dictionary page: paper, ink, hairline/double/dotted rules, one cherry accent. Tokens live in
+`Core/Theme` (`DesignTokens`, `Typography`) and color assets (Canvas, Page, Ink, Lead, Rule, Leader,
+ExampleInk, AccentColor = cherry). Headwords/titles: Playfair Display; reading text: Source Serif 4.
+Uppercase labels must use `TurkishText.upper` (never `textCase`, which would drop the dot on İ).
+The app's development language is `tr`, so system controls read in Turkish ("Sil", not "Delete").
 
 ## Database schema (read-only; carries over intact)
 Counts: madde 92,406 · anlam 122,601 · ornek 34,614 · atasozu 15,312 · yazar 244 · ozellik 65.

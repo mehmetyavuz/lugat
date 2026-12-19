@@ -12,7 +12,7 @@ final class SearchFlowUITests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
 
-        let searchField = app.searchFields.firstMatch
+        let searchField = app.textFields["searchField"]
         XCTAssertTrue(searchField.waitForExistence(timeout: 10), "search field should appear")
         searchField.tap()
         searchField.typeText("kita")
@@ -23,9 +23,9 @@ final class SearchFlowUITests: XCTestCase {
 
         kitapCell.tap()
 
-        // Detail screen pushes with the headword as its title.
+        // Detail screen pushes (its back button returns to "Lügat").
         XCTAssertTrue(
-            app.navigationBars["kitap"].waitForExistence(timeout: 5),
+            app.navigationBars.buttons["Lügat"].waitForExistence(timeout: 5),
             "tapping a result should navigate to the entry detail"
         )
         // The detail loads the real graph — kitap's first meaning is present.
@@ -59,7 +59,7 @@ final class SearchFlowUITests: XCTestCase {
         app.launchArguments = ["-uitesting"]
         app.launch()
 
-        let searchField = app.searchFields.firstMatch
+        let searchField = app.textFields["searchField"]
         XCTAssertTrue(searchField.waitForExistence(timeout: 10))
         searchField.tap()
         searchField.typeText("kitap")
@@ -78,19 +78,24 @@ final class SearchFlowUITests: XCTestCase {
 
         // Back to search, clear the query to reveal the idle favorites section.
         app.navigationBars.buttons["Lügat"].tap()
-        searchField.buttons.firstMatch.tap() // the field's clear (x) button
+        app.buttons["Aramayı temizle"].tap()
 
-        XCTAssertTrue(app.staticTexts["Favoriler"].waitForExistence(timeout: 5),
+        XCTAssertTrue(app.staticTexts["FAVORİLER"].waitForExistence(timeout: 5),
                       "favorites section should appear")
-        XCTAssertTrue(app.staticTexts["kitap"].waitForExistence(timeout: 3),
+        // Word rows are plain buttons (no list chevron), labelled by the word.
+        let favoriteRow = app.buttons["kitap"].firstMatch
+        XCTAssertTrue(favoriteRow.waitForExistence(timeout: 3),
                       "favorited word should be listed")
 
         // Swipe-delete the favorite (the word also appears under Geçmiş now, so
         // target the first match — the Favoriler row renders above it).
-        app.staticTexts["kitap"].firstMatch.swipeLeft()
-        let delete = app.buttons["Delete"]
-        if delete.waitForExistence(timeout: 3) { delete.tap() }
-        XCTAssertTrue(app.staticTexts["Favoriler"].waitForNonExistence(timeout: 5),
+        favoriteRow.swipeLeft()
+        // The app's development language is Turkish, so the system swipe
+        // action reads "Sil".
+        let delete = app.buttons["Sil"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 3), "swipe should offer the Turkish delete action")
+        delete.tap()
+        XCTAssertTrue(app.staticTexts["FAVORİLER"].waitForNonExistence(timeout: 5),
                       "favorites section should disappear once empty")
     }
 
@@ -101,28 +106,28 @@ final class SearchFlowUITests: XCTestCase {
         app.launch()
 
         // View an entry.
-        let searchField = app.searchFields.firstMatch
+        let searchField = app.textFields["searchField"]
         XCTAssertTrue(searchField.waitForExistence(timeout: 10))
         searchField.tap()
         searchField.typeText("kitap")
         let kitapCell = app.staticTexts["kitap"]
         XCTAssertTrue(kitapCell.waitForExistence(timeout: 5))
         kitapCell.tap()
-        XCTAssertTrue(app.navigationBars["kitap"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars.buttons["Lügat"].waitForExistence(timeout: 5))
 
         // Back to the idle screen: the word shows under "Geçmiş".
         app.navigationBars.buttons["Lügat"].tap()
-        searchField.buttons.firstMatch.tap() // clear the query
+        app.buttons["Aramayı temizle"].tap()
 
-        XCTAssertTrue(app.staticTexts["Geçmiş"].waitForExistence(timeout: 5),
+        XCTAssertTrue(app.staticTexts["GEÇMİŞ"].waitForExistence(timeout: 5),
                       "history section should appear after viewing a word")
-        XCTAssertTrue(app.staticTexts["kitap"].waitForExistence(timeout: 3),
+        XCTAssertTrue(app.buttons["kitap"].firstMatch.waitForExistence(timeout: 3),
                       "viewed word should be listed in history")
 
         // Clear all wipes it.
         app.buttons["Temizle"].tap()
         app.buttons["Geçmişi temizle"].tap()
-        XCTAssertTrue(app.staticTexts["Geçmiş"].waitForNonExistence(timeout: 5),
+        XCTAssertTrue(app.staticTexts["GEÇMİŞ"].waitForNonExistence(timeout: 5),
                       "history section should disappear after clearing")
     }
 
@@ -131,7 +136,7 @@ final class SearchFlowUITests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
 
-        let searchField = app.searchFields.firstMatch
+        let searchField = app.textFields["searchField"]
         XCTAssertTrue(searchField.waitForExistence(timeout: 10))
         searchField.tap()
         searchField.typeText("kitap")

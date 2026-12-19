@@ -1,65 +1,51 @@
 import SwiftUI
 
-/// One numbered meaning: property chips, the definition, and its examples in
-/// italics with the author's name.
+/// One numbered meaning: a cherry Playfair numeral in the margin, grammatical
+/// tags, the definition, and its examples with their authors.
 struct MeaningView: View {
     let number: Int
     let meaning: MeaningDetail
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .firstTextBaseline, spacing: 0) {
             Text("\(number)")
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(.tint)
-                .frame(minWidth: 24, minHeight: 24)
-                .background(.tint.opacity(0.12), in: Circle())
+                .font(.meaningNumber)
+                .foregroundStyle(Color.cherry)
+                .frame(minWidth: 30, alignment: .leading)
                 .accessibilityLabel("\(number).")
 
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: DesignTokens.Spacing.sm) {
                 if !meaning.properties.isEmpty {
-                    HStack(spacing: 6) {
+                    FlowLayout(spacing: 6) {
                         ForEach(meaning.properties) { property in
-                            TagChip(property.shortName, accessibilityText: property.fullName)
+                            TagChip(
+                                property.fullName,
+                                emphasized: Self.isFigurative(property)
+                            )
                         }
                     }
                 }
 
                 Text(meaning.meaning.text)
-                    .font(.body)
+                    .font(.definition)
+                    .foregroundStyle(Color.ink)
+                    .lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
 
                 ForEach(meaning.examples) { example in
-                    exampleView(example)
+                    if let text = example.example.text, !text.isEmpty {
+                        ExampleQuote(text: text, author: example.author?.fullName)
+                            .padding(.top, 2)
+                            .accessibilityElement(children: .combine)
+                    }
                 }
             }
         }
     }
 
-    @ViewBuilder
-    private func exampleView(_ example: ExampleDetail) -> some View {
-        if let text = example.example.text, !text.isEmpty {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("“\(text)”")
-                    .font(.callout)
-                    .italic()
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let author = example.author {
-                    Text("— \(author.fullName)")
-                        .font(.caption)
-                        .foregroundStyle(.tertiary)
-                }
-            }
-            .padding(.leading, 10)
-            .overlay(alignment: .leading) {
-                Rectangle()
-                    .fill(.tint.opacity(0.35))
-                    .frame(width: 2)
-                    .accessibilityHidden(true)
-            }
-            .padding(.top, 2)
-            .accessibilityElement(children: .combine)
-        }
+    /// Figurative and similar sense labels get the accent, as in print.
+    private static func isFigurative(_ property: Property) -> Bool {
+        ["mecaz", "argo", "şaka yollu", "alay yollu"].contains(property.fullName)
     }
 }
 

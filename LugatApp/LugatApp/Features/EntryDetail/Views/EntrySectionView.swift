@@ -1,62 +1,75 @@
 import SwiftUI
 
-/// One homograph's full content: header, meanings, compounds, and proverbs.
+/// One homograph's full content: header, numbered meanings, compound words,
+/// and proverbs.
 struct EntrySectionView: View {
     let entry: EntryDetail
     let homographNumber: Int?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
+        VStack(alignment: .leading, spacing: DesignTokens.Spacing.xl) {
             EntryHeaderView(entry: entry.entry, homographNumber: homographNumber)
 
-            if entry.meanings.isEmpty {
-                Text("Bu kayıt için anlam bulunmuyor.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-            } else {
-                VStack(alignment: .leading, spacing: 16) {
-                    ForEach(Array(entry.meanings.enumerated()), id: \.element.meaning.id) { index, meaning in
-                        MeaningView(number: index + 1, meaning: meaning)
-                    }
-                }
-            }
+            meanings
+                .padding(.top, 18)
+                .overlay(alignment: .top) { HairlineRule() }
 
             if let compounds = compoundWords {
-                sectionDivider("Birleşik Kelimeler")
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
+                    OrnamentDivider()
+                        .padding(.bottom, DesignTokens.Spacing.sm)
+                    Text("BİRLEŞİK KELİMELER")
+                        .smallCapsLabel(.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    FlowLayout {
                         ForEach(compounds, id: \.self) { word in
                             NavigationLink(value: word) {
-                                TagChip(word)
+                                WordChip(word: word)
                             }
                             .buttonStyle(.plain)
                         }
                     }
-                    .padding(.vertical, 2)
                 }
             }
 
             if !entry.proverbs.isEmpty {
-                sectionDivider("Atasözleri ve Deyimler")
-                VStack(spacing: 0) {
+                VStack(alignment: .leading, spacing: DesignTokens.Spacing.xs) {
+                    SectionHead(title: "Atasözleri ve Deyimler")
                     ForEach(entry.proverbs) { proverb in
                         NavigationLink(value: proverb) {
-                            HStack {
+                            HStack(spacing: DesignTokens.Spacing.md) {
                                 Text(proverb.text)
-                                    .font(.callout)
+                                    .font(.lugat(.text, 17))
+                                    .foregroundStyle(Color.ink)
                                     .multilineTextAlignment(.leading)
-                                Spacer(minLength: 8)
+                                Spacer(minLength: DesignTokens.Spacing.sm)
                                 Image(systemName: "chevron.right")
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(.tertiary)
+                                    .font(.system(size: 13, weight: .semibold))
+                                    .foregroundStyle(Color.lead)
                                     .accessibilityHidden(true)
                             }
+                            .padding(.vertical, DesignTokens.Spacing.sm)
+                            .frame(minHeight: 50)
                             .contentShape(.rect)
-                            .padding(.vertical, 8)
                         }
-                        .buttonStyle(.plain)
-                        Divider()
+                        .buttonStyle(.row)
+                        .leaderBelow()
                     }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var meanings: some View {
+        if entry.meanings.isEmpty {
+            Text("Bu kayıt için anlam bulunmuyor.")
+                .font(.lugat(.textItalic, 17))
+                .foregroundStyle(Color.lead)
+        } else {
+            VStack(alignment: .leading, spacing: 18) {
+                ForEach(Array(entry.meanings.enumerated()), id: \.element.meaning.id) { index, meaning in
+                    MeaningView(number: index + 1, meaning: meaning)
                 }
             }
         }
@@ -70,13 +83,6 @@ struct EntrySectionView: View {
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
         return words.isEmpty ? nil : words
-    }
-
-    private func sectionDivider(_ title: String) -> some View {
-        Text(title.uppercased())
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(.secondary)
-            .padding(.top, 4)
     }
 }
 

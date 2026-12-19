@@ -3,6 +3,9 @@ options:
   deploymentTarget:
     iOS: "18.0"
   createIntermediateGroups: true
+  # Turkish is the app's language: system controls (swipe "Sil", "Vazgeç",
+  # share sheet) follow the development region when no .lproj exists.
+  developmentLanguage: tr
 
 packages:
   GRDB:
@@ -32,6 +35,11 @@ targets:
       path: LugatApp/Info.plist
       properties:
         CFBundleDisplayName: Lügat
+        # Bundled OFL fonts (Resources/Fonts), registered at launch.
+        UIAppFonts:
+          - PlayfairDisplay[wght].ttf
+          - SourceSerif4[opsz,wght].ttf
+          - SourceSerif4-Italic[opsz,wght].ttf
         UILaunchScreen:
           UIColorName: Canvas
         UISupportedInterfaceOrientations:

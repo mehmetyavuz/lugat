@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Detail for a single proverb or idiom: its text, meaning(s) with examples and
-/// authors (reusing `MeaningView`), and a prominent share button.
+/// Detail for a single proverb or idiom: its text set as a title, its
+/// meaning(s) with examples and authors (reusing `MeaningView`), and an ink
+/// share button.
 struct ProverbDetailView: View {
     let proverb: Proverb
 
@@ -10,8 +11,12 @@ struct ProverbDetailView: View {
 
     var body: some View {
         content
+            .screenCanvas()
             .navigationTitle(proverb.text)
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1) }
+            }
             .task(id: proverb.id) {
                 await model.load(id: proverb.id, repository: repository)
             }
@@ -22,66 +27,55 @@ struct ProverbDetailView: View {
         switch model.phase {
         case .loading:
             ProgressView()
+                .tint(.ink)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .loaded(let entry):
             ScrollView {
                 VStack(alignment: .leading, spacing: DesignTokens.Spacing.xl) {
-                    VStack(alignment: .leading, spacing: DesignTokens.Spacing.lg) {
-                        VStack(alignment: .leading, spacing: DesignTokens.Spacing.xs) {
-                            Text("Atasözü ve deyim".uppercased())
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(.tint)
-                            Text(proverb.text)
-                                .font(.headword(.title))
-                                .accessibilityAddTraits(.isHeader)
-                        }
+                    DoubleRule()
+                    VStack(alignment: .leading, spacing: DesignTokens.Spacing.sm) {
+                        Text("ATASÖZÜ VE DEYİM").smallCapsLabel(.cherry)
+                        Text(proverb.text)
+                            .font(.lugat(.displayBlack, 34, relativeTo: .largeTitle))
+                            .foregroundStyle(Color.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityAddTraits(.isHeader)
+                    }
 
+                    Group {
                         if entry.meanings.isEmpty {
                             Text("Bu atasözü için anlam bulunmuyor.")
-                                .font(.callout)
-                                .foregroundStyle(.secondary)
+                                .font(.lugat(.textItalic, 17))
+                                .foregroundStyle(Color.lead)
                         } else {
-                            VStack(alignment: .leading, spacing: DesignTokens.Spacing.lg) {
+                            VStack(alignment: .leading, spacing: 18) {
                                 ForEach(Array(entry.meanings.enumerated()), id: \.element.meaning.id) { index, meaning in
                                     MeaningView(number: index + 1, meaning: meaning)
                                 }
                             }
                         }
                     }
-                    .cardSurface()
+                    .padding(.top, 18)
+                    .overlay(alignment: .top) { HairlineRule() }
+
+                    OrnamentDivider()
 
                     ShareLink(item: model.shareText(for: proverb)) {
-                        Label("Paylaş", systemImage: "square.and.arrow.up")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity, minHeight: 50)
-                            .background(
-                                LinearGradient(
-                                    colors: [.accentColor, .accentColor.opacity(0.82)],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                ),
-                                in: RoundedRectangle(cornerRadius: DesignTokens.Radius.button, style: .continuous)
-                            )
-                            .foregroundStyle(.white)
+                        Text("PAYLAŞ")
                     }
+                    .buttonStyle(.ink)
                 }
-                .padding(DesignTokens.Spacing.lg)
+                .padding(.horizontal, DesignTokens.Spacing.page)
+                .padding(.bottom, DesignTokens.Spacing.xxl)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .screenCanvas()
-            .scrollContentBackground(.hidden)
         case .notFound:
-            ContentUnavailableView(
-                "Kayıt bulunamadı",
-                systemImage: "questionmark.circle",
-                description: Text("“\(proverb.text)” için sözlükte kayıt yok.")
+            PageMessage(
+                title: "Kayıt bulunamadı",
+                message: "“\(proverb.text)” için sözlükte kayıt yok."
             )
         case .failed(let message):
-            ContentUnavailableView(
-                "Hata",
-                systemImage: "exclamationmark.triangle",
-                description: Text(message)
-            )
+            PageMessage(title: "Bir hata oluştu", message: message)
         }
     }
 }

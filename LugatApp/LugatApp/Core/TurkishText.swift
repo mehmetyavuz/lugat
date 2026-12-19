@@ -13,6 +13,11 @@ enum TurkishText {
     /// that file is unnecessary. Other Turkish letters (ı ö ş ü ç ğ) are left
     /// intact: they are easy to type on a Turkish keyboard and folding them
     /// would blur distinct words.
+    /// Turkish-locale uppercasing for display labels: `i`→`İ`, `ı`→`I`.
+    static func upper(_ text: String) -> String {
+        text.uppercased(with: turkish)
+    }
+
     static func fold(_ text: String) -> String {
         var result = text.lowercased(with: turkish)
         if result.contains(where: \.isCircumflexVowel) {

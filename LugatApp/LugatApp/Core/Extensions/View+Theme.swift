@@ -1,21 +1,29 @@
 import SwiftUI
 
 extension View {
-    /// Wraps content in a raised card: padding, card background, continuous
-    /// rounded corners, and a soft shadow.
-    func cardSurface(padding: CGFloat = DesignTokens.Spacing.xl) -> some View {
-        self
-            .padding(padding)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                Color.cardBackground,
-                in: RoundedRectangle(cornerRadius: DesignTokens.Radius.card, style: .continuous)
-            )
-            .shadow(color: .black.opacity(0.06), radius: 10, x: 0, y: 4)
-    }
-
     /// Fills the screen behind content with the paper canvas.
     func screenCanvas() -> some View {
         background(Color.canvas.ignoresSafeArea())
+    }
+
+    /// A dotted leader along the bottom edge, as between rows of a printed index.
+    func leaderBelow() -> some View {
+        overlay(alignment: .bottom) {
+            DottedRule()
+                .frame(height: 1)
+                .accessibilityHidden(true)
+        }
+    }
+}
+
+extension Text {
+    /// The tracked, uppercase small label used for section names
+    /// ("GÜNÜN KELİMESİ", "FAVORİLER"). Pass the text already in Turkish
+    /// uppercase (see `TurkishText.upper`), because `textCase` would use the
+    /// app locale and turn "i" into a dotless "I".
+    func smallCapsLabel(_ color: Color = .lead) -> some View {
+        font(.label)
+            .tracking(1.8)
+            .foregroundStyle(color)
     }
 }

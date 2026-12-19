@@ -1,154 +1,95 @@
 import SwiftUI
 
-/// The search screen: a focused search field with live prefix autocomplete.
-/// While idle it shows the word of the day; selecting any result pushes detail.
+/// The home and search screen. A running head and the search line sit on top;
+/// below, the idle page (word of the day, favorites, history) or the live
+/// suggestions. Owns the navigation stack, so word rows push by value without
+/// iOS list chevrons.
 struct SearchView: View {
     @State private var viewModel: SearchViewModel
+    @State private var path = NavigationPath()
+    @State private var didFocusOnLaunch = false
     @FocusState private var searchFocused: Bool
     @Environment(\.dictionaryRepository) private var repository
-    @Environment(FavoritesStore.self) private var favorites
-    @Environment(HistoryStore.self) private var history
-    @State private var showClearHistoryConfirmation = false
 
     init(index: AutocompleteIndex) {
         _viewModel = State(initialValue: SearchViewModel(index: index))
     }
 
     var body: some View {
-        content
-            .scrollDismissesKeyboard(.immediately)
+        NavigationStack(path: $path) {
+            VStack(spacing: 0) {
+                if viewModel.query.isEmpty {
+                    AppTitleHeader()
+                        .padding(.horizontal, DesignTokens.Spacing.page)
+                        .padding(.top, DesignTokens.Spacing.sm)
+                        .transition(.opacity.combined(with: .move(edge: .top)))
+                }
+                searchLine
+                    .padding(.horizontal, DesignTokens.Spacing.page)
+                    .padding(.top, 14)
+                content
+            }
+            .animation(.easeInOut(duration: 0.2), value: viewModel.query.isEmpty)
+            .screenCanvas()
             .navigationTitle("Lügat")
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: String.self) { word in
                 EntryDetailView(headword: word)
             }
             .navigationDestination(for: Proverb.self) { proverb in
                 ProverbDetailView(proverb: proverb)
             }
-            .searchable(
-                text: $viewModel.query,
-                placement: .navigationBarDrawer(displayMode: .always),
-                prompt: "Kelime ara…"
-            )
-            .searchFocused($searchFocused)
-            .autocorrectionDisabled()
-            .textInputAutocapitalization(.never)
-            .onAppear { searchFocused = true }
-            .task { await viewModel.loadWordOfTheDay(using: repository) }
+            .task {
+                // Focus the search line once at launch. Setting focus in the
+                // first frame is dropped while the stack is still appearing,
+                // so wait a beat.
+                guard !didFocusOnLaunch else { return }
+                didFocusOnLaunch = true
+                try? await Task.sleep(for: .milliseconds(350))
+                searchFocused = true
+            }
+            .task { await viewModel.loadIdleContent(using: repository) }
+        }
+        .tint(.ink)
+    }
+
+    private var searchLine: some View {
+        HStack(spacing: 14) {
+            SearchField(text: $viewModel.query, focus: $searchFocused)
+            if searchFocused || !viewModel.query.isEmpty {
+                Button("Vazgeç") {
+                    viewModel.query = ""
+                    searchFocused = false
+                }
+                .font(.lugat(.textItalic, 16, relativeTo: .callout))
+                .foregroundStyle(Color.cherry)
+                .buttonStyle(.plain)
+                .frame(minHeight: DesignTokens.minTapHeight)
+            }
+        }
     }
 
     @ViewBuilder
     private var content: some View {
         if viewModel.query.isEmpty {
-            idleContent
+            IdleHomeList(
+                wordOfTheDay: viewModel.wordOfTheDay,
+                entryCount: viewModel.entryCount,
+                open: open
+            )
         } else if viewModel.hasNoMatches {
-            ContentUnavailableView.search(text: viewModel.query)
-                .screenCanvas()
+            NoResultsView(query: viewModel.trimmedQuery)
         } else {
-            resultsList
+            SuggestionsList(
+                suggestions: viewModel.suggestions,
+                query: viewModel.resultsQuery,
+                open: open
+            )
         }
     }
 
-    private var resultsList: some View {
-        List(viewModel.suggestions, id: \.self) { word in
-            NavigationLink(value: word) {
-                Text(word)
-                    .font(.body)
-            }
-            .listRowBackground(Color.cardBackground)
-        }
-        .listStyle(.plain)
-        .scrollContentBackground(.hidden)
-        .screenCanvas()
-    }
-
-    private var idleContent: some View {
-        List {
-            Section {
-                Group {
-                    if let wordOfTheDay = viewModel.wordOfTheDay {
-                        NavigationLink(value: wordOfTheDay.word) {
-                            WordOfTheDayCard(word: wordOfTheDay)
-                        }
-                        .buttonStyle(.plain)
-                    } else {
-                        WordOfTheDayCard(word: .placeholder)
-                            .redacted(reason: .placeholder)
-                    }
-                }
-                .listRowInsets(EdgeInsets(top: DesignTokens.Spacing.sm, leading: DesignTokens.Spacing.lg,
-                                          bottom: DesignTokens.Spacing.sm, trailing: DesignTokens.Spacing.lg))
-                .listRowBackground(Color.clear)
-                .listRowSeparator(.hidden)
-            }
-
-            if !favorites.favorites.isEmpty {
-                Section("Favoriler") {
-                    ForEach(favorites.favorites, id: \.headword) { favorite in
-                        NavigationLink(value: favorite.headword) {
-                            Label(favorite.headword, systemImage: "star.fill")
-                                .labelStyle(FavoriteLabelStyle())
-                        }
-                        .listRowBackground(Color.cardBackground)
-                    }
-                    .onDelete { favorites.remove(at: $0) }
-                }
-            }
-
-            if !history.entries.isEmpty {
-                Section {
-                    ForEach(history.entries, id: \.headword) { entry in
-                        NavigationLink(value: entry.headword) {
-                            Label(entry.headword, systemImage: "clock.arrow.circlepath")
-                                .labelStyle(HistoryLabelStyle())
-                        }
-                        .listRowBackground(Color.cardBackground)
-                    }
-                    .onDelete { history.remove(at: $0) }
-                } header: {
-                    HStack {
-                        Text("Geçmiş")
-                        Spacer()
-                        Button("Temizle") { showClearHistoryConfirmation = true }
-                            .font(.caption.weight(.semibold))
-                            .textCase(nil)
-                    }
-                }
-            }
-        }
-        .listStyle(.plain)
-        .scrollContentBackground(.hidden)
-        .screenCanvas()
-        .confirmationDialog(
-            "Geçmiş temizlensin mi?",
-            isPresented: $showClearHistoryConfirmation,
-            titleVisibility: .visible
-        ) {
-            Button("Geçmişi temizle", role: .destructive) { history.clear() }
-            Button("Vazgeç", role: .cancel) {}
-        }
-    }
-}
-
-/// A star-prefixed label with the star tinted in the accent color.
-private struct FavoriteLabelStyle: LabelStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: DesignTokens.Spacing.sm) {
-            configuration.icon
-                .font(.caption)
-                .foregroundStyle(.tint)
-            configuration.title
-        }
-    }
-}
-
-/// A clock-prefixed label with the icon in a muted secondary tone.
-private struct HistoryLabelStyle: LabelStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: DesignTokens.Spacing.sm) {
-            configuration.icon
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            configuration.title
-        }
+    private func open(_ word: String) {
+        searchFocused = false
+        path.append(word)
     }
 }

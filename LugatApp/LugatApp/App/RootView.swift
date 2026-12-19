@@ -20,17 +20,22 @@ struct RootView: View {
     var body: some View {
         switch state {
         case .loading:
-            ProgressView("Sözlük yükleniyor…")
-                .task { await load() }
-        case .ready(let resources):
-            NavigationStack {
-                SearchView(index: resources.autocomplete)
+            ProgressView {
+                Text("Sözlük yükleniyor…")
+                    .font(.lugat(.textItalic, 17))
+                    .foregroundStyle(Color.lead)
             }
-            .environment(\.dictionaryRepository, resources.repository)
+            .tint(.ink)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .screenCanvas()
+            .task { await load() }
+        case .ready(let resources):
+            SearchView(index: resources.autocomplete)
+                .environment(\.dictionaryRepository, resources.repository)
         case .failed(let message):
             ContentUnavailableView(
                 "Sözlük açılamadı",
-                systemImage: "xmark.icloud",
+                systemImage: "book.closed",
                 description: Text(message)
             )
         }

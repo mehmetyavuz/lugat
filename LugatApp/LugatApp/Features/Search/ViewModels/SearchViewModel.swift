@@ -14,7 +14,12 @@ final class SearchViewModel {
     }
 
     private(set) var suggestions: [String] = []
+    /// The trimmed query that `suggestions` answer. While it differs from the
+    /// current query a search is still in flight.
+    private(set) var resultsQuery = ""
     private(set) var wordOfTheDay: DailyWord?
+    /// Headword count, shown in the idle screen's colophon.
+    private(set) var entryCount: Int?
 
     private let index: AutocompleteIndex
     private let debounce: Duration
@@ -25,23 +30,34 @@ final class SearchViewModel {
         self.debounce = debounce
     }
 
-    /// True once the user has typed something but no words match.
-    var hasNoMatches: Bool {
-        !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && suggestions.isEmpty
+    var trimmedQuery: String {
+        query.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    /// Loads the word of the day once (kept for the session).
-    func loadWordOfTheDay(using repository: DictionaryRepository?) async {
-        guard wordOfTheDay == nil, let repository else { return }
-        wordOfTheDay = try? await repository.wordOfTheDay()
+    /// True only once the search for the current query has finished and found
+    /// nothing — never while results are still on their way.
+    var hasNoMatches: Bool {
+        !trimmedQuery.isEmpty && resultsQuery == trimmedQuery && suggestions.isEmpty
+    }
+
+    /// Loads the idle screen's word of the day and entry count once.
+    func loadIdleContent(using repository: DictionaryRepository?) async {
+        guard let repository else { return }
+        if wordOfTheDay == nil {
+            wordOfTheDay = try? await repository.wordOfTheDay()
+        }
+        if entryCount == nil {
+            entryCount = try? await repository.entryCount()
+        }
     }
 
     private func queryChanged() {
         searchTask?.cancel()
 
-        let text = query
-        guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+        let text = trimmedQuery
+        guard !text.isEmpty else {
             suggestions = []
+            resultsQuery = ""
             return
         }
 
@@ -53,6 +69,7 @@ final class SearchViewModel {
             let hits = await Task.detached { index.suggestions(for: text) }.value
             guard !Task.isCancelled else { return }
             self?.suggestions = hits
+            self?.resultsQuery = text
         }
     }
 }

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The header for one entry: headword, homograph numeral, pronunciation, and
-/// origin language.
+/// The header for one entry: the headword set large in Playfair Black, its
+/// homograph numeral, pronunciation, origin, and proper/plural tags.
 struct EntryHeaderView: View {
     let entry: Entry
     /// 1-based position when the headword has multiple homographs; nil for a
@@ -9,14 +9,17 @@ struct EntryHeaderView: View {
     let homographNumber: Int?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+        VStack(alignment: .leading, spacing: DesignTokens.Spacing.xs) {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Text(entry.word)
-                    .font(.headword())
+                    .font(.headword)
+                    .foregroundStyle(Color.ink)
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.45)
                 if let homographNumber, let numeral = Self.romanNumeral(homographNumber) {
                     Text(numeral)
-                        .font(.title3.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .font(.lugat(.displayBold, 26, relativeTo: .title2))
+                        .foregroundStyle(Color.cherry)
                 }
             }
             .accessibilityElement(children: .combine)
@@ -24,26 +27,38 @@ struct EntryHeaderView: View {
 
             if let pronunciation = entry.pronunciation, !pronunciation.isEmpty {
                 Text(pronunciation)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .font(.lugat(.textItalic, 16, relativeTo: .callout))
+                    .foregroundStyle(Color.lead)
             }
 
-            HStack(spacing: 8) {
-                if let origin = entry.displayLanguage {
-                    Text(origin)
-                        .font(.subheadline)
-                        .italic()
-                        .foregroundStyle(.secondary)
+            if let origin = entry.displayLanguage {
+                originLine(origin)
+            }
+
+            if entry.isProperNoun || entry.isPlural {
+                HStack(spacing: 6) {
+                    if entry.isProperNoun { TagChip("özel", accessibilityText: "özel isim") }
+                    if entry.isPlural { TagChip("çoğul") }
                 }
-                if entry.isProperNoun {
-                    TagChip("özel")
-                }
-                if entry.isPlural {
-                    TagChip("çoğul")
-                }
+                .padding(.top, 2)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// "KÖKEN  Arapça kitāb": the language upright, the source form in italics.
+    private func originLine(_ origin: String) -> some View {
+        let parts = origin.split(separator: " ", maxSplits: 1).map(String.init)
+        let language = Text(parts[0]).font(.lugat(.text, 16, relativeTo: .callout))
+        let source = parts.count > 1
+            ? Text(" \(parts[1])").font(.lugat(.textItalic, 16, relativeTo: .callout))
+            : Text("")
+        return HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text("KÖKEN").smallCapsLabel()
+            Text("\(language)\(source)")
+                .foregroundStyle(Color.lead)
+        }
+        .accessibilityElement(children: .combine)
     }
 
     static func romanNumeral(_ value: Int) -> String? {

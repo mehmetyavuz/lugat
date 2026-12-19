@@ -2,6 +2,7 @@ name: LugatApp
 options:
   deploymentTarget:
     iOS: "18.0"
+    watchOS: "11.0"
   createIntermediateGroups: true
   # Turkish is the app's language: system controls (swipe "Sil", "Vazgeç",
   # share sheet) follow the development region when no .lproj exists.
@@ -32,6 +33,7 @@ targets:
       - package: GRDB
         product: GRDB
       - target: LugatWidgets
+      - target: LugatWatch
     info:
       path: LugatApp/Info.plist
       properties:
@@ -98,6 +100,98 @@ targets:
         ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: Canvas
         SKIP_INSTALL: YES
 
+  # Apple Watch app. Runs on its own (no phone needed): it ships its own copy
+  # of the dictionary, the word list and Source Serif (the only family used on
+  # the watch). Reuses the phone's data layer and entry view model.
+  LugatWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: LugatWatch
+        excludes:
+          - "Info.plist"
+      - LugatWatchShared
+      - LugatApp/Core/Theme
+      - LugatApp/Core/TurkishText.swift
+      - LugatApp/Core/AppResources.swift
+      - LugatApp/Core/DeepLink.swift
+      - LugatApp/Core/DayStamp.swift
+      - LugatApp/Core/Components/DoubleRule.swift
+      - LugatApp/Core/Components/DottedRule.swift
+      - LugatApp/Data
+      - LugatApp/Features/EntryDetail/ViewModels/EntryViewModel.swift
+      - path: LugatApp/Resources/gts.sqlite3
+        buildPhase: resources
+      - path: LugatApp/Resources/autocomplete.json
+        buildPhase: resources
+      - path: "LugatApp/Resources/Fonts/SourceSerif4[opsz,wght].ttf"
+        buildPhase: resources
+      - path: "LugatApp/Resources/Fonts/SourceSerif4-Italic[opsz,wght].ttf"
+        buildPhase: resources
+      - path: LugatApp/Resources/Fonts/OFL-SourceSerif4.txt
+        buildPhase: resources
+    dependencies:
+      - package: GRDB
+        product: GRDB
+      - target: LugatWatchWidgets
+    info:
+      path: LugatWatch/Info.plist
+      properties:
+        CFBundleDisplayName: Lügat
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.my.lugat
+        WKRunsIndependentlyOfCompanionApp: true
+        CFBundleURLTypes:
+          - CFBundleURLName: com.my.lugat
+            CFBundleURLSchemes:
+              - lugat
+        UIAppFonts:
+          - SourceSerif4[opsz,wght].ttf
+          - SourceSerif4-Italic[opsz,wght].ttf
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.my.lugat.watchkitapp
+        TARGETED_DEVICE_FAMILY: "4"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "2.0.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SKIP_INSTALL: YES
+
+  # Watch complications and the Smart Stack widget. Reads the dictionary and
+  # fonts from the watch app's bundle (see AppResources).
+  LugatWatchWidgets:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - path: LugatWatchWidgets
+        excludes:
+          - "Info.plist"
+      - LugatWatchShared
+      - LugatWidgets/WordOfTheDayProvider.swift
+      - LugatApp/Core/Theme
+      - LugatApp/Core/TurkishText.swift
+      - LugatApp/Core/AppResources.swift
+      - LugatApp/Core/DeepLink.swift
+      - LugatApp/Core/DayStamp.swift
+      - LugatApp/Core/Components/DoubleRule.swift
+      - LugatApp/Data/Dictionary
+    dependencies:
+      - package: GRDB
+        product: GRDB
+    info:
+      path: LugatWatchWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Lügat
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.my.lugat.watchkitapp.widgets
+        TARGETED_DEVICE_FAMILY: "4"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "2.0.0"
+        SKIP_INSTALL: YES
+
   LugatAppTests:
     type: bundle.unit-test
     platform: iOS
@@ -132,5 +226,13 @@ schemes:
       targets:
         - LugatAppTests
         - LugatAppUITests
+    archive:
+      config: Release
+  LugatWatch:
+    build:
+      targets:
+        LugatWatch: all
+    run:
+      config: Debug
     archive:
       config: Release

@@ -224,4 +224,14 @@ struct DailyWord: Hashable, Sendable {
         meaning: "Bir anlamı olan, tek başına kullanılabilen ses veya ses birliği.",
         property: "isim"
     )
+
+    /// Real dictionary content for widget galleries, placeholders and previews.
+    static let sample = DailyWord(
+        id: 0,
+        word: "gönül",
+        meaning: "Sevgi, istek, düşünüş, anma, hatır vb. kalpte oluşan duyguların kaynağı",
+        property: "isim",
+        example: "Gönüllerin birbirine kaynaştığı o günler millî bayramlarımızdan biriydi.",
+        exampleAuthor: "Orhan Seyfi Orhon"
+    )
 }

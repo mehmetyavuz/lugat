@@ -53,6 +53,15 @@ system-font layout is used. The extension compiles the theme and `Data/Dictionar
 the containing app bundle. Tapping a widget opens `lugat://kelime/<word>` (`DeepLink`), handled in
 `SearchView.onOpenURL`.
 
+## Apple Watch (`LugatWatch`, `LugatWatchWidgets`, shared `LugatWatchShared`)
+watchOS 11+, runs without the phone, embedded in the iOS app's `Watch/` folder. It ships its own
+`gts.sqlite3`, `autocomplete.json` and Source Serif 4 (no Playfair on the watch: its hairlines break
+up at small sizes), and reuses `Data/` and `EntryViewModel`. Colors are fixed in `WatchPalette`
+(dark page, ivory, cherry `#E08A7E`). Screens: home (word of the day, Favoriler, Ara, Son bakılanlar),
+entry, search (system text input; voice search is marked "sonraki sürüm"), favorites. Complications:
+circular, corner, rectangular (also the Smart Stack), inline. Favorites and history are stored on
+the watch itself and are **not yet synced** with the phone. Build with the `LugatWatch` scheme.
+
 ## Database schema (read-only; carries over intact)
 Counts: madde 92,406 · anlam 122,601 · ornek 34,614 · atasozu 15,312 · yazar 244 · ozellik 65.
 

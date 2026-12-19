@@ -53,15 +53,3 @@ struct WordOfTheDayProvider: TimelineProvider {
         return entries
     }
 }
-
-extension DailyWord {
-    /// Real dictionary content for previews and the gallery placeholder.
-    static let sample = DailyWord(
-        id: 0,
-        word: "gönül",
-        meaning: "Sevgi, istek, düşünüş, anma, hatır vb. kalpte oluşan duyguların kaynağı",
-        property: "isim",
-        example: "Gönüllerin birbirine kaynaştığı o günler millî bayramlarımızdan biriydi.",
-        exampleAuthor: "Orhan Seyfi Orhon"
-    )
-}

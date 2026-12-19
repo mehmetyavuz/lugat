@@ -33,6 +33,16 @@ import Testing
         #expect(entries.contains { !$0.meanings.isEmpty })
     }
 
+    @Test func wordOfTheDayCarriesItsSecondMeaning() async throws {
+        // 19 Dec 2026 is "burunlu": three meanings, no example on the first.
+        let date = try #require(Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 19, hour: 12)))
+        let daily = try #require(try await Self.repository.wordOfTheDay(for: date))
+        #expect(daily.word == "burunlu")
+        #expect(daily.example == nil)
+        #expect(daily.meaning == "Herhangi bir biçimde burnu olan")
+        #expect(daily.secondMeaning == "Çıkıntısı olan")
+    }
+
     @Test func differentDaysCanRotate() async throws {
         // Sampling a spread of days should surface more than one distinct word
         // (guards against a constant/degenerate selection).

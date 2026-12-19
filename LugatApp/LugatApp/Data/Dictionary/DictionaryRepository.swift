@@ -81,13 +81,15 @@ struct DictionaryRepository: Sendable {
             // rescan `anlam` for every skipped row.
             let id: Int64 = head["madde_id"]
             var daily = DailyWord(id: id, word: head["madde"])
-            guard let meaning = try Row.fetchOne(db, sql: """
+            let meanings = try Row.fetchAll(db, sql: """
                 SELECT anlam_id, anlam FROM anlam
-                WHERE madde_id = ? ORDER BY anlam_sira LIMIT 1
-                """, arguments: [id]) else { return daily }
+                WHERE madde_id = ? ORDER BY anlam_sira LIMIT 2
+                """, arguments: [id])
+            guard let meaning = meanings.first else { return daily }
 
             let meaningID: Int64 = meaning["anlam_id"]
             daily.meaning = meaning["anlam"]
+            daily.secondMeaning = meanings.dropFirst().first?["anlam"]
             daily.property = try String.fetchOne(db, sql: """
                 SELECT o.tam_adi FROM anlam_ozellik ao
                 JOIN ozellik o ON o.ozellik_id = ao.ozellik_id

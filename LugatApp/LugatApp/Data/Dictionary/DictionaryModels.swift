@@ -213,6 +213,9 @@ struct DailyWord: Hashable, Sendable {
     var property: String?
     var example: String?
     var exampleAuthor: String?
+    /// The second meaning, if any. The medium widget shows it in place of
+    /// the example when the first meaning has none.
+    var secondMeaning: String?
 
     /// Blank stand-in for a redacted loading placeholder.
     static let placeholder = DailyWord(

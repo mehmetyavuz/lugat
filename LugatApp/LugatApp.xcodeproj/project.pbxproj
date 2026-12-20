@@ -137,6 +137,7 @@
 		A863BCF1A98A849733C5C75E /* WatchWordOfTheDayWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A89B62AD9058FC2B6944AD /* WatchWordOfTheDayWidget.swift */; };
 		A9A8185BB71270ECAFD61AE2 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = B6007E5546DD1989F52337E7 /* GRDB */; };
 		A9AFF8CC8A195AF645D9AAF9 /* WidgetDefinition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 993CCC9D27C1812A371EFDDB /* WidgetDefinition.swift */; };
+		A9FD784CEDB8AB218C4142B7 /* View+Fold.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8CDA05DAE55FC408500985A /* View+Fold.swift */; };
 		ABF6E6165B8B61CC0EBD7BA1 /* AutocompleteIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF46EA895397D9F34943AE2 /* AutocompleteIndex.swift */; };
 		ABFD75D7F147D3C97B82E061 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 151ADD66F9AFB374FBF5D3B4 /* Assets.xcassets */; };
 		AC49A5FE596A55AD8BE0CFA0 /* ShareCardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD4660FE62611D4A1D190F9 /* ShareCardTests.swift */; };
@@ -363,6 +364,7 @@
 		B144EC61516F4009B4AAF01A /* HistoryEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryEntry.swift; sourceTree = "<group>"; };
 		B2D683076891898671EC678C /* WordOfTheDayCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordOfTheDayCard.swift; sourceTree = "<group>"; };
 		B39C50B9AD254E70803B1D96 /* RootFinderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootFinderTests.swift; sourceTree = "<group>"; };
+		B8CDA05DAE55FC408500985A /* View+Fold.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Fold.swift"; sourceTree = "<group>"; };
 		BA2A246CE755EE2B7C721AC7 /* HistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryStore.swift; sourceTree = "<group>"; };
 		BB802B1FC6AA3FC284203F2B /* RowButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RowButtonStyle.swift; sourceTree = "<group>"; };
 		BD0D75747EADE6EBB11793E5 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
@@ -498,6 +500,7 @@
 		1FC5EA7456B01B7D3A408A8B /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
+				B8CDA05DAE55FC408500985A /* View+Fold.swift */,
 				54BBF714A7AB2CCB639A53DF /* View+Layout.swift */,
 				EFDEF5E58E574FDE0822C5AB /* View+Theme.swift */,
 			);
@@ -1203,6 +1206,7 @@
 				5C46D16E70CECACEEB232B60 /* TurkishText.swift in Sources */,
 				661D6A364B592911769F57CA /* Typography.swift in Sources */,
 				FC9C0D4876669C71D00AF119 /* UserDataSync.swift in Sources */,
+				A9FD784CEDB8AB218C4142B7 /* View+Fold.swift in Sources */,
 				848BA3CCFBAC89F2C324B2EB /* View+Layout.swift in Sources */,
 				1216A3AE4BF0C958A8825294 /* View+Theme.swift in Sources */,
 				0796B6195F53672B03F2EF71 /* VoiceLevelMeter.swift in Sources */,

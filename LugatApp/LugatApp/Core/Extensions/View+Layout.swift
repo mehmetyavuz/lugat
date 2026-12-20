@@ -8,8 +8,8 @@ extension EnvironmentValues {
 
 extension View {
     /// Sets reading pages to a book's measure: the iPhone page margin in
-    /// compact width; in regular width (iPad's detail column) at most 620 pt,
-    /// centered, with wider margins.
+    /// compact width and on a page of the open book; in regular width (iPad's
+    /// detail column) at most 620 pt, centered, with wider margins.
     func readingMeasure() -> some View {
         modifier(ReadingMeasure())
     }
@@ -22,10 +22,10 @@ extension View {
 }
 
 private struct ReadingMeasure: ViewModifier {
-    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.usesWidePage) private var usesWidePage
 
     func body(content: Content) -> some View {
-        if sizeClass == .regular {
+        if usesWidePage {
             content
                 .frame(maxWidth: ReadingMeasure.width, alignment: .leading)
                 .padding(.horizontal, 36)

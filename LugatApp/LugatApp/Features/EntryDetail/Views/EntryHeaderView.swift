@@ -8,14 +8,14 @@ struct EntryHeaderView: View {
     /// sole entry (no Roman numeral shown).
     let homographNumber: Int?
 
-    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.usesWidePage) private var usesWidePage
 
     var body: some View {
         VStack(alignment: .leading, spacing: DesignTokens.Spacing.xs) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Text(entry.word)
                     // The iPad's wider page takes a larger headword.
-                    .font(sizeClass == .regular ? .lugat(.displayBlack, 84, relativeTo: .largeTitle) : .headword)
+                    .font(usesWidePage ? .lugat(.displayBlack, 84, relativeTo: .largeTitle) : .headword)
                     .foregroundStyle(Color.ink)
                     .lineLimit(3)
                     .minimumScaleFactor(0.45)

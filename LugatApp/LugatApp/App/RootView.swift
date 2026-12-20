@@ -18,6 +18,13 @@ struct RootView: View {
     @State private var state: LoadState = .loading
 
     var body: some View {
+        // Read here, while the dictionary loads, so the search screen starts
+        // in the right layout on an open folding iPhone.
+        content.readsFold()
+    }
+
+    @ViewBuilder
+    private var content: some View {
         switch state {
         case .loading:
             ProgressView {

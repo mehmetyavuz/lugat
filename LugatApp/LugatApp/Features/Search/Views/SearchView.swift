@@ -5,7 +5,8 @@ import SwiftUI
 /// suggestions. Owns the navigation, so word rows open by value without iOS
 /// list chevrons: on iPhone (compact width) a stack that pushes the entry; on
 /// iPad (regular width) a split view with this page as the sidebar and the
-/// entry beside it, opening on the word of the day.
+/// entry beside it, opening on the word of the day; on an open folding iPhone
+/// a book, with this page and the entry as its two pages.
 struct SearchView: View {
     @State private var viewModel: SearchViewModel
     /// Compact width: the stack over this page.
@@ -17,6 +18,7 @@ struct SearchView: View {
     /// The word opened last, carried over when the size class changes.
     @State private var lastOpened: String?
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.spansFold) private var spansFold
     @State private var didFocusOnLaunch = false
     @State private var voice = VoiceSearchModel.forApp()
     /// Bumped when voice search opens a word, for the success haptic.
@@ -30,7 +32,13 @@ struct SearchView: View {
 
     var body: some View {
         Group {
-            if sizeClass == .regular { splitView } else { stackView }
+            if sizeClass != .regular {
+                stackView
+            } else if #available(iOS 27.1, *), spansFold {
+                bookView
+            } else {
+                splitView
+            }
         }
         .tint(.ink)
         .onOpenURL { url in
@@ -45,7 +53,8 @@ struct SearchView: View {
             }
         }
         .onChange(of: sizeClass) { _, newClass in
-            // Keep the open word when the iPad window narrows or widens.
+            // Keep the open word when the iPad window narrows or widens, and
+            // when a folding iPhone opens or closes.
             if newClass == .regular {
                 selection = path.isEmpty ? nil : lastOpened
                 detailPath = NavigationPath()
@@ -75,17 +84,42 @@ struct SearchView: View {
                 .navigationSplitViewColumnWidth(min: 320, ideal: 360, max: 400)
                 .environment(\.selectedHeadword, selection ?? viewModel.wordOfTheDay?.word)
         } detail: {
-            NavigationStack(path: $detailPath) {
-                detailRoot
-                    .navigationDestination(for: String.self) { word in
-                        EntryDetailView(headword: word)
-                    }
-                    .navigationDestination(for: Proverb.self) { proverb in
-                        ProverbDetailView(proverb: proverb)
-                    }
-            }
+            detailStack
         }
         .navigationSplitViewStyle(.balanced)
+    }
+
+    /// A folding iPhone, open: a book. The search page and the entry are its
+    /// two pages, and the system sets them on either side of the fold, so
+    /// nothing is printed across it. Held upright with the fold lying
+    /// across, the pages sit one above the other. Each page is about an
+    /// iPhone wide and is set like one (`isBookPage`).
+    @available(iOS 27.1, *)
+    private var bookView: some View {
+        ArrangementView {
+            sidebarPage
+                .environment(\.selectedHeadword, selection ?? viewModel.wordOfTheDay?.word)
+        } secondary: {
+            detailStack
+        }
+        .arrangementViewStyle(.split.axes([.horizontal, .vertical]))
+        .environment(\.isBookPage, true)
+        // The paper runs through the gutter between the pages.
+        .screenCanvas()
+    }
+
+    /// The entry beside the search page (iPad, open book), with its own
+    /// stack for links inside an entry.
+    private var detailStack: some View {
+        NavigationStack(path: $detailPath) {
+            detailRoot
+                .navigationDestination(for: String.self) { word in
+                    EntryDetailView(headword: word)
+                }
+                .navigationDestination(for: Proverb.self) { proverb in
+                    ProverbDetailView(proverb: proverb)
+                }
+        }
     }
 
     /// The detail column's first page: the open word, else the word of the
@@ -267,11 +301,14 @@ struct SearchView: View {
 
     /// Opens `word`: pushed on iPhone; on iPad, shown beside the page with
     /// the search line kept focused, so the next word can be typed at once.
+    /// The open book is short, and the keyboard would cover half of the
+    /// entry, so there it goes away and the suggestions stay to pick from.
     private func open(_ word: String) {
         lastOpened = word
         if sizeClass == .regular {
             selection = word
             detailPath = NavigationPath()
+            if spansFold { searchFocused = false }
         } else {
             searchFocused = false
             path.append(word)

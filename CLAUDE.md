@@ -114,6 +114,20 @@ field focused. The open word's row has a cherry rule (`selectionMark`, via the `
 environment value). Reading pages use `readingMeasure()` (620 pt centered on iPad); the headword is
 84 pt there. Keys: ⌘F search, Esc clears then leaves the field, ⌘D favorite. Design by Fable.
 
+## iPhone Duo (folding iPhone, iOS 27.1+)
+Closed, the outer screen is compact width and shows the iPhone layout. Open, the inner screen is
+regular width and `SearchView` shows `bookView` ("açık kitap", design by Fable): SwiftUI's
+`ArrangementView` in the `.split` style, on both axes, sets the search page and the entry on either
+side of the fold, so nothing is printed across it. Held with the fold lying across, the pages sit
+one above the other; with the keyboard up there, they sit side by side on the upper half. The system
+does all of this: don't lay out from the hinge angle (`onHingeChange` is for input only). `readsFold()`
+on `RootView` finds the fold from the division `ReservedRegion` and publishes `spansFold`; iPad has
+none and keeps the `NavigationSplitView`. Book pages set `isBookPage`, so they use the iPhone
+measure and headword (`usesWidePage` is false). Opening a word there drops the keyboard (the screen
+is short). Closing or opening the device keeps the open word (`onChange(of: sizeClass)`). The
+`ArrangementView` needs `screenCanvas()`, or the gutter shows white. No UI test covers this: check
+it on the iPhone Duo simulator (iOS 27 runtime) in closed, half-open and open postures.
+
 ## Apple Watch (`LugatWatch`, `LugatWatchWidgets`, shared `LugatWatchShared`)
 watchOS 11+, runs without the phone, embedded in the iOS app's `Watch/` folder. It ships its own
 `gts.sqlite3`, `autocomplete.json` and Source Serif 4 (no Playfair on the watch: its hairlines break

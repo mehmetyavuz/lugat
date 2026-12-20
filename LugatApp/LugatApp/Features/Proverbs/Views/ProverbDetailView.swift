@@ -60,10 +60,10 @@ struct ProverbDetailView: View {
 
                     OrnamentDivider()
 
-                    ShareButton(text: model.shareText(for: proverb)) {
-                        Text("PAYLAŞ")
-                    }
-                    .buttonStyle(.ink)
+                    ShareButtons(
+                        card: ShareCard(proverb: proverb.text, entry: entry),
+                        text: model.shareText(for: proverb)
+                    )
                 }
                 .padding(.horizontal, DesignTokens.Spacing.page)
                 .padding(.bottom, DesignTokens.Spacing.xxl)

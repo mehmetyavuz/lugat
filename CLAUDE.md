@@ -96,6 +96,14 @@ Queries of 2+ content words search it; hits are ranked by shared roots, rarer on
 "Yakın anlamlar". Results sit below the prefix suggestions as "ANLAMINA GÖRE" (design by Fable).
 The watch compiles `Data/` but does not ship the index.
 
+## Share as image (`Features/Share`)
+The entry and proverb pages share a 4:5 card (360×450 pt rendered at 3× = 1080×1350, always light
+paper; design by Fable): running head, headword, meta line, as many meanings as fit, "+N ANLAM
+DAHA", a "Lügat" foot. `ShareCardView` tries variants with `ViewThatFits` (an example outranks a
+third meaning); the variants get all the free height, so don't put a `Spacer` beside them. The
+toolbar icon and "KARTI PAYLAŞ" share the image, "METNİ PAYLAŞ" the text: apart on purpose, since a
+mixed payload can hide image-only targets. "Görüntüyü Kaydet" needs `NSPhotoLibraryAddUsageDescription`.
+
 ## Apple Watch (`LugatWatch`, `LugatWatchWidgets`, shared `LugatWatchShared`)
 watchOS 11+, runs without the phone, embedded in the iOS app's `Watch/` folder. It ships its own
 `gts.sqlite3`, `autocomplete.json` and Source Serif 4 (no Playfair on the watch: its hairlines break

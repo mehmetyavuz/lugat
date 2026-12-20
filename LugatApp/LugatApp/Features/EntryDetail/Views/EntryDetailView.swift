@@ -27,9 +27,9 @@ struct EntryDetailView: View {
                     ToolbarSpacer(.fixed, placement: .topBarTrailing)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    if case .loaded = model.phase {
-                        ShareButton(text: model.shareText(for: headword))
-                            .accessibilityLabel("Paylaş")
+                    if case .loaded(let entries) = model.phase, let card = ShareCard(entries: entries) {
+                        ShareButton(items: { ShareCardRenderer.items(for: card) })
+                            .accessibilityLabel("Kart olarak paylaş")
                     }
                 }
             }
@@ -71,11 +71,8 @@ struct EntryDetailView: View {
                             homographNumber: entries.count > 1 ? index + 1 : nil
                         )
                     }
-                    ShareButton(text: model.shareText(for: headword)) {
-                        Text("PAYLAŞ")
-                    }
-                    .buttonStyle(.ink)
-                    .padding(.top, DesignTokens.Spacing.sm)
+                    ShareButtons(card: ShareCard(entries: entries), text: model.shareText(for: headword))
+                        .padding(.top, DesignTokens.Spacing.sm)
                 }
                 .padding(.horizontal, DesignTokens.Spacing.page)
                 .padding(.bottom, DesignTokens.Spacing.xxl)

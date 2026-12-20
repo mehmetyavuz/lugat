@@ -284,32 +284,37 @@ final class SearchFlowUITests: XCTestCase {
         XCTAssertTrue(kitapCell.waitForExistence(timeout: 5))
         kitapCell.tap()
 
-        // 1. The toolbar share button.
-        let toolbarShare = app.navigationBars.buttons["Paylaş"]
+        // 1. The toolbar share button (the card image).
+        let toolbarShare = app.navigationBars.buttons["Kart olarak paylaş"]
         XCTAssertTrue(toolbarShare.waitForExistence(timeout: 5), "detail toolbar should have a share button")
         toolbarShare.tap()
         assertShareSheetOpensAndCloses(in: app, from: "toolbar")
         XCTAssertTrue(app.buttons["Favorilere ekle"].isHittable, "toolbar should work after the sheet closes")
 
-        // 2. The ink "PAYLAŞ" button on a proverb's own page.
+        // 2. The ink "KARTI PAYLAŞ" button on a proverb's own page.
         let proverbRow = app.staticTexts["kitabı kapamak"]
         scrollUntilHittable(proverbRow, in: app)
         proverbRow.tap()
         XCTAssertTrue(app.staticTexts["herhangi bir konu ile ilgiyi kesmek"].waitForExistence(timeout: 5))
-        let proverbShare = app.buttons["PAYLAŞ"]
+        let proverbShare = app.buttons["KARTI PAYLAŞ"]
         scrollUntilHittable(proverbShare, in: app)
         proverbShare.tap()
         assertShareSheetOpensAndCloses(in: app, from: "proverb foot")
 
-        // 3. Back on the entry, the ink "PAYLAŞ" button at its foot.
+        // 3. Back on the entry, the card and text buttons at its foot.
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        let entryShare = app.buttons["PAYLAŞ"]
+        let entryShare = app.buttons["KARTI PAYLAŞ"]
         scrollUntilHittable(entryShare, in: app)
         entryShare.tap()
         assertShareSheetOpensAndCloses(in: app, from: "entry foot")
+
+        let textShare = app.buttons["METNİ PAYLAŞ"]
+        scrollUntilHittable(textShare, in: app)
+        textShare.tap()
+        assertShareSheetOpensAndCloses(in: app, from: "entry text")
     }
 
-    /// The share sheet's "Kopyala" (Copy) action shows for shared text; the
+    /// The share sheet's "Kopyala" (Copy) action shows for shared text and images; the
     /// sheet's close button dismisses it.
     @MainActor
     private func assertShareSheetOpensAndCloses(

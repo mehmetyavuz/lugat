@@ -35,6 +35,8 @@
 	<false/>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Sesli aramada söylediğiniz kelimeyi dinlemek için.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Paylaştığınız sözlük kartını Fotoğraflar’a kaydetmek için.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Söylediğiniz kelime aygıtınızda yazıya çevrilir; ses aygıttan çıkmaz.</string>
 	<key>UIAppFonts</key>

@@ -12,21 +12,34 @@ import UIKit
 /// morph — and no square shadow.
 ///
 /// Style it like any button: the toolbar uses the default icon label, the page
-/// foot passes `Text("PAYLAŞ")` with `.buttonStyle(.ink)`.
+/// foot passes `Text("KARTI PAYLAŞ")` with `.buttonStyle(.ink)`.
 struct ShareButton<Label: View>: View {
-    /// The text to share (word entry or proverb).
-    let text: String
+    /// What to share, built when tapped (a card image is rendered then).
+    let items: @MainActor () -> [Any]
     @ViewBuilder var label: Label
+
+    /// Shares `text` (word entry or proverb).
+    init(text: String, @ViewBuilder label: () -> Label) {
+        self.items = { [text] }
+        self.label = label()
+    }
+
+    init(items: @escaping @MainActor () -> [Any], @ViewBuilder label: () -> Label) {
+        self.items = items
+        self.label = label()
+    }
 
     var body: some View {
         Button {
-            Self.presentShareSheet(for: text)
+            let items = items()
+            guard !items.isEmpty else { return }
+            Self.presentShareSheet(for: items)
         } label: {
             label
         }
     }
 
-    private static func presentShareSheet(for text: String) {
+    private static func presentShareSheet(for items: [Any]) {
         guard
             let scene = UIApplication.shared.connectedScenes
                 .compactMap({ $0 as? UIWindowScene })
@@ -39,7 +52,7 @@ struct ShareButton<Label: View>: View {
         var top = root
         while let presented = top.presentedViewController { top = presented }
 
-        let activity = UIActivityViewController(activityItems: [text], applicationActivities: nil)
+        let activity = UIActivityViewController(activityItems: items, applicationActivities: nil)
         // Regular width: anchor the popover to the top-trailing corner so it
         // points at the toolbar instead of crashing for a missing source.
         if let popover = activity.popoverPresentationController {
@@ -54,7 +67,10 @@ struct ShareButton<Label: View>: View {
 extension ShareButton where Label == Image {
     /// The toolbar form: the system share icon, labelled "Paylaş".
     init(text: String) {
-        self.text = text
-        self.label = Image(systemName: "square.and.arrow.up")
+        self.init(text: text) { Image(systemName: "square.and.arrow.up") }
+    }
+
+    init(items: @escaping @MainActor () -> [Any]) {
+        self.init(items: items) { Image(systemName: "square.and.arrow.up") }
     }
 }

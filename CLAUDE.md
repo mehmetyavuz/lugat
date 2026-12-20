@@ -75,6 +75,17 @@ tap, or 8 s. An exact headword opens directly. `VoiceSearchModel` sits behind th
 protocol; tests and UI tests use `ScriptedSpeechEngine` (`-voiceScript <text>`, Debug builds only).
 The watch has no Speech framework, and its "Sesle ara" row is still marked "sonraki sürüm".
 
+## Root lookup ("kök bulma", `Data/Autocomplete/RootFinder.swift`)
+An inflected word maps to its headword: "kitaplarımızdan" → kitap, "gidiyorum" → gitmek. The
+algorithm takes the longest beginning that is a headword (as is, or with -mak/-mek) whose remainder
+is a valid suffix path. `Suffixes` is a small state machine: nouns go plural → possessive → case →
+copula; verbs go voice → negation → tense → person, or a participle turns the verb into a noun.
+Sound changes are undone (kitab→kitap, burn→burun, hakk→hak, anlı-yor→anla). It's our own code
+on purpose: iOS's `NLTagger` `.lemma` knows Turkish, but its model is an on-demand download (it
+timed out on the simulator), and the app makes no network use. Search shows "SÖZLÜK BİÇİMİ ·
+bk. kitap" (design by Fable): instead of "no results" when no headword starts with the query,
+otherwise above the suggestions. Voice search opens the root of a spoken inflection.
+
 ## Apple Watch (`LugatWatch`, `LugatWatchWidgets`, shared `LugatWatchShared`)
 watchOS 11+, runs without the phone, embedded in the iOS app's `Watch/` folder. It ships its own
 `gts.sqlite3`, `autocomplete.json` and Source Serif 4 (no Playfair on the watch: its hairlines break

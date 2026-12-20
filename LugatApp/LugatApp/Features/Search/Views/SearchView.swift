@@ -117,10 +117,13 @@ struct SearchView: View {
             )
         } else if viewModel.hasNoMatches {
             NoResultsView(query: viewModel.trimmedQuery)
+        } else if viewModel.hasOnlyRoots {
+            RootSection(roots: viewModel.roots, typed: viewModel.resultsQuery, open: open)
         } else {
             SuggestionsList(
                 suggestions: viewModel.suggestions,
                 query: viewModel.resultsQuery,
+                roots: viewModel.roots,
                 open: open
             )
         }
@@ -143,8 +146,8 @@ struct SearchView: View {
     }
 
     /// The microphone: starts listening, or stops and keeps what was said.
-    /// A spoken word that is exactly a headword opens it; anything else stays
-    /// in the field with its suggestions.
+    /// A spoken word that is a headword, or an inflection of one ("kitaplar"),
+    /// opens that entry; anything else stays in the field with its suggestions.
     private func toggleVoice() {
         switch voice.phase {
         case .listening:
@@ -155,7 +158,7 @@ struct SearchView: View {
             searchFocused = false
             Task {
                 let spoken = await voice.listen { viewModel.query = $0 }
-                guard let spoken, let word = await viewModel.exactHeadword(for: spoken) else { return }
+                guard let spoken, let word = await viewModel.spokenHeadword(for: spoken) else { return }
                 voiceOpenCount += 1
                 open(word)
             }

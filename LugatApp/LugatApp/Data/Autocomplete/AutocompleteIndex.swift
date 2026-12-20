@@ -13,12 +13,18 @@ struct AutocompleteIndex: Sendable {
     }
 
     private let terms: [Term]
+    /// Fold key → headwords with that key, in source order, for exact lookups.
+    private let byFold: [String: [String]]
 
     /// Number of indexed words; primarily for tests/diagnostics.
     var count: Int { terms.count }
 
     private init(terms: [Term]) {
         self.terms = terms
+        var byFold: [String: [String]] = [:]
+        byFold.reserveCapacity(terms.count)
+        for term in terms { byFold[term.folded, default: []].append(term.display) }
+        self.byFold = byFold
     }
 
     /// An index over the given words, in the given order (tests and previews).
@@ -42,13 +48,8 @@ struct AutocompleteIndex: Sendable {
     func headword(matching text: String) -> String? {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         let key = TurkishText.fold(trimmed)
-        guard !key.isEmpty else { return nil }
-        var folded: String?
-        for term in terms where term.folded == key {
-            if term.display == trimmed { return term.display }
-            folded = folded ?? term.display
-        }
-        return folded
+        guard !key.isEmpty, let words = byFold[key] else { return nil }
+        return words.first { $0 == trimmed } ?? words.first
     }
 
     /// Up to `limit` distinct headwords whose fold key is prefixed by the

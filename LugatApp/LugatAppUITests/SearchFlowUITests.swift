@@ -185,6 +185,48 @@ final class SearchFlowUITests: XCTestCase {
         XCTAssertTrue(firstMeaning.waitForExistence(timeout: 5))
     }
 
+    /// Typing an inflection with no suggestions shows its dictionary form,
+    /// which opens the entry.
+    @MainActor
+    func testTypingAnInflectionOffersItsRoot() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitesting"]
+        app.launch()
+
+        let searchField = app.textFields["searchField"]
+        XCTAssertTrue(searchField.waitForExistence(timeout: 10))
+        searchField.tap()
+        searchField.typeText("kitaplarımızdan")
+
+        XCTAssertTrue(app.staticTexts["SÖZLÜK BİÇİMİ"].waitForExistence(timeout: 5),
+                      "an inflection should show its dictionary form")
+        let root = app.buttons["kitap. “kitaplarımızdan” kelimesinin sözlük biçimi."]
+        XCTAssertTrue(root.waitForExistence(timeout: 3))
+        root.tap()
+
+        let firstMeaning = app.staticTexts.containing(
+            NSPredicate(format: "label BEGINSWITH %@", "Ciltli veya ciltsiz")
+        ).firstMatch
+        XCTAssertTrue(firstMeaning.waitForExistence(timeout: 5), "the root should open its entry")
+    }
+
+    /// Saying an inflection opens the entry of its root.
+    @MainActor
+    func testSpeakingAnInflectionOpensItsRoot() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitesting", "-voiceScript", "kitaplar"]
+        app.launch()
+
+        let microphone = app.buttons["voiceSearchButton"]
+        XCTAssertTrue(microphone.waitForExistence(timeout: 10))
+        microphone.tap()
+
+        let firstMeaning = app.staticTexts.containing(
+            NSPredicate(format: "label BEGINSWITH %@", "Ciltli veya ciltsiz")
+        ).firstMatch
+        XCTAssertTrue(firstMeaning.waitForExistence(timeout: 8), "saying “kitaplar” should open “kitap”")
+    }
+
     /// Saying something that isn't a headword leaves it in the field, with
     /// the suggestions under it.
     @MainActor

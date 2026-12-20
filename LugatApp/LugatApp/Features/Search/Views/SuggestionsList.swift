@@ -2,14 +2,31 @@ import SwiftUI
 
 /// Autocomplete results styled as a dictionary page: a running head with the
 /// first and last word, then numbered rows with the typed prefix in black.
+/// When the query is an inflection, its dictionary form comes first ("bk. kitap").
 struct SuggestionsList: View {
     let suggestions: [String]
     /// The trimmed query the suggestions answer; its length sets the bold prefix.
     let query: String
+    /// Headwords the query is an inflection of (see `RootFinder`).
+    var roots: [String] = []
     let open: (String) -> Void
 
     var body: some View {
         List {
+            if !roots.isEmpty {
+                SectionHead(title: RootSection.title(for: roots))
+                    .padding(.top, DesignTokens.Spacing.md)
+                    .listRowInsets(rowInsets)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                ForEach(roots.prefix(3), id: \.self) { root in
+                    RootRow(root: root, typed: query, isOneOfSeveral: roots.count > 1, open: open)
+                        .listRowInsets(rowInsets)
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                }
+            }
+
             runningHead
                 .listRowInsets(rowInsets)
                 .listRowBackground(Color.clear)

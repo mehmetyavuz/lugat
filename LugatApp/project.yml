@@ -17,6 +17,14 @@ settings:
   base:
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: complete
+    # The team the App Store app (com.my.lugat) has always been signed with.
+    DEVELOPMENT_TEAM: 2ERGCGWXV3
+    CODE_SIGN_STYLE: Automatic
+    # One version for the app, its widgets, the watch app and complications:
+    # App Store Connect rejects an upload whose bundles disagree. Raise
+    # CURRENT_PROJECT_VERSION for every upload of the same version.
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "1"
 
 targets:
   LugatApp:
@@ -29,6 +37,8 @@ targets:
           - "Resources/**"
       - path: LugatApp/Resources
         buildPhase: resources
+      - path: Shared/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: GRDB
         product: GRDB
@@ -38,6 +48,9 @@ targets:
       path: LugatApp/Info.plist
       properties:
         CFBundleDisplayName: Lügat
+        # XcodeGen otherwise writes a literal 1.0 / 1 here.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         # Widgets open words with lugat://kelime/<word> (see DeepLink).
         CFBundleURLTypes:
           - CFBundleURLName: com.my.lugat
@@ -67,8 +80,6 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.my.lugat
         TARGETED_DEVICE_FAMILY: "1,2"
-        CURRENT_PROJECT_VERSION: "1"
-        MARKETING_VERSION: "2.0.0"
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
 
   # Home Screen, Lock Screen, StandBy and CarPlay widgets. Shares theme,
@@ -91,6 +102,8 @@ targets:
       - LugatApp/Core/Extensions/View+Theme.swift
       - LugatApp/Data/Dictionary
       - LugatApp/Theme.xcassets
+      - path: Shared/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: GRDB
         product: GRDB
@@ -98,14 +111,15 @@ targets:
       path: LugatWidgets/Info.plist
       properties:
         CFBundleDisplayName: Lügat
+        # XcodeGen otherwise writes a literal 1.0 / 1 here.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.my.lugat.widgets
         TARGETED_DEVICE_FAMILY: "1,2"
-        CURRENT_PROJECT_VERSION: "1"
-        MARKETING_VERSION: "2.0.0"
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: Canvas
         SKIP_INSTALL: YES
@@ -142,6 +156,8 @@ targets:
         buildPhase: resources
       - path: LugatApp/Resources/Fonts/OFL-SourceSerif4.txt
         buildPhase: resources
+      - path: Shared/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: GRDB
         product: GRDB
@@ -150,6 +166,9 @@ targets:
       path: LugatWatch/Info.plist
       properties:
         CFBundleDisplayName: Lügat
+        # XcodeGen otherwise writes a literal 1.0 / 1 here.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         WKApplication: true
         WKCompanionAppBundleIdentifier: com.my.lugat
         WKRunsIndependentlyOfCompanionApp: true
@@ -164,8 +183,6 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.my.lugat.watchkitapp
         TARGETED_DEVICE_FAMILY: "4"
-        CURRENT_PROJECT_VERSION: "1"
-        MARKETING_VERSION: "2.0.0"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SKIP_INSTALL: YES
 
@@ -187,6 +204,8 @@ targets:
       - LugatApp/Core/DayStamp.swift
       - LugatApp/Core/Components/DoubleRule.swift
       - LugatApp/Data/Dictionary
+      - path: Shared/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: GRDB
         product: GRDB
@@ -194,14 +213,15 @@ targets:
       path: LugatWatchWidgets/Info.plist
       properties:
         CFBundleDisplayName: Lügat
+        # XcodeGen otherwise writes a literal 1.0 / 1 here.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.my.lugat.watchkitapp.widgets
         TARGETED_DEVICE_FAMILY: "4"
-        CURRENT_PROJECT_VERSION: "1"
-        MARKETING_VERSION: "2.0.0"
         SKIP_INSTALL: YES
 
   LugatAppTests:

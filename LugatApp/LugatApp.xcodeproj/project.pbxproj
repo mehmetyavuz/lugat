@@ -14,6 +14,7 @@
 		05E87851414D80372FDC47DF /* DeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C3978FC7599A80663C548EB /* DeepLink.swift */; };
 		0606684C5B0DE1D382345FFB /* WidgetLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 634254F0FD8FC22BDA76CC87 /* WidgetLabel.swift */; };
 		0659636DBD9A88B6D35CBAA1 /* WatchComplicationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0752E18B2280FC32E86653CC /* WatchComplicationView.swift */; };
+		06C8DB549A677FB8AB812951 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1FAE7A1A16048F35323F9FFD /* PrivacyInfo.xcprivacy */; };
 		0796B6195F53672B03F2EF71 /* VoiceLevelMeter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 651D48A09674408AB425A7E6 /* VoiceLevelMeter.swift */; };
 		086B3C85FBE8C5D2066A0D54 /* WordChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 774D3D8DB23E9D4C4D2E8F25 /* WordChip.swift */; };
 		09CA39EF91CEA3A6F8C7C034 /* WatchWordOfTheDayContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA32BB266B92F470AB5F2104 /* WatchWordOfTheDayContent.swift */; };
@@ -47,11 +48,13 @@
 		2E79923168F0BC7829AB9F00 /* SourceSerif4-Italic[opsz,wght].ttf in Resources */ = {isa = PBXBuildFile; fileRef = 960CEAF51E4F47EB18C34751 /* SourceSerif4-Italic[opsz,wght].ttf */; };
 		2E92ED8719D43A3DCAA54F43 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC96981C7D74096E108EBD9E /* TestSupport.swift */; };
 		3352AD17EF1A866770F4533B /* HistoryStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F3ABDE87C22057F93A360EF /* HistoryStoreTests.swift */; };
+		3A781869101092DD71BA1274 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1FAE7A1A16048F35323F9FFD /* PrivacyInfo.xcprivacy */; };
 		3AB9681924947B2009DAC3C6 /* WordOfTheDayMediumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC8E34F149A13471D3B18427 /* WordOfTheDayMediumView.swift */; };
 		3ADD13073D4ABAEFE73EC0EF /* IdleHomeList.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10D31E7CA8235DD73E11B07 /* IdleHomeList.swift */; };
 		3B387B8BACD58B0968F9AB49 /* EntryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D5B1C86E040F8BDC7DC7E7 /* EntryDetailView.swift */; };
 		3C042444A35DB38DECDBB1EF /* autocomplete.json in Resources */ = {isa = PBXBuildFile; fileRef = 571542607C59A7B1F7C9613F /* autocomplete.json */; };
 		3C336E0459D51DEE2558C8AE /* WatchSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 087E27DE348A3B7E66A7D057 /* WatchSearchView.swift */; };
+		3DCE2653773EE295FC116CCB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1FAE7A1A16048F35323F9FFD /* PrivacyInfo.xcprivacy */; };
 		401B20871C92FA49F3BC501C /* OFL-SourceSerif4.txt in Resources */ = {isa = PBXBuildFile; fileRef = 49E804D14B944A3C198D860A /* OFL-SourceSerif4.txt */; };
 		40493DFD27F3E0A04F537068 /* DottedRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BC210094AA209EE863E524 /* DottedRule.swift */; };
 		40E447151A1BAC64C71E5DCB /* WordOfTheDayProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76326168D230C501A427B56B /* WordOfTheDayProvider.swift */; };
@@ -95,6 +98,7 @@
 		6FE1FE05DA8C2D5F059C7B37 /* DictionaryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9087A7A0E8E8233F4BCFC6D8 /* DictionaryModels.swift */; };
 		704FC5521A321C6D6190F559 /* WordOfTheDayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA069C719BBC22D5CBA5ACC7 /* WordOfTheDayTests.swift */; };
 		7078711ED520E8075A3C9E33 /* AutocompleteIndexTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5637398815DEF38C610305C /* AutocompleteIndexTests.swift */; };
+		712214F7EDA9D0145D8B5661 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1FAE7A1A16048F35323F9FFD /* PrivacyInfo.xcprivacy */; };
 		7261100C937BA6DBAD78F6FA /* EntryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11789FD706FBC29825F0F2B /* EntryViewModel.swift */; };
 		72C07B8066C4F4EFFC501D42 /* PageMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9BF70A7BDD1A24F717E3B8 /* PageMessage.swift */; };
 		743BD3F6B23B9CE7D27D3B9E /* FavoritesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 155DB68F5FBAB6B1830E7C9B /* FavoritesStore.swift */; };
@@ -116,6 +120,7 @@
 		8BB2127048DF4C4F6C3B4E3E /* LugatWatchWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8377AE78FFDF9F22E37F1FB /* LugatWatchWidgetsBundle.swift */; };
 		8C169D82D68D53CBCFCFB882 /* LugatWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE18D72CD71B00AAC0803418 /* LugatWidgetsBundle.swift */; };
 		8D7F77385ED3E28D78F93D47 /* ReverseDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46620121B2741695F946AEDB /* ReverseDictionary.swift */; };
+		8DAB356A4C5EAECD7AF8502D /* AppStoreScreenshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F3D65E2F2544D1A7B57A3CB /* AppStoreScreenshots.swift */; };
 		8DE5EE91855B6A3C383297EB /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E62951ADB5157BA78C4AE7 /* DesignTokens.swift */; };
 		8F38E32C1E3C2CE05D488922 /* DictionaryRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = C745AB51FF7D9419773E3F41 /* DictionaryRepository.swift */; };
 		925014C0969EF24A92CD35B9 /* DictionaryRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = C745AB51FF7D9419773E3F41 /* DictionaryRepository.swift */; };
@@ -289,6 +294,7 @@
 		178E9577C51B72F405A78422 /* SyncMerge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncMerge.swift; sourceTree = "<group>"; };
 		1A0C03FA55FED2E440F835C9 /* DictionaryConnectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryConnectionTests.swift; sourceTree = "<group>"; };
 		1CAFC07757D560D605F0056F /* ShareCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardView.swift; sourceTree = "<group>"; };
+		1FAE7A1A16048F35323F9FFD /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		208199BFECC4FEB6D7B8FA39 /* WordOfTheDayRectangularView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordOfTheDayRectangularView.swift; sourceTree = "<group>"; };
 		218244368F043D1A57EDDCB8 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		2575418BB80C342ACFEFDB4A /* WatchModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchModel.swift; sourceTree = "<group>"; };
@@ -305,6 +311,7 @@
 		3675DF10B52B8E1BA3C67A0A /* ReverseDictionaryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReverseDictionaryTests.swift; sourceTree = "<group>"; };
 		37F01F2A32E17E4F9BEDB2AE /* VoiceSearchModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceSearchModel.swift; sourceTree = "<group>"; };
 		3A9260BA582AE7FEFAC3604E /* WatchEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchEntryView.swift; sourceTree = "<group>"; };
+		3F3D65E2F2544D1A7B57A3CB /* AppStoreScreenshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreScreenshots.swift; sourceTree = "<group>"; };
 		4491D7A747A2D79A6B51B782 /* LugatAppUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LugatAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		46620121B2741695F946AEDB /* ReverseDictionary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReverseDictionary.swift; sourceTree = "<group>"; };
 		47F739E0884194268E466491 /* PlayfairDisplay[wght].ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "PlayfairDisplay[wght].ttf"; sourceTree = "<group>"; };
@@ -456,6 +463,7 @@
 		079E9C1BCE44876DA333A37A /* LugatAppUITests */ = {
 			isa = PBXGroup;
 			children = (
+				3F3D65E2F2544D1A7B57A3CB /* AppStoreScreenshots.swift */,
 				01BB7C699BADED1D9A12AE3E /* SearchFlowUITests.swift */,
 			);
 			path = LugatAppUITests;
@@ -588,6 +596,7 @@
 				C6BD9D5F89005F68DE25E958 /* LugatWatchShared */,
 				471035668F6F910E8814EC91 /* LugatWatchWidgets */,
 				22307CEB1B7B2128667945C7 /* LugatWidgets */,
+				E4A0B86936B8A08D1087DF12 /* Shared */,
 				E90ECBDA44986D6F695019D0 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -815,6 +824,14 @@
 			path = LugatWatch;
 			sourceTree = "<group>";
 		};
+		E4A0B86936B8A08D1087DF12 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				1FAE7A1A16048F35323F9FFD /* PrivacyInfo.xcprivacy */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		E75869CB16CDC1517FA137A6 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -969,6 +986,7 @@
 			buildConfigurationList = 2BAC83FD12205A8BC87EFB0D /* Build configuration list for PBXNativeTarget "LugatWatchWidgets" */;
 			buildPhases = (
 				ACE59A0C7816D27D5DD82321 /* Sources */,
+				CEA395A2EAED486F975E118E /* Resources */,
 				18FBDA883546569FF0DBAFCF /* Frameworks */,
 			);
 			buildRules = (
@@ -992,8 +1010,30 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					074DE15251DC9E7A509022E4 = {
+						DevelopmentTeam = 2ERGCGWXV3;
+						ProvisioningStyle = Automatic;
+					};
+					613114345EF6B72560E565E2 = {
+						DevelopmentTeam = 2ERGCGWXV3;
+						ProvisioningStyle = Automatic;
+					};
+					771371E0CF8712C7797A0F95 = {
+						DevelopmentTeam = 2ERGCGWXV3;
+						ProvisioningStyle = Automatic;
+					};
+					8D1130C8549C8383EE35785F = {
+						DevelopmentTeam = 2ERGCGWXV3;
+						ProvisioningStyle = Automatic;
+					};
 					AC716A39342E21C99D58007A = {
+						DevelopmentTeam = 2ERGCGWXV3;
+						ProvisioningStyle = Automatic;
 						TestTargetID = 613114345EF6B72560E565E2;
+					};
+					CAA1CFCB560AFFE378FEDE87 = {
+						DevelopmentTeam = 2ERGCGWXV3;
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
@@ -1033,6 +1073,7 @@
 				AEEE05BFF6ECDB7D5B94BCD2 /* OFL-PlayfairDisplay.txt in Resources */,
 				9EE44901C064DA2A5479E9B2 /* OFL-SourceSerif4.txt in Resources */,
 				6E106F9972ED8B639C4AB75E /* PlayfairDisplay[wght].ttf in Resources */,
+				3A781869101092DD71BA1274 /* PrivacyInfo.xcprivacy in Resources */,
 				2E79923168F0BC7829AB9F00 /* SourceSerif4-Italic[opsz,wght].ttf in Resources */,
 				415A929766D82179A9EE5EE4 /* SourceSerif4[opsz,wght].ttf in Resources */,
 				854725E25C85E46C02181A1B /* Theme.xcassets in Resources */,
@@ -1048,6 +1089,7 @@
 			files = (
 				6040200CCEB14E8C29F82E4F /* Assets.xcassets in Resources */,
 				401B20871C92FA49F3BC501C /* OFL-SourceSerif4.txt in Resources */,
+				06C8DB549A677FB8AB812951 /* PrivacyInfo.xcprivacy in Resources */,
 				C6F6C7F37635BFE9D973742D /* SourceSerif4-Italic[opsz,wght].ttf in Resources */,
 				9D7AD2E397D683DBC9EA34E8 /* SourceSerif4[opsz,wght].ttf in Resources */,
 				3C042444A35DB38DECDBB1EF /* autocomplete.json in Resources */,
@@ -1059,7 +1101,16 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3DCE2653773EE295FC116CCB /* PrivacyInfo.xcprivacy in Resources */,
 				8050324FAF86F8B0645475FA /* Theme.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CEA395A2EAED486F975E118E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				712214F7EDA9D0145D8B5661 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1115,6 +1166,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8DAB356A4C5EAECD7AF8502D /* AppStoreScreenshots.swift in Sources */,
 				C62ABA82F3F9E0C39E2B2BFD /* SearchFlowUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1342,9 +1394,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = LugatWatch/Info.plist;
-				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.my.lugat.watchkitapp;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -1373,14 +1423,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = Canvas;
-				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = LugatWidgets/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.my.lugat.widgets;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1391,14 +1439,12 @@
 		71F799777ACE6F9C761CFF58 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = LugatWatchWidgets/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.my.lugat.watchkitapp.widgets;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -1412,13 +1458,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = LugatApp/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.my.lugat;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -1429,9 +1473,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = LugatWatch/Info.plist;
-				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.my.lugat.watchkitapp;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -1488,8 +1530,11 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 2ERGCGWXV3;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -1507,6 +1552,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 2.0.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1524,14 +1570,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = Canvas;
-				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = LugatWidgets/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.my.lugat.widgets;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1545,13 +1589,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = LugatApp/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.my.lugat;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -1561,14 +1603,12 @@
 		F99196F887A0CA76C2EEDE50 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = LugatWatchWidgets/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.my.lugat.watchkitapp.widgets;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -1609,8 +1649,11 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 2ERGCGWXV3;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -1622,6 +1665,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 2.0.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

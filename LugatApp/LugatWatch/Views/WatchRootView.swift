@@ -21,5 +21,14 @@ struct WatchRootView: View {
             guard let word = DeepLink.headword(from: url) else { return }
             path = [.entry(word)]
         }
+        #if DEBUG
+        // App Store screenshots: `-openWord <word>` opens that entry at
+        // launch (the watch simulator can't open lugat:// links).
+        .onAppear {
+            if let word = UserDefaults.standard.string(forKey: "openWord") {
+                path = [.entry(word)]
+            }
+        }
+        #endif
     }
 }

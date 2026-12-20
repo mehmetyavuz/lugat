@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Privacy manifest for every Lügat bundle: the iPhone/iPad app, its widgets,
+  the watch app and its complications (each copies this file; see project.yml).
+  Lügat has no network code, no analytics and no accounts: it tracks nothing
+  and collects nothing. Voice search is recognized on the device and the audio
+  is not kept; favorites and history stay on the device and the paired watch.
+  No required-reason API is called in Release builds (UserDefaults is read
+  only by the Debug-only -voiceScript and -openWord hooks). GRDB ships its
+  own manifest.
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array/>
+</dict>
+</plist>

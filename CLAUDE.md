@@ -146,6 +146,17 @@ days — and sends back only if the merge differs from what it got. Stores hide 
 local changes call `onLocalChange`. Chose this over CloudKit: no iCloud container/entitlements,
 works with no network. Sync is off under `-uitesting`.
 
+## App Store (`AppStore/`)
+Bundle id `com.my.lugat` and team `2ERGCGWXV3`, as the old app had: 2.0.0 ships as an update.
+`MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` live once, in `project.yml`'s project settings, and
+each Info.plist reads them (XcodeGen otherwise writes a literal 1.0). Raise the build number for
+every upload. One `LugatApp/Shared/PrivacyInfo.xcprivacy` goes into all four bundles: no tracking,
+no collected data, no required-reason API in Release (keep it that way, or declare the reason).
+Store texts are in `AppStore/metadata/tr/`, the privacy policy and checklist beside them.
+`Tools/app-store-screenshots.sh iphone|ipad|watch` retakes the screenshots on its own
+"Lügat Mağaza" simulators (Turkish, full screen iPad apps) via the `AppStoreScreenshots` UI test,
+which ordinary test runs skip. Open before release: the TDK data license.
+
 ## Database schema (read-only; carries over intact)
 Counts: madde 92,406 · anlam 122,601 · ornek 34,614 · atasozu 15,312 · yazar 244 · ozellik 65.
 

@@ -153,9 +153,10 @@ each Info.plist reads them (XcodeGen otherwise writes a literal 1.0). Raise the 
 every upload. One `LugatApp/Shared/PrivacyInfo.xcprivacy` goes into all four bundles: no tracking,
 no collected data, no required-reason API in Release (keep it that way, or declare the reason).
 Store texts are in `AppStore/metadata/tr/`, the privacy policy and checklist beside them.
-`Tools/app-store-screenshots.sh iphone|ipad|watch` retakes the screenshots on its own
+`Tools/app-store-screenshots.sh iphone|ipad|watch|duo` retakes the screenshots on its own
 "Lügat Mağaza" simulators (Turkish, full screen iPad apps) via the `AppStoreScreenshots` UI test,
-which ordinary test runs skip. Open before release: the TDK data license.
+which ordinary test runs skip. For `duo` it waits while you close, then open, the hinge (simctl
+can't move it; it tells the lit screen by screenshot size) and saves `outer/` and `inner/`. Open before release: the TDK data license.
 
 ## Database schema (read-only; carries over intact)
 Counts: madde 92,406 · anlam 122,601 · ornek 34,614 · atasozu 15,312 · yazar 244 · ozellik 65.

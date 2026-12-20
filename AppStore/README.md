@@ -73,11 +73,19 @@ The Apple Watch app runs independently and has complications.
 Tools/app-store-screenshots.sh iphone   # 6,9" — 1320×2868 (zorunlu boyut)
 Tools/app-store-screenshots.sh ipad     # 13"  — 2064×2752 (iPad desteklendiği için zorunlu)
 Tools/app-store-screenshots.sh watch    # Apple Watch Ultra — 422×514
+Tools/app-store-screenshots.sh duo      # iPhone Duo — dış ekran 1398×2034, iç ekran 2853×2007
 ```
 
 Sıra: 01 ana sayfa (günün kelimesi, favoriler, geçmiş) · 02 madde · 03 kök bulma ·
-04 anlamdan kelime bulma · 05 atasözü sayfası (kart ve metin paylaşma düğmeleriyle). iPhone ve iPad görüntülerini
-`LugatAppUITests/AppStoreScreenshots` çeker; normal test çalışmasında atlanır.
+04 anlamdan kelime bulma · 05 atasözü sayfası (kart ve metin paylaşma düğmeleriyle). iPhone, iPad ve iPhone Duo
+görüntülerini `LugatAppUITests/AppStoreScreenshots` çeker; normal test çalışmasında atlanır.
+
+**iPhone Duo:** simctl menteşeyi oynatamaz. Betik önce aygıtın kapanmasını bekler, dış ekranın görüntülerini
+(`duo/outer/`) alır, sonra aygıtın düz açılmasını bekler ve iç ekranın "açık kitap" görüntülerini (`duo/inner/`)
+alır. Menteşeyi Xcode'un simülatör penceresinden çevirin. Duo görüntüleri isteğe bağlıdır ve ürün sayfasına
+"iPhone Duo için" rozetini getirir; iOS 27.1 SDK'sıyla derlenen uygulamalar için Nisan 2027'den itibaren
+zorunlu olacak. App Store Connect'te Duo için yükleme yeri henüz yok (Apple "bu yıl içinde" diyor); o gelene
+kadar bu görüntüler bekler.
 
 ## Yükleme
 

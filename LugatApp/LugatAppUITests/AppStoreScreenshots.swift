@@ -1,7 +1,8 @@
 import XCTest
 
 /// The App Store screenshots, taken on whatever device the test runs on (the
-/// iPhone shows the stack, the iPad the two columns). Skipped in ordinary test
+/// iPhone shows the stack, the iPad the two columns, an open iPhone Duo the
+/// open book). Skipped in ordinary test
 /// runs: `Tools/app-store-screenshots.sh` runs it with `LUGAT_SCREENSHOTS=1`
 /// and exports the images, named by their order in the store.
 final class AppStoreScreenshots: XCTestCase {
@@ -88,10 +89,12 @@ final class AppStoreScreenshots: XCTestCase {
     }
 
     /// iPhone: pops entries until the search page shows. iPad: already there.
+    /// The back button reads "Lügat", or just "Geri" where the bar is narrow
+    /// (a closed iPhone Duo), so it's found by its identifier.
     @MainActor
     private func returnToSearchPage(in app: XCUIApplication) {
         for _ in 0..<5 where !searchField(in: app).isHittable {
-            let back = app.navigationBars.buttons["Lügat"]
+            let back = app.buttons["BackButton"].firstMatch
             guard back.exists else { break }
             back.tap()
             sleep(1)
@@ -114,8 +117,14 @@ final class AppStoreScreenshots: XCTestCase {
 
     @MainActor
     private func scrollUntilHittable(_ element: XCUIElement, in app: XCUIApplication) {
+        // Swipes the page that holds the element, not the app's middle: on
+        // an open iPhone Duo that is the gutter between the pages.
+        XCTAssertTrue(element.waitForExistence(timeout: 8), "\(element) should appear")
+        let page = app.scrollViews
+            .containing(NSPredicate(format: "label == %@", element.label)).firstMatch
+        let target = page.exists ? page : app
         for _ in 0..<40 where !(element.exists && element.isHittable) {
-            app.swipeUp()
+            target.swipeUp()
         }
         XCTAssertTrue(element.isHittable, "\(element) should scroll into view")
     }

@@ -9,6 +9,9 @@ struct SuggestionsList: View {
     let query: String
     /// Headwords the query is an inflection of (see `RootFinder`).
     var roots: [String] = []
+    /// Headwords found from the query read as a description, shown last.
+    var reverseHits: [DefinitionHit] = []
+    var reverseIsWeak = false
     let open: (String) -> Void
 
     var body: some View {
@@ -51,10 +54,44 @@ struct SuggestionsList: View {
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
             }
+
+            if !reverseHits.isEmpty {
+                reverseHead
+                    .padding(.top, suggestions.isEmpty ? DesignTokens.Spacing.xl : DesignTokens.Spacing.xxl)
+                    .listRowInsets(rowInsets)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                ForEach(reverseHits) { hit in
+                    ReverseRow(hit: hit, open: open)
+                        .listRowInsets(rowInsets)
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                }
+            }
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
         .scrollDismissesKeyboard(.immediately)
+    }
+
+    /// "ANLAMINA GÖRE · 7 SONUÇ", or "YAKIN ANLAMLAR" with a note when no
+    /// definition fits the description well.
+    private var reverseHead: some View {
+        VStack(alignment: .leading, spacing: DesignTokens.Spacing.sm) {
+            SectionHead(title: reverseIsWeak ? "Yakın anlamlar" : "Anlamına göre") {
+                Text("\(reverseHits.count) SONUÇ")
+                    .smallCapsLabel()
+                    .accessibilityHidden(true)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(reverseIsWeak ? "Yakın anlamlar" : "Anlamına göre"), \(reverseHits.count) sonuç")
+            .accessibilityAddTraits(.isHeader)
+            if reverseIsWeak {
+                Text("Tarife tam uyan kelime yok; en yakınları bunlar.")
+                    .font(.lugat(.textItalic, 15, relativeTo: .subheadline))
+                    .foregroundStyle(Color.lead)
+            }
+        }
     }
 
     private var rowInsets: EdgeInsets {

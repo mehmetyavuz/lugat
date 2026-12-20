@@ -210,6 +210,26 @@ final class SearchFlowUITests: XCTestCase {
         XCTAssertTrue(firstMeaning.waitForExistence(timeout: 5), "the root should open its entry")
     }
 
+    /// Describing a word finds it from its definition.
+    @MainActor
+    func testDescribingAWordFindsIt() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitesting"]
+        app.launch()
+
+        let searchField = app.textFields["searchField"]
+        XCTAssertTrue(searchField.waitForExistence(timeout: 10))
+        searchField.tap()
+        searchField.typeText("kalpte oluşan duyguların kaynağı")
+
+        let hit = app.buttons.containing(NSPredicate(format: "label BEGINSWITH %@", "gönül. Sevgi")).firstMatch
+        XCTAssertTrue(hit.waitForExistence(timeout: 5), "the description should find gönül")
+        hit.tap()
+
+        XCTAssertTrue(app.navigationBars["gönül"].waitForExistence(timeout: 5)
+            || app.staticTexts["gönül"].waitForExistence(timeout: 5), "the hit should open its entry")
+    }
+
     /// Saying an inflection opens the entry of its root.
     @MainActor
     func testSpeakingAnInflectionOpensItsRoot() throws {

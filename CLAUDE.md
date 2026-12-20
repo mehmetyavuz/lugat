@@ -86,6 +86,16 @@ timed out on the simulator), and the app makes no network use. Search shows "SÖ
 bk. kitap" (design by Fable): instead of "no results" when no headword starts with the query,
 otherwise above the suggestions. Voice search opens the root of a spoken inflection.
 
+## Reverse dictionary ("anlamdan kelime bulma", `Data/Definitions`)
+A description finds the word: "kalpte oluşan duyguların kaynağı" → gönül. `definitions.sqlite3`
+(1.2 MB, content-less FTS5) indexes every definition by its words' roots (`DefinitionTerms`, built on
+`RootFinder`), so suffixes don't matter. **Rebuild it with `Tools/build-definitions-index.sh` after
+changing `RootFinder`, `DefinitionTerms` or the data**: the app reduces queries with the same code.
+Queries of 2+ content words search it; hits are ranked by shared roots, rarer ones weighing more
+(IDF), one per headword. Strong hits share ≥2 and half the words; otherwise up to 5 show as
+"Yakın anlamlar". Results sit below the prefix suggestions as "ANLAMINA GÖRE" (design by Fable).
+The watch compiles `Data/` but does not ship the index.
+
 ## Apple Watch (`LugatWatch`, `LugatWatchWidgets`, shared `LugatWatchShared`)
 watchOS 11+, runs without the phone, embedded in the iOS app's `Watch/` folder. It ships its own
 `gts.sqlite3`, `autocomplete.json` and Source Serif 4 (no Playfair on the watch: its hairlines break

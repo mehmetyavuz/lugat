@@ -47,6 +47,24 @@ struct DictionaryRepository: Sendable {
         try await entry(id: id)
     }
 
+    /// The meanings with the given `anlam_id`s and their headwords, in no
+    /// particular order (reverse dictionary results).
+    func definitions(ids: [Int64]) async throws -> [DefinitionRow] {
+        guard !ids.isEmpty else { return [] }
+        return try await database.read { db in
+            try DefinitionRow.fetchAll(db, sql: """
+                SELECT anlam.anlam_id, anlam.anlam_sira, anlam.anlam, madde.madde_id, madde.madde
+                FROM anlam JOIN madde ON madde.madde_id = anlam.madde_id
+                WHERE anlam.anlam_id IN (\(databaseQuestionMarks(count: ids.count)))
+                """, arguments: StatementArguments(ids))
+        }
+    }
+
+    /// Number of meanings (definitions) in the dictionary.
+    func definitionCount() async throws -> Int {
+        try await database.read { db in try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM anlam") ?? 0 }
+    }
+
     /// Total number of headwords; cheap sanity/smoke check.
     func entryCount() async throws -> Int {
         try await database.read { db in

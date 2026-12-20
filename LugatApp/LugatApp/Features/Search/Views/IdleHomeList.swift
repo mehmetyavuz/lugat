@@ -14,10 +14,18 @@ struct IdleHomeList: View {
     var body: some View {
         List {
             card
-                .padding(.vertical, DesignTokens.Spacing.md)
+                .padding(.top, DesignTokens.Spacing.md)
                 .listRowInsets(rowInsets)
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
+
+            // Teaches the reverse dictionary: a description finds the word.
+            Text("Kelime aklınıza gelmiyorsa anlamını yazın ya da söyleyin.")
+                .font(.lugat(.textItalic, 15, relativeTo: .subheadline))
+                .foregroundStyle(Color.lead)
+                .padding(.top, DesignTokens.Spacing.sm)
+                .padding(.bottom, DesignTokens.Spacing.md)
+                .plainRow(rowInsets)
 
             if !favorites.favorites.isEmpty {
                 SectionHead(title: "Favoriler")

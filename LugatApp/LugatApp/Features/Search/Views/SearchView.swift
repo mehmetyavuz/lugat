@@ -116,7 +116,7 @@ struct SearchView: View {
                 open: open
             )
         } else if viewModel.hasNoMatches {
-            NoResultsView(query: viewModel.trimmedQuery)
+            NoResultsView(query: viewModel.trimmedQuery, isDescription: viewModel.resultsAreDescription)
         } else if viewModel.hasOnlyRoots {
             RootSection(roots: viewModel.roots, typed: viewModel.resultsQuery, open: open)
         } else {
@@ -124,6 +124,8 @@ struct SearchView: View {
                 suggestions: viewModel.suggestions,
                 query: viewModel.resultsQuery,
                 roots: viewModel.roots,
+                reverseHits: viewModel.reverseHits,
+                reverseIsWeak: viewModel.reverseIsWeak,
                 open: open
             )
         }

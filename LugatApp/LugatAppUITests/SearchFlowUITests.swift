@@ -162,6 +162,50 @@ final class SearchFlowUITests: XCTestCase {
         )
     }
 
+    /// Voice search with a scripted recognizer (`-voiceScript`): saying a
+    /// headword opens its entry.
+    @MainActor
+    func testSpeakingAHeadwordOpensIt() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitesting", "-voiceScript", "kitap"]
+        app.launch()
+
+        let microphone = app.buttons["voiceSearchButton"]
+        XCTAssertTrue(microphone.waitForExistence(timeout: 10), "the search line should have a microphone")
+        XCTAssertEqual(microphone.label, "Sesli arama")
+        microphone.tap()
+
+        XCTAssertTrue(
+            app.navigationBars.buttons["Lügat"].waitForExistence(timeout: 8),
+            "saying an exact headword should open its entry"
+        )
+        let firstMeaning = app.staticTexts.containing(
+            NSPredicate(format: "label BEGINSWITH %@", "Ciltli veya ciltsiz")
+        ).firstMatch
+        XCTAssertTrue(firstMeaning.waitForExistence(timeout: 5))
+    }
+
+    /// Saying something that isn't a headword leaves it in the field, with
+    /// the suggestions under it.
+    @MainActor
+    func testSpeakingAPrefixLeavesItsSuggestions() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitesting", "-voiceScript", "kitapç"]
+        app.launch()
+
+        let microphone = app.buttons["voiceSearchButton"]
+        XCTAssertTrue(microphone.waitForExistence(timeout: 10))
+        microphone.tap()
+
+        XCTAssertTrue(app.staticTexts["kitapçı"].waitForExistence(timeout: 8),
+                      "the spoken text should list its suggestions")
+        let searchField = app.textFields["searchField"]
+        XCTAssertEqual(searchField.value as? String, "kitapç", "the spoken text should be in the field")
+        XCTAssertTrue(microphone.waitForExistence(timeout: 1))
+        XCTAssertEqual(microphone.label, "Sesli arama", "listening should have ended")
+        XCTAssertFalse(app.navigationBars.buttons["Lügat"].exists, "no entry should open")
+    }
+
     /// Every share button presents the system share sheet (`ShareButton`, not
     /// `ShareLink`), and closing it returns to a working page.
     @MainActor

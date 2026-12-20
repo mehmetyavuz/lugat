@@ -33,6 +33,10 @@
 	<string>1</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Sesli aramada söylediğiniz kelimeyi dinlemek için.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Söylediğiniz kelime aygıtınızda yazıya çevrilir; ses aygıttan çıkmaz.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>PlayfairDisplay[wght].ttf</string>

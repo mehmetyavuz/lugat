@@ -18,6 +18,11 @@ enum TurkishText {
         text.uppercased(with: turkish)
     }
 
+    /// Turkish-locale lowercasing: `İ`→`i`, `I`→`ı`.
+    static func lower(_ text: String) -> String {
+        text.lowercased(with: turkish)
+    }
+
     static func fold(_ text: String) -> String {
         var result = text.lowercased(with: turkish)
         if result.contains(where: \.isCircumflexVowel) {

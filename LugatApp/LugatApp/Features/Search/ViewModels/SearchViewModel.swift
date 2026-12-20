@@ -40,6 +40,13 @@ final class SearchViewModel {
         !trimmedQuery.isEmpty && resultsQuery == trimmedQuery && suggestions.isEmpty
     }
 
+    /// The headword that `text` names exactly (Turkish-folded), if any:
+    /// voice search opens it directly instead of listing suggestions.
+    func exactHeadword(for text: String) async -> String? {
+        let index = index
+        return await Task.detached { index.headword(matching: text) }.value
+    }
+
     /// Loads the idle screen's word of the day and entry count once.
     func loadIdleContent(using repository: DictionaryRepository?) async {
         guard let repository else { return }

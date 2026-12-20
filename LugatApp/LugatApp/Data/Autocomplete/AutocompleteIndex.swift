@@ -21,6 +21,11 @@ struct AutocompleteIndex: Sendable {
         self.terms = terms
     }
 
+    /// An index over the given words, in the given order (tests and previews).
+    init(words: [String]) {
+        self.init(terms: words.map { Term(folded: TurkishText.fold($0), display: $0) })
+    }
+
     /// Loads and folds `autocomplete.json` from the bundle. Call off the main
     /// actor — decoding + folding ~92k strings takes a beat.
     static func loadBundled(from bundle: Bundle = .main) throws -> AutocompleteIndex {
@@ -28,7 +33,22 @@ struct AutocompleteIndex: Sendable {
             throw CocoaError(.fileNoSuchFile)
         }
         let words = try JSONDecoder().decode([String].self, from: try Data(contentsOf: url))
-        return AutocompleteIndex(terms: words.map { Term(folded: TurkishText.fold($0), display: $0) })
+        return AutocompleteIndex(words: words)
+    }
+
+    /// The headword that is exactly `text` once both are folded (so "Kitap"
+    /// finds "kitap" and "aciz" finds "âciz"), or nil. A word spelled exactly
+    /// as given wins over one that only folds to it ("hala" over "hâlâ").
+    func headword(matching text: String) -> String? {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let key = TurkishText.fold(trimmed)
+        guard !key.isEmpty else { return nil }
+        var folded: String?
+        for term in terms where term.folded == key {
+            if term.display == trimmed { return term.display }
+            folded = folded ?? term.display
+        }
+        return folded
     }
 
     /// Up to `limit` distinct headwords whose fold key is prefixed by the

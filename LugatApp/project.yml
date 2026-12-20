@@ -53,6 +53,9 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         ITSAppUsesNonExemptEncryption: false
+        # Voice search: on-device Turkish recognition (Features/Search/Voice).
+        NSMicrophoneUsageDescription: Sesli aramada söylediğiniz kelimeyi dinlemek için.
+        NSSpeechRecognitionUsageDescription: Söylediğiniz kelime aygıtınızda yazıya çevrilir; ses aygıttan çıkmaz.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.my.lugat

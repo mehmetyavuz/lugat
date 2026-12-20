@@ -66,6 +66,15 @@ system-font layout is used. The extension compiles the theme and `Data/Dictionar
 the containing app bundle. Tapping a widget opens `lugat://kelime/<word>` (`DeepLink`), handled in
 `SearchView.onOpenURL`.
 
+## Voice search (`Features/Search/Voice`, iPhone)
+The mic in the search line runs `SFSpeechRecognizer` (tr-TR) with `requiresOnDeviceRecognition`:
+audio never leaves the device. iOS 26's `SpeechTranscriber` has no Turkish, and `DictationTranscriber`
+needs iOS 26. Without Turkish dictation on the device the app explains how to set it up; simulators
+land there too. Partial transcripts fill the field. Recognition stops after 1.2 s of silence, a second
+tap, or 8 s. An exact headword opens directly. `VoiceSearchModel` sits behind the `SpeechEngine`
+protocol; tests and UI tests use `ScriptedSpeechEngine` (`-voiceScript <text>`, Debug builds only).
+The watch has no Speech framework, and its "Sesle ara" row is still marked "sonraki sürüm".
+
 ## Apple Watch (`LugatWatch`, `LugatWatchWidgets`, shared `LugatWatchShared`)
 watchOS 11+, runs without the phone, embedded in the iOS app's `Watch/` folder. It ships its own
 `gts.sqlite3`, `autocomplete.json` and Source Serif 4 (no Playfair on the watch: its hairlines break

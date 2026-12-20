@@ -5,6 +5,10 @@ import SwiftUI
 /// proverbs — on paper, with an ink share button at the foot of the page.
 struct EntryDetailView: View {
     let headword: String
+    /// A label above the page ("GÜNÜN KELİMESİ" when iPad opens on the word of the day).
+    var kicker: String? = nil
+    /// False for a page the app opened by itself, which the user didn't look up.
+    var recordsHistory = true
 
     @Environment(\.dictionaryRepository) private var repository
     @Environment(FavoritesStore.self) private var favorites
@@ -35,7 +39,7 @@ struct EntryDetailView: View {
             }
             .task(id: headword) {
                 await model.load(headword: headword, repository: repository)
-                if case .loaded = model.phase {
+                if case .loaded = model.phase, recordsHistory {
                     history.record(headword)
                 }
             }
@@ -49,6 +53,7 @@ struct EntryDetailView: View {
             Image(systemName: isFavorite ? "star.fill" : "star")
                 .foregroundStyle(isFavorite ? Color.cherry : Color.ink)
         }
+        .keyboardShortcut("d", modifiers: .command)
         .accessibilityLabel(isFavorite ? "Favorilerden çıkar" : "Favorilere ekle")
         .sensoryFeedback(.impact, trigger: isFavorite)
     }
@@ -63,7 +68,10 @@ struct EntryDetailView: View {
         case .loaded(let entries):
             ScrollView {
                 VStack(alignment: .leading, spacing: DesignTokens.Spacing.xl) {
-                    DoubleRule()
+                    VStack(alignment: .leading, spacing: DesignTokens.Spacing.sm) {
+                        if let kicker { Text(kicker).smallCapsLabel() }
+                        DoubleRule()
+                    }
                     ForEach(Array(entries.enumerated()), id: \.element.entry.id) { index, entry in
                         if index > 0 { OrnamentDivider() }
                         EntrySectionView(
@@ -74,10 +82,10 @@ struct EntryDetailView: View {
                     ShareButtons(card: ShareCard(entries: entries), text: model.shareText(for: headword))
                         .padding(.top, DesignTokens.Spacing.sm)
                 }
-                .padding(.horizontal, DesignTokens.Spacing.page)
                 .padding(.bottom, DesignTokens.Spacing.xxl)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .readingMeasure()
             }
+            .scrollDismissesKeyboard(.immediately)
         case .notFound:
             PageMessage(
                 title: "Kayıt bulunamadı",

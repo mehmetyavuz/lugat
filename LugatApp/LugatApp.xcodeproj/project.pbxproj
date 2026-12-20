@@ -106,6 +106,7 @@
 		8050324FAF86F8B0645475FA /* Theme.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E511D4BBDE7196432C1E1573 /* Theme.xcassets */; };
 		80657969953F6D9D4A03A25C /* TurkishText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85EE611AD8963C80E35B92C5 /* TurkishText.swift */; };
 		83511F0ED69AD9B25813D920 /* FavoriteWord.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6B1985B373FBED6F5675B0D /* FavoriteWord.swift */; };
+		848BA3CCFBAC89F2C324B2EB /* View+Layout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54BBF714A7AB2CCB639A53DF /* View+Layout.swift */; };
 		84AAC1C81CD4D8A9A6744818 /* WatchWordOfTheDayContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA32BB266B92F470AB5F2104 /* WatchWordOfTheDayContent.swift */; };
 		854725E25C85E46C02181A1B /* Theme.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E511D4BBDE7196432C1E1573 /* Theme.xcassets */; };
 		86812372DA93B0373B835D55 /* WatchWordRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 587B4ACEE2242D9AF4D9944E /* WatchWordRow.swift */; };
@@ -308,6 +309,7 @@
 		47F739E0884194268E466491 /* PlayfairDisplay[wght].ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "PlayfairDisplay[wght].ttf"; sourceTree = "<group>"; };
 		49E804D14B944A3C198D860A /* OFL-SourceSerif4.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-SourceSerif4.txt"; sourceTree = "<group>"; };
 		5296308D9782847891BB5C5C /* SuggestionsList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggestionsList.swift; sourceTree = "<group>"; };
+		54BBF714A7AB2CCB639A53DF /* View+Layout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Layout.swift"; sourceTree = "<group>"; };
 		558ADED8C5669E245BBB4E43 /* SpeechEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechEngine.swift; sourceTree = "<group>"; };
 		55A7BBA3C12B04A9FDAC5490 /* LugatApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LugatApp.swift; sourceTree = "<group>"; };
 		568D02ED0920272690D8569C /* LugatWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = LugatWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -496,6 +498,7 @@
 		1FC5EA7456B01B7D3A408A8B /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
+				54BBF714A7AB2CCB639A53DF /* View+Layout.swift */,
 				EFDEF5E58E574FDE0822C5AB /* View+Theme.swift */,
 			);
 			path = Extensions;
@@ -1200,6 +1203,7 @@
 				5C46D16E70CECACEEB232B60 /* TurkishText.swift in Sources */,
 				661D6A364B592911769F57CA /* Typography.swift in Sources */,
 				FC9C0D4876669C71D00AF119 /* UserDataSync.swift in Sources */,
+				848BA3CCFBAC89F2C324B2EB /* View+Layout.swift in Sources */,
 				1216A3AE4BF0C958A8825294 /* View+Theme.swift in Sources */,
 				0796B6195F53672B03F2EF71 /* VoiceLevelMeter.swift in Sources */,
 				9B89D8A51C1E2182E6739293 /* VoiceNoticeView.swift in Sources */,
@@ -1376,7 +1380,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.my.lugat.widgets;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -1413,7 +1417,7 @@
 				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.my.lugat;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -1527,7 +1531,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.my.lugat.widgets;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -1546,7 +1550,7 @@
 				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.my.lugat;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};

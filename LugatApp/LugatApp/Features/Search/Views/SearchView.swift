@@ -2,11 +2,21 @@ import SwiftUI
 
 /// The home and search screen. A running head and the search line sit on top;
 /// below, the idle page (word of the day, favorites, history) or the live
-/// suggestions. Owns the navigation stack, so word rows push by value without
-/// iOS list chevrons.
+/// suggestions. Owns the navigation, so word rows open by value without iOS
+/// list chevrons: on iPhone (compact width) a stack that pushes the entry; on
+/// iPad (regular width) a split view with this page as the sidebar and the
+/// entry beside it, opening on the word of the day.
 struct SearchView: View {
     @State private var viewModel: SearchViewModel
+    /// Compact width: the stack over this page.
     @State private var path = NavigationPath()
+    /// Regular width: the word open in the detail column (nil: word of the day),
+    /// and the detail's own stack for links inside an entry.
+    @State private var selection: String?
+    @State private var detailPath = NavigationPath()
+    /// The word opened last, carried over when the size class changes.
+    @State private var lastOpened: String?
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var didFocusOnLaunch = false
     @State private var voice = VoiceSearchModel.forApp()
     /// Bumped when voice search opens a word, for the success haptic.
@@ -19,35 +29,113 @@ struct SearchView: View {
     }
 
     var body: some View {
+        Group {
+            if sizeClass == .regular { splitView } else { stackView }
+        }
+        .tint(.ink)
+        .onOpenURL { url in
+            guard let word = DeepLink.headword(from: url) else { return }
+            lastOpened = word
+            if sizeClass == .regular {
+                selection = word
+                detailPath = NavigationPath()
+            } else {
+                searchFocused = false
+                path = NavigationPath([word])
+            }
+        }
+        .onChange(of: sizeClass) { _, newClass in
+            // Keep the open word when the iPad window narrows or widens.
+            if newClass == .regular {
+                selection = path.isEmpty ? nil : lastOpened
+                detailPath = NavigationPath()
+            } else {
+                path = selection.map { NavigationPath([$0]) } ?? NavigationPath()
+            }
+        }
+    }
+
+    /// iPhone, and iPad in Slide Over or a narrow split: the page pushes entries.
+    private var stackView: some View {
         NavigationStack(path: $path) {
-            page
-                .screenCanvas()
-                .navigationTitle("Lügat")
-                .toolbar(.hidden, for: .navigationBar)
+            sidebarPage
                 .navigationDestination(for: String.self) { word in
                     EntryDetailView(headword: word)
                 }
                 .navigationDestination(for: Proverb.self) { proverb in
                     ProverbDetailView(proverb: proverb)
                 }
-                .task {
-                    // Focus the search line once at launch. Setting focus in the
-                    // first frame is dropped while the stack is still appearing,
-                    // so wait a beat.
-                    guard !didFocusOnLaunch else { return }
-                    didFocusOnLaunch = true
-                    try? await Task.sleep(for: .milliseconds(350))
-                    // Opened from a widget straight into a word: leave the keyboard down.
-                    if path.isEmpty { searchFocused = true }
-                }
-                .task { await viewModel.loadIdleContent(using: repository) }
         }
-        .tint(.ink)
-        .onOpenURL { url in
-            guard let word = DeepLink.headword(from: url) else { return }
-            searchFocused = false
-            path = NavigationPath([word])
+    }
+
+    /// iPad: the page as the sidebar, the open entry beside it.
+    private var splitView: some View {
+        NavigationSplitView {
+            sidebarPage
+                .navigationSplitViewColumnWidth(min: 320, ideal: 360, max: 400)
+                .environment(\.selectedHeadword, selection ?? viewModel.wordOfTheDay?.word)
+        } detail: {
+            NavigationStack(path: $detailPath) {
+                detailRoot
+                    .navigationDestination(for: String.self) { word in
+                        EntryDetailView(headword: word)
+                    }
+                    .navigationDestination(for: Proverb.self) { proverb in
+                        ProverbDetailView(proverb: proverb)
+                    }
+            }
         }
+        .navigationSplitViewStyle(.balanced)
+    }
+
+    /// The detail column's first page: the open word, else the word of the
+    /// day (not recorded in history: the user didn't look it up).
+    @ViewBuilder
+    private var detailRoot: some View {
+        if let selection {
+            EntryDetailView(headword: selection)
+                .id(selection)
+        } else if let daily = viewModel.wordOfTheDay {
+            EntryDetailView(
+                headword: daily.word,
+                kicker: TurkishText.upper("Günün kelimesi"),
+                recordsHistory: false
+            )
+            .id(daily.word)
+        } else {
+            PageMessage(title: "Lügat", message: "Aramaya başlamak için soldan bir kelime yazın.")
+                .screenCanvas()
+        }
+    }
+
+    /// The search page with its launch work: focus, idle content, shortcuts.
+    private var sidebarPage: some View {
+        page
+            .screenCanvas()
+            .navigationTitle("Lügat")
+            .toolbar(.hidden, for: .navigationBar)
+            .background { focusShortcut }
+            .task {
+                // Focus the search line once at launch. Setting focus in the
+                // first frame is dropped while the stack is still appearing,
+                // so wait a beat.
+                guard !didFocusOnLaunch else { return }
+                didFocusOnLaunch = true
+                try? await Task.sleep(for: .milliseconds(350))
+                // Opened from a widget straight into a word: leave the keyboard down.
+                if path.isEmpty, selection == nil { searchFocused = true }
+            }
+            .task { await viewModel.loadIdleContent(using: repository) }
+    }
+
+    /// ⌘F focuses the search line (a hardware keyboard on iPad). Invisible:
+    /// a hidden button would lose its shortcut.
+    private var focusShortcut: some View {
+        Button("Ara") { searchFocused = true }
+            .keyboardShortcut("f", modifiers: .command)
+            .opacity(0)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 
     /// The page under the hidden navigation bar: running head, search line,
@@ -104,6 +192,16 @@ struct SearchView: View {
                 .buttonStyle(.plain)
                 .frame(minHeight: DesignTokens.minTapHeight)
             }
+        }
+        // Esc, like "Vazgeç": clears the query, then leaves the field.
+        .onKeyPress(.escape) {
+            if !viewModel.query.isEmpty {
+                voice.cancel()
+                viewModel.query = ""
+            } else {
+                searchFocused = false
+            }
+            return .handled
         }
     }
 
@@ -167,9 +265,17 @@ struct SearchView: View {
         }
     }
 
+    /// Opens `word`: pushed on iPhone; on iPad, shown beside the page with
+    /// the search line kept focused, so the next word can be typed at once.
     private func open(_ word: String) {
-        searchFocused = false
-        path.append(word)
+        lastOpened = word
+        if sizeClass == .regular {
+            selection = word
+            detailPath = NavigationPath()
+        } else {
+            searchFocused = false
+            path.append(word)
+        }
     }
 }
 

@@ -50,6 +50,7 @@ struct SuggestionsList: View {
                 }
                 .buttonStyle(.row)
                 .leaderBelow()
+                .selectionMark(for: word)
                 .listRowInsets(rowInsets)
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)

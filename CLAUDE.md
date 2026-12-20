@@ -104,6 +104,16 @@ third meaning); the variants get all the free height, so don't put a `Spacer` be
 toolbar icon and "KARTI PAYLAŞ" share the image, "METNİ PAYLAŞ" the text: apart on purpose, since a
 mixed payload can hide image-only targets. "Görüntüyü Kaydet" needs `NSPhotoLibraryAddUsageDescription`.
 
+## iPad (regular width)
+The app targets iPhone and iPad (`TARGETED_DEVICE_FAMILY "1,2"`, app and widgets; every orientation on
+iPad, portrait only on iPhone). `SearchView` switches on the horizontal size class: compact keeps the
+iPhone `NavigationStack`; regular is a `NavigationSplitView` with the search page as the sidebar
+(320–400 pt) and a detail `NavigationStack` (links inside an entry push there). The detail opens on
+the word of the day ("GÜNÜN KELİMESİ", not recorded in history). Opening a word keeps the search
+field focused. The open word's row has a cherry rule (`selectionMark`, via the `selectedHeadword`
+environment value). Reading pages use `readingMeasure()` (620 pt centered on iPad); the headword is
+84 pt there. Keys: ⌘F search, Esc clears then leaves the field, ⌘D favorite. Design by Fable.
+
 ## Apple Watch (`LugatWatch`, `LugatWatchWidgets`, shared `LugatWatchShared`)
 watchOS 11+, runs without the phone, embedded in the iOS app's `Watch/` folder. It ships its own
 `gts.sqlite3`, `autocomplete.json` and Source Serif 4 (no Playfair on the watch: its hairlines break

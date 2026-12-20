@@ -31,6 +31,7 @@ struct ReverseRow: View {
         }
         .buttonStyle(.row)
         .leaderBelow()
+        .selectionMark(for: hit.headword)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(
             "\(hit.headword). \(hit.senseNumber > 1 ? "\(hit.senseNumber). anlam: " : "")\(hit.definition)"

@@ -81,6 +81,7 @@ struct IdleHomeList: View {
                 WordOfTheDayCard(word: wordOfTheDay)
             }
             .buttonStyle(.row)
+            .selectionMark(for: wordOfTheDay.word)
         } else {
             WordOfTheDayCard(word: .placeholder)
                 .redacted(reason: .placeholder)
@@ -96,6 +97,7 @@ struct IdleHomeList: View {
         }
         .buttonStyle(.row)
         .leaderBelow()
+        .selectionMark(for: word)
         .listRowInsets(rowInsets)
         .listRowBackground(Color.canvas)
         .listRowSeparator(.hidden)

@@ -65,10 +65,10 @@ struct ProverbDetailView: View {
                         text: model.shareText(for: proverb)
                     )
                 }
-                .padding(.horizontal, DesignTokens.Spacing.page)
                 .padding(.bottom, DesignTokens.Spacing.xxl)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .readingMeasure()
             }
+            .scrollDismissesKeyboard(.immediately)
         case .notFound:
             PageMessage(
                 title: "Kayıt bulunamadı",

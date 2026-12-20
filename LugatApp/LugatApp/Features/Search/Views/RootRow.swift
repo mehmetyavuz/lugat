@@ -27,6 +27,7 @@ struct RootRow: View {
         }
         .buttonStyle(.row)
         .leaderBelow()
+        .selectionMark(for: root)
         .accessibilityLabel(
             "\(root). “\(typed)” kelimesinin \(isOneOfSeveral ? "olası " : "")sözlük biçimi."
         )

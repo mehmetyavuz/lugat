@@ -8,9 +8,11 @@ ayrı bir dosyada, App Store Connect'e olduğu gibi yapıştırılmaya hazır.
 - [ ] **Sözlük verisinin lisansı.** `gts.sqlite3`, TDK'nın Güncel Türkçe Sözlük verisidir. Yayımlamadan
       önce dağıtım iznini netleştirin. App Review, başkasına ait içeriği izinsiz kullanan uygulamaları
       geri çevirir (Kural 5.2). İzin alınırsa, istenen kaynak satırını açıklamanın sonuna ve uygulamaya ekleyin.
-- [ ] **Gizlilik politikası adresi.** `privacy-policy.md` yazıldı ama bir web adresinde yayımlanmalı
-      (örneğin GitHub Pages). İçindeki `[İLETİŞİM ADRESİ]` alanını doldurun.
-- [ ] **Destek adresi.** App Store Connect bir destek URL'si ister (basit bir sayfa ya da e-posta bağlantılı bir sayfa yeter).
+- [x] **Gizlilik politikası adresi.** Yayında: https://mehmetyavuz.dev/apps/lugat/privacy
+      (Türkçe/İngilizce). Kaynağı sitenin reposunda, `public/apps/lugat/privacy.html`; `privacy-policy.md`
+      onun ilk taslağıdır, politika değişirse ikisini birlikte güncelleyin.
+- [x] **Destek adresi.** Yayında: https://mehmetyavuz.dev/apps/lugat/support (kaynağı
+      `public/apps/lugat/support.html`). İletişim e-postası: support-app@mehmetyavuz.dev
 
 ## Proje tarafı (hazır)
 
@@ -30,6 +32,8 @@ ayrı bir dosyada, App Store Connect'e olduğu gibi yapıştırılmaya hazır.
 
 - **Birincil dil:** Türkçe
 - **Ad / alt başlık / anahtar kelimeler / tanıtım metni / açıklama / yenilikler:** `metadata/tr/*.txt`
+- **Gizlilik politikası URL'si:** https://mehmetyavuz.dev/apps/lugat/privacy
+- **Destek URL'si:** https://mehmetyavuz.dev/apps/lugat/support
 - **Kategori:** Başvuru (Reference). İkinci kategori: Eğitim (Education)
 - **Fiyat:** sizin kararınız
 - **Telif hakkı:** `2026 <ad soyad>` (lisans netleşince sözlük verisinin sahibini de anın)

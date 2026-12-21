@@ -2,6 +2,8 @@
 
 Son güncelleme: 20 Aralık 2026
 
+> Yayımlanan hali: https://mehmetyavuz.dev/apps/lugat/privacy (Türkçe/İngilizce, daha ayrıntılı).
+
 Lügat; iPhone, iPad ve Apple Watch için çevrimdışı çalışan bir Türkçe sözlüktür. Bu politika, uygulamanın kişisel verilerle ilgili ne yaptığını anlatır. Kısaca: **Lügat hiçbir kişisel veri toplamaz.**
 
 ## Toplanan veriler
@@ -33,4 +35,4 @@ Bu politika değişirse güncel hali bu sayfada, yeni tarihiyle yayımlanır.
 
 ## İletişim
 
-Sorularınız için: [İLETİŞİM ADRESİ]
+Sorularınız için: support-app@mehmetyavuz.dev
